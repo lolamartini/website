@@ -13,11 +13,18 @@
   <meta property="og:url" content="https://lola.art/">
   <link rel="canonical" href="https://lola.art/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lola Rosa Martinez">
+  <meta name="twitter:description" content="Optics software and research in quantum information and mathematics.">
+  <meta name="twitter:image" content="https://lola.art/assets/img/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Lola Rosa Martinez", "url": "https://lola.art/", "image": "https://lola.art/assets/img/avatar.png", "email": "mailto:lolaaa.martiniii@gmail.com", "sameAs": ["https://github.com/lolamartini", "https://polartrace.studio"], "knowsAbout": ["Optics", "Polarization", "Lens design", "Quantum information", "Quantum algorithms", "Algebra"]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +44,7 @@
     <nav aria-label="Sections">
       <a href="#polartrace">Polartrace</a>
       <a href="#papers">Papers</a>
-      <a href="#elsewhere">Elsewhere</a>
+      <a href="#elsewhere">Contact</a>
     </nav>
   </header>
 
@@ -142,9 +149,19 @@
     <!-- ELSEWHERE -->
     <section class="section section-end" id="elsewhere">
       <div class="elsewhere glow-card reveal">
-        <p class="kicker"><span class="num">03</span> Elsewhere</p>
+        <img class="avatar" src="assets/img/avatar.png" width="96" height="96" alt="" loading="lazy">
+        <p class="kicker"><span class="num">03</span> Contact</p>
         <h2>Let’s stay in touch</h2>
-        <p class="section-sub">You can find my code and my papers here.</p>
+        <p class="section-sub">Questions about Polartrace, the papers or a collaboration? Write to me.</p>
+        <div class="email-row">
+          <a class="btn btn-primary email-btn" id="email-link" href="#elsewhere">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg>
+            <span id="email-text" data-u="lolaaa.martiniii" data-d="gmail.com">lolaaa.martiniii [at] gmail.com</span>
+          </a>
+          <button class="icon-btn" id="email-copy" aria-label="Copy email address" title="Copy email address">
+            <svg aria-hidden="true"><use href="#i-copy"/></svg>
+          </button>
+        </div>
         <div class="link-row">
           <a class="pill-link" href="https://github.com/lolamartini" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#i-github"/></svg> GitHub
@@ -161,7 +178,7 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year">2026</span> Lola Rosa Martinez</p>
+    <p>© <span id="year">2026</span> Lola Rosa Martinez · <a href="#elsewhere" class="to-top">Contact</a></p>
     <a href="#top" class="to-top">Back to top ↑</a>
   </footer>
 
@@ -174,9 +191,13 @@
           <h2 class="pd-title" id="pd-title"></h2>
           <p class="pd-sub" id="pd-sub"></p>
         </div>
-        <button class="icon-btn pd-close" id="pd-close" aria-label="Close">
+        <div class="pd-nav">
+          <button class="icon-btn" id="pd-prev" aria-label="Previous paper" title="Previous paper (←)"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="icon-btn" id="pd-next" aria-label="Next paper" title="Next paper (→)"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+          <button class="icon-btn pd-close" id="pd-close" aria-label="Close">
           <svg aria-hidden="true"><use href="#i-x"/></svg>
         </button>
+        </div>
       </header>
 
       <div class="pd-bar">
@@ -223,10 +244,17 @@
       </linearGradient>
     </defs>
     <symbol id="mark" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="14" fill="none" stroke="url(#g-rose)" stroke-width="1.6" opacity=".55"/>
-      <ellipse cx="16" cy="16" rx="12.5" ry="5.2" transform="rotate(-35 16 16)" fill="none" stroke="url(#g-rose)" stroke-width="2.2"/>
-      <circle cx="25.6" cy="9.3" r="2.1" fill="#ffd6e4"/>
+      <circle cx="16" cy="16" r="13.5" fill="rgba(255,214,228,.08)" stroke="url(#g-rose)" stroke-width="1.5" opacity=".75"/>
+      <g transform="rotate(-34 16 16)" fill="none">
+        <ellipse cx="16" cy="16" rx="13.5" ry="5.3" stroke="url(#g-rose)" stroke-width="1.2" opacity=".45"/>
+        <path d="M29.5,16 A13.5,5.3 0 0 1 2.5,16" stroke="url(#g-rose)" stroke-width="2.6"/>
+      </g>
+      <circle cx="26.7" cy="12.8" r="2.3" fill="#fff"/>
     </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM15 9V4H5v11h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>

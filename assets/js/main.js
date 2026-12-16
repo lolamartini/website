@@ -6,6 +6,16 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("#year").textContent = new Date().getFullYear();
 
+/* On phones the whole popup scrolls; on larger screens only its body does. */
+const phone = matchMedia("(max-width: 600px)");
+const scroller = () => (phone.matches ? $(".pd-shell") : $(".pd-body"));
+
+/* ───────── Email (assembled here to keep it away from spam scrapers) ───────── */
+const emailText = $("#email-text");
+const email = `${emailText.dataset.u}@${emailText.dataset.d}`;
+emailText.textContent = email;
+$("#email-link").href = `mailto:${email}`;
+
 /* ───────── Toast ───────── */
 let toastTimer;
 function toast(msg) {
@@ -291,7 +301,7 @@ function setTab(which) {
   const btn = pdf ? tabP : tabA;
   thumb.style.setProperty("--tw", btn.offsetWidth + "px");
   thumb.style.setProperty("--tx", btn.offsetLeft - 4 + "px");
-  $(".pd-body").scrollTop = 0;
+  scroller().scrollTop = 0;
   if (pdf) renderPdf();
   if (current) history.replaceState(null, "", `#paper/${current.slug}${pdf ? "/pdf" : ""}`);
 }
@@ -355,6 +365,26 @@ dlg.addEventListener("cancel", (e) => { e.preventDefault(); closePaper(); });
 dlg.addEventListener("click", (e) => { if (e.target === dlg) closePaper(); });
 $("#pd-close").addEventListener("click", closePaper);
 
+/* Previous / next paper, from the buttons or the arrow keys */
+function stepPaper(dir) {
+  if (!current) return;
+  const i = PAPERS.findIndex((p) => p.slug === current.slug);
+  const next = PAPERS[(i + dir + PAPERS.length) % PAPERS.length];
+  const onPdf = tabP.getAttribute("aria-selected") === "true";
+  openPaper(next.slug, onPdf ? "pdf" : "abstract");
+}
+$("#pd-prev").addEventListener("click", () => stepPaper(-1));
+$("#pd-next").addEventListener("click", () => stepPaper(1));
+dlg.addEventListener("keydown", (e) => {
+  if (e.target.closest(".seg")) return; // arrows switch tabs there
+  if (e.key === "ArrowLeft") stepPaper(-1);
+  if (e.key === "ArrowRight") stepPaper(1);
+});
+
+$("#email-copy").addEventListener("click", async () => {
+  if (await copy(email)) toast("Email address copied ✿");
+});
+
 $("#pd-cite").addEventListener("click", async () => {
   if (current && (await copy(bibtex(current)))) toast("BibTeX copied to clipboard ✿");
 });
@@ -407,7 +437,7 @@ async function renderPdf(force = false) {
           en.target.append(canvas);
           await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
         }),
-      { root: $(".pd-body"), rootMargin: "800px 0px" }
+      { root: scroller(), rootMargin: "800px 0px" }
     );
 
     for (let n = 1; n <= doc.numPages; n++) {

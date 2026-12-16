@@ -391,3 +391,28 @@ h2 { margin: 0; font-family: var(--serif); font-weight: 380; font-size: clamp(40
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ───────────── Contact ───────────── */
+.avatar {
+  width: 96px; height: 96px; margin: 0 auto 22px; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line-2), 0 0 0 7px rgba(246, 169, 196, .07), 0 18px 50px -12px rgba(238, 127, 167, .55);
+}
+.email-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.email-btn { --pad: 16px 26px; font-size: 16px; max-width: 100%; }
+.email-btn span { overflow-wrap: anywhere; }
+.email-row .icon-btn { width: 50px; height: 50px; }
+.elsewhere .link-row { margin-top: 18px; }
+
+/* ───────────── Dialog nav ───────────── */
+.pd-nav { display: flex; gap: 8px; align-self: flex-start; flex: none; }
+.pd-head > div:first-child { min-width: 0; }
+
+@media (max-width: 600px) {
+  /* let the whole popup scroll on phones so the paper gets the screen */
+  .pd-shell { overflow: auto; overscroll-behavior: contain; }
+  .pd-body { flex: none; overflow: visible; }
+  .pd-head { flex-direction: column-reverse; }
+  .pd-nav { align-self: flex-end; }
+  .pdf-tools { top: 0; margin-top: -22px; }
+  .email-btn { --pad: 14px 20px; font-size: 14.5px; }
+}
