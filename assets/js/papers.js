@@ -5,23 +5,6 @@
  */
 export const PAPERS = [
   {
-    slug: "certifying-markovian-pauli-noise",
-    title: "Certifying Markovian Pauli Noise",
-    subtitle: "An Exponential Memory Advantage and an LPN Barrier",
-    date: "2026-12-13",
-    pages: 17,
-    zenodo: "25162914",
-    doi: "10.5281/zenodo.25162914",
-    pdf: "papers/certifying-markovian-pauli-noise.pdf",
-    tags: ["Quantum noise", "Complexity", "Lean 4"],
-    teaser:
-      "How hard is it to check that a device's noise is Markovian? Quantum memory makes it exponentially cheaper in samples, but a Learning-Parity-with-Noise barrier blocks efficient testing.",
-    abstract: String.raw`
-<p>Pauli–Lindblad models with nonnegative rates underpin probabilistic error cancellation and amplification, yet twirled noise frequently violates them. We study the complexity of <em>testing</em> whether an unknown \(n\)-qubit Pauli channel is Pauli–Lindblad Markovian or \(\varepsilon\)-far from every such channel. With an entangled ancilla, \(\Theta(n/\varepsilon^2)\) channel uses are necessary and sufficient, and no other strategy does better. Without quantum memory, \(\Omega(2^n/\varepsilon^2)\) measurements are needed, even with adaptivity and concatenation. With \(k\) ancilla qubits and no concatenation the cost is \(\tilde\Theta(2^{n-k}/\varepsilon^2)\), for which we give a short self-contained lower-bound proof.</p>
-<p>The sample-efficient entangled tester is, however, unlikely to be efficient: any polynomial-time tester, quantum or classical, with any form of access, would solve decision Learning Parity with Noise with secrets of length \(2n-1\) at constant noise. This barrier persists for gates within diamond distance \(O(\tau)\) of the identity, assuming LPN at noise rate \(\tau\), but disappears under a sparse-generator promise. For approximately sparse noise, certification is efficient when the model residual is \(O(\varepsilon/n)\) and LPN-hard once it reaches \(O(\varepsilon)\). Hence there exist “pseudo-non-Markovian” Pauli channels, a constant distance from Markovian, that no efficient experiment can tell apart from a Markovian one under the LPN assumption.</p>
-<p>Along the way we show that Markovian Pauli eigenvalues are supermultiplicative, \(\lambda_{b+c} \ge \lambda_b\lambda_c\), which is also sufficient for one qubit but not for two. We also show that the error support of a Markovian Pauli channel is a subgroup, so its Kraus rank is a power of two. Near the identity, non-Markovianity is second order in the infidelity \(t\), and repeating the channel \(\Theta(1/t)\) times amplifies it linearly, which cuts the memoryless cost by a factor \(1/t\). We illustrate this on a twirled cross-resonance gate. Verifying a violation at a <em>known</em> triple of Paulis costs only \(O(1/\varepsilon^2)\) uses, even without an ancilla: the hardness lies entirely in finding the violation. The finite and algebraic steps are machine-checked in Lean 4.</p>`,
-  },
-  {
     slug: "keyed-watermarks-quantum-noise",
     title: "Keyed Watermarks in Quantum Noise",
     subtitle: "Undetectable under LPN, Unforgeable without Quantum Memory",
@@ -37,6 +20,23 @@ export const PAPERS = [
 <p>Cloud users cannot see which quantum processor ran their job, and existing noise fingerprints can be learned and therefore imitated. We propose a keyed watermark that a provider embeds in the twirled noise of its own device, entirely in software, by injecting Pauli errors drawn from Learning-Parity-with-Noise (LPN) samples during Pauli twirling. A key holder verifies the mark with three ancilla-free Pauli-fidelity estimates per watermarked layer.</p>
 <p>The mark has five properties. <strong>(i)</strong> It costs the same fidelity as adding depolarizing noise of the same strength. <strong>(ii)</strong> Under the quantum hardness of LPN, no efficient algorithm can tell a watermarked device from an unmarked one, even with unlimited entanglement. <strong>(iii)</strong> A forger without the key passes each layer with probability at most about \(1/(1+\beta L)\) in the limit of tight verification windows, where \(\beta\) is the LPN bias and \(L\) the device’s fidelity at the secret Pauli, and this bound multiplies across independently keyed layers. A forger with \(k\) ancilla qubits must, in addition, use \(2^{\Omega(n-k)}\) channel queries before its view depends on the key. <strong>(iv)</strong> Conversely, a forger with an \(n\)-qubit quantum memory forges the mark by recording Bell samples and replaying them. Unforgeability is therefore governed exactly by quantum memory. <strong>(v)</strong> Replay is traceable: with per-customer keys, a replayed forgery identifies the leaking customers, and a device built without an innocent customer’s sessions frames them only with probability exponentially small in the number of marked layers.</p>
 <p>In Pauli-frame simulations on 20 to 60 qubits, the genuine device passed in every trial and a depolarized control in none, the best key-less forgery we found passed half the time, record-and-replay succeeded in every trial, and replayed forgeries were traced to their sources in every trial. The combinatorial core of the soundness proof is machine-checked in Lean 4.</p>`,
+  },
+  {
+    slug: "certifying-markovian-pauli-noise",
+    title: "Certifying Markovian Pauli Noise",
+    subtitle: "An Exponential Memory Advantage and an LPN Barrier",
+    date: "2026-12-13",
+    pages: 17,
+    zenodo: "25162914",
+    doi: "10.5281/zenodo.25162914",
+    pdf: "papers/certifying-markovian-pauli-noise.pdf",
+    tags: ["Quantum noise", "Complexity", "Lean 4"],
+    teaser:
+      "How hard is it to check that a device's noise is Markovian? Quantum memory makes it exponentially cheaper in samples, but a Learning-Parity-with-Noise barrier blocks efficient testing.",
+    abstract: String.raw`
+<p>Pauli–Lindblad models with nonnegative rates underpin probabilistic error cancellation and amplification, yet twirled noise frequently violates them. We study the complexity of <em>testing</em> whether an unknown \(n\)-qubit Pauli channel is Pauli–Lindblad Markovian or \(\varepsilon\)-far from every such channel. With an entangled ancilla, \(\Theta(n/\varepsilon^2)\) channel uses are necessary and sufficient, and no other strategy does better. Without quantum memory, \(\Omega(2^n/\varepsilon^2)\) measurements are needed, even with adaptivity and concatenation. With \(k\) ancilla qubits and no concatenation the cost is \(\tilde\Theta(2^{n-k}/\varepsilon^2)\), for which we give a short self-contained lower-bound proof.</p>
+<p>The sample-efficient entangled tester is, however, unlikely to be efficient: any polynomial-time tester, quantum or classical, with any form of access, would solve decision Learning Parity with Noise with secrets of length \(2n-1\) at constant noise. This barrier persists for gates within diamond distance \(O(\tau)\) of the identity, assuming LPN at noise rate \(\tau\), but disappears under a sparse-generator promise. For approximately sparse noise, certification is efficient when the model residual is \(O(\varepsilon/n)\) and LPN-hard once it reaches \(O(\varepsilon)\). Hence there exist “pseudo-non-Markovian” Pauli channels, a constant distance from Markovian, that no efficient experiment can tell apart from a Markovian one under the LPN assumption.</p>
+<p>Along the way we show that Markovian Pauli eigenvalues are supermultiplicative, \(\lambda_{b+c} \ge \lambda_b\lambda_c\), which is also sufficient for one qubit but not for two. We also show that the error support of a Markovian Pauli channel is a subgroup, so its Kraus rank is a power of two. Near the identity, non-Markovianity is second order in the infidelity \(t\), and repeating the channel \(\Theta(1/t)\) times amplifies it linearly, which cuts the memoryless cost by a factor \(1/t\). We illustrate this on a twirled cross-resonance gate. Verifying a violation at a <em>known</em> triple of Paulis costs only \(O(1/\varepsilon^2)\) uses, even without an ancilla: the hardness lies entirely in finding the violation. The finite and algebraic steps are machine-checked in Lean 4.</p>`,
   },
   {
     slug: "unital-matrix-subalgebra-dimensions",
