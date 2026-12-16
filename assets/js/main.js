@@ -121,38 +121,72 @@ document.addEventListener(
   { passive: true }
 );
 
-/* ───────── Polartrace screenshots ───────── */
+/* ───────── Polartrace slideshow ─────────
+   Starts on the first screenshot and only plays while the section is on screen.
+   Pauses on hover, when the tab is hidden, and for reduced-motion users. */
 const shots = $("#shots");
-const shotTabs = $$(".shot-tabs button");
-let shotIdx = 0;
-let shotTimer;
-function showShot(i) {
-  shotIdx = (i + shotTabs.length) % shotTabs.length;
-  const key = shotTabs[shotIdx].dataset.target;
-  shotTabs.forEach((b, j) => b.setAttribute("aria-selected", String(j === shotIdx)));
-  $$(".shot", shots).forEach((f) => f.classList.toggle("is-active", f.dataset.shot === key));
-}
-function autoShots() {
-  clearInterval(shotTimer);
-  if (!reduceMotion) shotTimer = setInterval(() => showShot(shotIdx + 1), 5200);
-}
-shotTabs.forEach((b, i) => b.addEventListener("click", () => { showShot(i); autoShots(); }));
-autoShots();
+const slides = $$(".shot", shots);
+const dots = $$(".shot-bar .dot");
+const media = $(".project-media");
+const SLIDE_MS = 5600;
+let shotIdx = 0, shotTimer = null, inView = false, hovering = false;
 
-if (!reduceMotion && matchMedia("(hover: hover)").matches) {
-  shots.addEventListener("pointermove", (e) => {
-    const r = shots.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    shots.style.setProperty("--ry", `${x * 6}deg`);
-    shots.style.setProperty("--rx", `${-y * 6}deg`);
-  });
-  shots.addEventListener("pointerleave", () => {
-    shots.style.setProperty("--ry", "0deg");
-    shots.style.setProperty("--rx", "0deg");
-  });
-  shots.addEventListener("pointerenter", () => clearInterval(shotTimer));
-  shots.addEventListener("pointerleave", autoShots);
+function showShot(i) {
+  shotIdx = (i + slides.length) % slides.length;
+  slides.forEach((f, j) => f.classList.toggle("is-active", j === shotIdx));
+  dots.forEach((d, j) => d.setAttribute("aria-selected", String(j === shotIdx)));
+  $("#shot-title").textContent = slides[shotIdx].dataset.title;
+  $("#shot-desc").textContent = slides[shotIdx].dataset.desc;
+  slides[(shotIdx + 1) % slides.length].querySelector("img").loading = "eager"; // fetch the next one ahead of time
+  schedule();
+}
+const playing = () => inView && !hovering && !reduceMotion && !document.hidden;
+function schedule() {
+  clearTimeout(shotTimer);
+  media.classList.toggle("is-playing", playing());
+  const bar = dots[shotIdx].querySelector("span"); // restart the progress bar on the active dot
+  bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+  if (playing()) shotTimer = setTimeout(() => showShot(shotIdx + 1), SLIDE_MS);
+}
+dots.forEach((d, i) => d.addEventListener("click", () => showShot(i)));
+$("#shot-prev").addEventListener("click", () => showShot(shotIdx - 1));
+$("#shot-next").addEventListener("click", () => showShot(shotIdx + 1));
+media.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") showShot(shotIdx - 1);
+  if (e.key === "ArrowRight") showShot(shotIdx + 1);
+});
+document.addEventListener("visibilitychange", schedule);
+
+let seen = false;
+new IntersectionObserver(([en]) => {
+  inView = en.isIntersecting;
+  if (inView && !seen) { seen = true; showShot(0); } // first time on screen: begin at slide one
+  else schedule();
+}, { threshold: 0.55 }).observe(shots);
+
+// Swipe on touch screens
+let x0 = null;
+shots.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") x0 = e.clientX; });
+shots.addEventListener("pointerup", (e) => {
+  if (x0 === null) return;
+  const dx = e.clientX - x0; x0 = null;
+  if (Math.abs(dx) > 40) showShot(shotIdx + (dx < 0 ? 1 : -1));
+});
+
+if (matchMedia("(hover: hover)").matches) {
+  media.addEventListener("pointerenter", () => { hovering = true; schedule(); });
+  media.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+  if (!reduceMotion) {
+    shots.addEventListener("pointermove", (e) => {
+      const r = shots.getBoundingClientRect();
+      shots.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 6}deg`);
+      shots.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - 0.5) * 6}deg`);
+    });
+    shots.addEventListener("pointerleave", () => {
+      shots.style.setProperty("--ry", "0deg");
+      shots.style.setProperty("--rx", "0deg");
+    });
+  }
 }
 
 /* ───────── Hero light field: drifting polarization ellipses ───────── */

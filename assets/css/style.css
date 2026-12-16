@@ -460,3 +460,27 @@ h2 { margin: 0; font-family: var(--serif); font-weight: 380; font-size: clamp(40
   .project-meta { margin-top: 12px; }
 }
 @media (max-width: 600px) { .section-project { scroll-margin-top: 0; } }
+
+/* ───────────── Polartrace slideshow controls ───────────── */
+.shot { touch-action: pan-y; }
+.shot-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.shot-cap { margin: 0; min-width: 0; flex: 1; font-size: 13.5px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot-cap strong { color: var(--blush); font-weight: 600; margin-right: 4px; }
+.shot-ctrl { display: flex; align-items: center; gap: 8px; flex: none; }
+.shot-ctrl .icon-btn.sm svg { width: 14px; height: 14px; }
+.dots { display: flex; align-items: center; gap: 6px; }
+.dot { position: relative; width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; overflow: hidden;
+  background: rgba(255, 214, 228, .25); transition: width .45s var(--ease), background .3s; }
+.dot:hover { background: rgba(255, 214, 228, .5); }
+.dot[aria-selected="true"] { width: 30px; background: rgba(255, 214, 228, .22); }
+.dot span { position: absolute; inset: 0; width: 0; border-radius: inherit; background: var(--grad); }
+.dot[aria-selected="true"] span { width: 100%; }
+.is-playing .dot[aria-selected="true"] span { width: 0; animation: dotfill 5.6s linear forwards; }
+@keyframes dotfill { to { width: 100%; } }
+
+@media (max-width: 600px) {
+  .shot-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .shot-cap { white-space: normal; }
+  .shot-ctrl { justify-content: space-between; }
+}
+@media (min-width: 901px) { .project-media { gap: 10px; } .project-body { padding-bottom: 22px; } }

@@ -86,29 +86,47 @@
         </header>
 
         <div class="project-media">
-          <div class="shots" id="shots">
-            <figure class="shot is-active" data-shot="layout">
-              <img src="assets/img/pt-layout.webp" width="2160" height="1320" loading="lazy"
+          <div class="shots" id="shots" aria-roledescription="carousel" aria-label="Polartrace in action">
+            <figure class="shot is-active" data-title="Workbench" data-desc="A Cooke triplet traced at three field angles, live">
+              <img src="assets/img/pt/layout.webp" width="2160" height="1320" loading="eager" decoding="async"
                    alt="The Polartrace workbench: a Cooke triplet traced at three field angles, with the surface editor beside the layout">
             </figure>
-            <figure class="shot" data-shot="synth">
-              <img src="assets/img/pt-synth.webp" width="2160" height="1320" loading="lazy"
-                   alt="Polarization synthesis on the Poincaré sphere">
+            <figure class="shot" data-title="Poincaré sphere" data-desc="A retarder solved into wave plates, with a Monte Carlo error cloud">
+              <img src="assets/img/pt/synth.webp" width="2160" height="1320" loading="lazy" decoding="async"
+                   alt="The retarder solver on the Poincaré sphere: an elliptical 120° retarder written as quarter-, half- and quarter-wave plates, with the cloud of outputs from a Monte Carlo of axis and retardance errors">
             </figure>
-            <figure class="shot" data-shot="mtf">
-              <img src="assets/img/pt-mtf.webp" width="2160" height="1320" loading="lazy"
-                   alt="Polychromatic MTF of the Cooke triplet">
+            <figure class="shot" data-title="Optomechanics" data-desc="The lens in a cut-away aluminium barrel, ready for STEP export">
+              <img src="assets/img/pt/housing.webp" width="2160" height="1320" loading="lazy" decoding="async"
+                   alt="The Cooke triplet in an aluminium barrel with a quarter cut away, showing the spacers, a sleeve and the retaining ring, beside its assembly half-section and parts table">
             </figure>
-            <figure class="shot" data-shot="coating">
-              <img src="assets/img/pt-coating.webp" width="2160" height="1320" loading="lazy"
+            <figure class="shot" data-title="Conoscopy" data-desc="Interference figures of a liquid-crystal C-plate">
+              <img src="assets/img/pt/conoscope.webp" width="2160" height="1320" loading="lazy" decoding="async"
+                   alt="Conoscopic figures of a liquid-crystal C-plate computed from the Jones pupil">
+            </figure>
+            <figure class="shot" data-title="VR pancake lens" data-desc="Folded paths and a six-reflection ghost, traced to the eye">
+              <img src="assets/img/pt/ghosts.webp" width="2160" height="1320" loading="lazy" decoding="async"
+                   alt="Ghost paths of a VR pancake lens: the folded nominal path through the half mirror, quarter-wave plate and reflective polarizer, and a ghost that makes six reflections">
+            </figure>
+            <figure class="shot" data-title="Rigorous gratings" data-desc="RCWA diffraction orders switching on as the period grows">
+              <img src="assets/img/pt/grating.webp" width="2160" height="1320" loading="lazy" decoding="async"
+                   alt="RCWA efficiencies of an aluminium wire grid against its period, with diffraction orders switching on one after another">
+            </figure>
+            <figure class="shot" data-title="LCD viewing cone" data-desc="Contrast of a twisted-nematic cell over every angle">
+              <img src="assets/img/pt/lc.webp" width="2160" height="1320" loading="lazy" decoding="async"
+                   alt="Viewing cone of a twisted-nematic cell: contrast against angle of incidence and azimuth as a polar map">
+            </figure>
+            <figure class="shot" data-title="Coating designer" data-desc="A broadband anti-reflection stack fitted to a spectrum">
+              <img src="assets/img/pt/coating.webp" width="2160" height="1320" loading="lazy" decoding="async"
                    alt="The coating designer fitting a broadband anti-reflection stack">
             </figure>
           </div>
-          <div class="shot-tabs" role="tablist" aria-label="Polartrace screenshots">
-            <button role="tab" aria-selected="true" data-target="layout">Workbench</button>
-            <button role="tab" aria-selected="false" data-target="synth">Poincaré sphere</button>
-            <button role="tab" aria-selected="false" data-target="mtf">MTF</button>
-            <button role="tab" aria-selected="false" data-target="coating">Coatings</button>
+          <div class="shot-bar">
+            <p class="shot-cap" aria-live="polite"><strong id="shot-title">Workbench</strong> <span id="shot-desc">A Cooke triplet traced at three field angles, live</span></p>
+            <div class="shot-ctrl">
+              <button class="icon-btn sm" id="shot-prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+              <div class="dots" role="tablist" aria-label="Choose a screenshot"><button class="dot" role="tab" aria-label="Workbench" aria-selected="true"><span></span></button><button class="dot" role="tab" aria-label="Poincaré sphere" aria-selected="false"><span></span></button><button class="dot" role="tab" aria-label="Optomechanics" aria-selected="false"><span></span></button><button class="dot" role="tab" aria-label="Conoscopy" aria-selected="false"><span></span></button><button class="dot" role="tab" aria-label="VR pancake lens" aria-selected="false"><span></span></button><button class="dot" role="tab" aria-label="Rigorous gratings" aria-selected="false"><span></span></button><button class="dot" role="tab" aria-label="LCD viewing cone" aria-selected="false"><span></span></button><button class="dot" role="tab" aria-label="Coating designer" aria-selected="false"><span></span></button></div>
+              <button class="icon-btn sm" id="shot-next" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            </div>
           </div>
         </div>
 
