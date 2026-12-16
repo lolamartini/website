@@ -47,7 +47,7 @@
 
 /* ───────────── Base ───────────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -416,3 +416,7 @@ h2 { margin: 0; font-family: var(--serif); font-weight: 380; font-size: clamp(40
   .pdf-tools { top: 0; margin-top: -22px; }
   .email-btn { --pad: 14px 20px; font-size: 14.5px; }
 }
+
+/* Menu-link jumps: land each section's heading just below the floating menu bar */
+.section { scroll-margin-top: -8px; }
+@media (max-width: 600px) { .section { scroll-margin-top: 0; } }
