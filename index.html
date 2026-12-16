@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lola Rosa Martinez · Optics software &amp; quantum research</title>
+  <meta name="description" content="Lola Rosa Martinez: creator of Polartrace, a polarization ray tracer and lens design studio, and author of papers on quantum noise, quantum algorithms and matrix algebra.">
+  <meta name="theme-color" content="#120b17">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lola Rosa Martinez">
+  <meta property="og:description" content="Optics software and research in quantum information and mathematics.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sky" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Lola Rosa Martinez, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Lola Rosa</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#polartrace">Polartrace</a>
+      <a href="#papers">Papers</a>
+      <a href="#elsewhere">Elsewhere</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="lightfield" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Optics software&nbsp;·&nbsp;Quantum information&nbsp;·&nbsp;Mathematics</p>
+        <h1 class="hero-title reveal">
+          <span>Lola</span>
+          <em class="shimmer">Rosa</em>
+          <span>Martinez</span>
+        </h1>
+        <p class="hero-lede reveal">
+          I build tools that follow light, polarization and all, and write papers about
+          quantum noise, quantum algorithms and the algebra underneath them.
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#polartrace">Explore Polartrace</a>
+          <a class="btn btn-ghost" href="#papers">Read the papers</a>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#polartrace" aria-label="Scroll to Polartrace"><span></span></a>
+    </section>
+
+    <!-- POLARTRACE -->
+    <section class="section" id="polartrace">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="num">01</span> Software</p>
+        <h2>Polartrace</h2>
+        <p class="section-sub">Lens design that keeps track of polarization.</p>
+      </div>
+
+      <article class="project glow-card reveal">
+        <div class="project-media">
+          <div class="shots" id="shots">
+            <figure class="shot is-active" data-shot="layout">
+              <img src="assets/img/pt-layout.webp" width="2160" height="1320" loading="lazy"
+                   alt="The Polartrace workbench: a Cooke triplet traced at three field angles, with the surface editor beside the layout">
+            </figure>
+            <figure class="shot" data-shot="synth">
+              <img src="assets/img/pt-synth.webp" width="2160" height="1320" loading="lazy"
+                   alt="Polarization synthesis on the Poincaré sphere">
+            </figure>
+            <figure class="shot" data-shot="mtf">
+              <img src="assets/img/pt-mtf.webp" width="2160" height="1320" loading="lazy"
+                   alt="Polychromatic MTF of the Cooke triplet">
+            </figure>
+            <figure class="shot" data-shot="coating">
+              <img src="assets/img/pt-coating.webp" width="2160" height="1320" loading="lazy"
+                   alt="The coating designer fitting a broadband anti-reflection stack">
+            </figure>
+          </div>
+          <div class="shot-tabs" role="tablist" aria-label="Polartrace screenshots">
+            <button role="tab" aria-selected="true" data-target="layout">Workbench</button>
+            <button role="tab" aria-selected="false" data-target="synth">Poincaré sphere</button>
+            <button role="tab" aria-selected="false" data-target="mtf">MTF</button>
+            <button role="tab" aria-selected="false" data-target="coating">Coatings</button>
+          </div>
+        </div>
+
+        <div class="project-body">
+          <p class="project-lede">
+            Polartrace traces real rays through lenses, coatings, crystals and gratings and carries
+            the full polarization of every one. On top sit the lens designer’s tools: spot diagrams,
+            MTF, optimisation and tolerancing. It runs entirely in your browser, so there is nothing
+            to install and nothing is uploaded.
+          </p>
+          <ul class="feature-list">
+            <li><strong>Build</strong> with lenses, thin-film coatings, birefringent crystals and RCWA gratings</li>
+            <li><strong>Analyse</strong> spots, fans, MTF and a PSF computed from the Jones pupil</li>
+            <li><strong>Improve</strong> shapes, glasses and coatings with damped least squares</li>
+            <li><strong>Check</strong> ghosts, scatter and Monte Carlo tolerances before ordering parts</li>
+          </ul>
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://polartrace.studio" target="_blank" rel="noopener">
+              Visit polartrace.studio <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/lolamartini/polartrace" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-github"/></svg> Source on GitHub
+            </a>
+          </div>
+          <p class="project-meta">Free · In the browser · No sign-up</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- PAPERS -->
+    <section class="section" id="papers">
+      <div class="section-head reveal">
+        <p class="kicker"><span class="num">02</span> Research</p>
+        <h2>Papers</h2>
+        <p class="section-sub">
+          Preprints on Zenodo. Open any of them to read the abstract and the full PDF here.
+        </p>
+      </div>
+      <div class="paper-grid" id="paper-grid"><!-- filled by main.js --></div>
+      <noscript><p class="section-sub">Turn on JavaScript to browse the papers, or find them on <a href="https://zenodo.org">Zenodo</a>.</p></noscript>
+    </section>
+
+    <!-- ELSEWHERE -->
+    <section class="section section-end" id="elsewhere">
+      <div class="elsewhere glow-card reveal">
+        <p class="kicker"><span class="num">03</span> Elsewhere</p>
+        <h2>Let’s stay in touch</h2>
+        <p class="section-sub">You can find my code and my papers here.</p>
+        <div class="link-row">
+          <a class="pill-link" href="https://github.com/lolamartini" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-github"/></svg> GitHub
+          </a>
+          <a class="pill-link" href="https://polartrace.studio" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#mark"/></svg> Polartrace
+          </a>
+          <a class="pill-link" href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Martinez%2C%20Lola%20Rosa%22" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-doc"/></svg> Zenodo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Lola Rosa Martinez</p>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </footer>
+
+  <!-- PAPER DIALOG -->
+  <dialog class="paper-dialog" id="paper-dialog" aria-labelledby="pd-title">
+    <div class="pd-shell">
+      <header class="pd-head">
+        <div>
+          <p class="pd-meta" id="pd-meta"></p>
+          <h2 class="pd-title" id="pd-title"></h2>
+          <p class="pd-sub" id="pd-sub"></p>
+        </div>
+        <button class="icon-btn pd-close" id="pd-close" aria-label="Close">
+          <svg aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </header>
+
+      <div class="pd-bar">
+        <div class="seg" role="tablist" aria-label="View">
+          <button role="tab" id="tab-abstract" aria-selected="true" aria-controls="pane-abstract">Abstract</button>
+          <button role="tab" id="tab-pdf" aria-selected="false" aria-controls="pane-pdf">PDF</button>
+          <span class="seg-thumb" aria-hidden="true"></span>
+        </div>
+        <div class="pd-actions">
+          <a class="chip-btn" id="pd-zenodo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg>Zenodo</a>
+          <a class="chip-btn" id="pd-download" download><svg aria-hidden="true"><use href="#i-down"/></svg>PDF</a>
+          <button class="chip-btn" id="pd-cite"><svg aria-hidden="true"><use href="#i-quote"/></svg><span>Cite</span></button>
+          <button class="chip-btn" id="pd-share"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Link</span></button>
+        </div>
+      </div>
+
+      <div class="pd-body">
+        <section class="pane" id="pane-abstract" role="tabpanel" aria-labelledby="tab-abstract">
+          <div class="abstract" id="pd-abstract"></div>
+          <div class="pd-doi" id="pd-doi"></div>
+        </section>
+        <section class="pane" id="pane-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="pdf-tools">
+            <span id="pdf-status">Loading…</span>
+            <div class="pdf-zoom">
+              <button class="icon-btn sm" id="zoom-out" aria-label="Zoom out">−</button>
+              <span id="zoom-label">100%</span>
+              <button class="icon-btn sm" id="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="pdf-pages" id="pdf-pages"></div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ICON SPRITE -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffc2d6"/><stop offset=".55" stop-color="#f07fa8"/><stop offset="1" stop-color="#b9a4ff"/>
+      </linearGradient>
+    </defs>
+    <symbol id="mark" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="14" fill="none" stroke="url(#g-rose)" stroke-width="1.6" opacity=".55"/>
+      <ellipse cx="16" cy="16" rx="12.5" ry="5.2" transform="rotate(-35 16 16)" fill="none" stroke="url(#g-rose)" stroke-width="2.2"/>
+      <circle cx="25.6" cy="9.3" r="2.1" fill="#ffd6e4"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5v6h4v-2c0 3-1 5-4 6M19 7h-4v6h4v-2c0 3-1 5-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  </svg>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
