@@ -1,11 +1,30 @@
 /*
- * Papers shown on the site.
- * To add a paper: copy one entry, drop the PDF in /papers, and fill in the fields.
- * Abstracts use LaTeX between \( ... \) and are rendered with KaTeX.
+ * Everything the site knows about the papers lives in this file.
+ *
+ * To add a paper:
+ *   1. Put the PDF in /papers.
+ *   2. Copy one entry below to the top of PAPERS and fill it in (newest first).
+ *      Abstracts use LaTeX between \( ... \) and \[ ... \].
+ *   3. Run:  node tools/build.mjs
+ *      That rewrites the papers on the home page, the page of each paper,
+ *      the sitemap and the search-engine data. Nothing else needs editing.
+ *
+ * "field" is one of the keys of FIELDS. A new field (say "climate") is one new
+ * line in FIELDS; the home page then lists it, offers it as a filter and adds
+ * its "about" words to the sentence under the name.
  */
+export const AUTHOR = { name: "Lola Rosa Martinez", family: "Martinez", given: "Lola Rosa" };
+
+export const FIELDS = {
+  quantum: { label: "Quantum information", about: ["quantum noise", "quantum algorithms"] },
+  mathematics: { label: "Mathematics", about: ["the algebra underneath them"] },
+  // climate: { label: "Climate dynamics", about: ["tipping points in the ocean’s circulation"] },
+};
+
 export const PAPERS = [
   {
     slug: "keyed-watermarks-quantum-noise",
+    field: "quantum",
     title: "Keyed Watermarks in Quantum Noise",
     subtitle: "Undetectable under LPN, Unforgeable without Quantum Memory",
     date: "2026-12-13",
@@ -23,6 +42,7 @@ export const PAPERS = [
   },
   {
     slug: "certifying-markovian-pauli-noise",
+    field: "quantum",
     title: "Certifying Markovian Pauli Noise",
     subtitle: "An Exponential Memory Advantage and an LPN Barrier",
     date: "2026-12-13",
@@ -40,6 +60,7 @@ export const PAPERS = [
   },
   {
     slug: "unital-matrix-subalgebra-dimensions",
+    field: "mathematics",
     title: "The Dimensions of Unital Matrix Subalgebras",
     subtitle: "A Complete Self-Similar Description",
     date: "2026-12-13",
@@ -65,10 +86,11 @@ export const PAPERS = [
   },
   {
     slug: "optimal-hidden-shift-measurements",
+    field: "quantum",
     title: "Optimal Hidden-Shift Measurements",
     subtitle:
       "and a Polynomial-Time Quantum Algorithm for Shifted Quadratic Characters in Characteristic Three",
-    date: "2026-11-26",
+    date: "2026-11-27",
     dateNote: "v2 with a note added, 29 Nov 2026",
     pages: 23,
     zenodo: "24577607",

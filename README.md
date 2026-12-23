@@ -1,42 +1,51 @@
-# Lola Rosa Martinez — personal site
+# lola.art
 
-A static site (plain HTML, CSS and JavaScript; no build step) hosted on GitHub Pages.
+Personal site of Lola Rosa Martinez: [Polartrace](https://polartrace.studio) and research papers.
 
-## Structure
+A static site with no dependencies to install. Fonts, KaTeX (maths) and PDF.js (the in-page
+PDF reader) are vendored under `assets/`. The only "build" is one Node script that writes the
+parts of the pages that depend on the list of papers.
 
-```
-index.html              the page
-404.html                not-found page
-favicon.svg
-assets/css/style.css    all styles (colours are CSS variables at the top)
-assets/js/main.js       interactions, paper popup, PDF viewer
-assets/js/papers.js     ← the list of papers: edit this to add or change one
-assets/img/             Polartrace screenshots, social preview image
-papers/                 the PDFs shown in the popup
-assets/vendor/          KaTeX (math) and PDF.js (PDF viewer), bundled locally
+## Add a paper
+
+Everything about the papers lives in **`assets/js/papers.js`**. The quickest way in:
+
+```bash
+node tools/add-paper.mjs <zenodo record number> <field>
 ```
 
-## Adding a paper
+This downloads the PDF from Zenodo into `papers/`, adds an entry to the top of `papers.js`
+and rebuilds the site. Then open `papers.js`, write the entry's one-sentence `teaser`, check
+its `pages` and `tags`, put any formulas in the abstract between `\( … \)`, and run:
 
-1. Put the PDF in `papers/` (e.g. `papers/my-new-paper.pdf`).
-2. Open `assets/js/papers.js`, copy an existing entry to the top of the list and fill in
-   `slug`, `title`, `subtitle`, `date`, `pages`, `zenodo` (the record number), `doi`, `pdf`,
-   `tags`, `teaser` and `abstract`. Math in the abstract goes between `\(` and `\)`,
-   and `<` must be written `&lt;`.
-3. Commit and push; GitHub Pages republishes within a minute.
+```bash
+node tools/build.mjs
+```
 
-Each paper has a shareable link: `https://<domain>/#paper/<slug>` (add `/pdf` to open the PDF tab).
+`build.mjs` rewrites, from `papers.js` alone:
 
-## Previewing locally
+- the papers on the home page (titles, abstracts and Zenodo links are plain HTML, with the
+  maths already rendered, so search engines read them without running any script)
+- the sentence under the name, the page description and the structured data for search engines
+- one page per paper at `papers/<slug>/`, with the tags Google Scholar reads
+- `sitemap.xml`
+
+## Fields
+
+Each paper has a `field`, one of the keys of `FIELDS` in `papers.js`. A new field is one new
+line there (label, plus the words it adds to the sentence under the name). Once the site has
+six or more papers in two or more fields, the home page shows buttons to filter by field
+(`FILTER_FROM` in `tools/build.mjs`).
+
+## Preview before publishing
 
 ```bash
 python3 -m http.server 8000
 ```
 
-then open http://localhost:8000.
+or `node tools/build.mjs --preview preview.html` for the home page as one self-contained file.
 
-## Third-party code
+## Deploy
 
-- [KaTeX](https://katex.org) — MIT licence
-- [PDF.js](https://mozilla.github.io/pdf.js/) — Apache 2.0 licence
-- Fonts: Fraunces and Inter — SIL Open Font Licence
+Published by GitHub Pages from the `main` branch (repository root), at the domain in `CNAME`.
+The `.nojekyll` file tells Pages to serve the files as they are.
