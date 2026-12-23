@@ -19,7 +19,7 @@ emailText.textContent = email;
 $("#email-link").href = `mailto:${email}`;
 $("#email-copy").hidden = false;
 $("#email-copy").addEventListener("click", async () => {
-  if (await copy(email)) toast("Address copied");
+  if (await copy(email)) toast("Address copied ✿");
 });
 
 /* ───────── Toast and clipboard ───────── */
@@ -46,9 +46,14 @@ async function copy(text) {
   }
 }
 
-/* ───────── Which section is on screen (top bar and phone tab bar) ───────── */
-const sectionLinks = $$(".top-nav a, .tabbar a");
-const sections = ["top", "polartrace", "papers", "contact"].map((id) => document.getElementById(id));
+/* ───────── Where you are on the page ─────────
+   Every section with data-rail="Name" gets a line in the side rail, in page order.
+   The same check marks the current link in the top bar and the phone tab bar. */
+const sections = $$("[data-rail]");
+$("#rail").innerHTML = sections
+  .map((s) => `<a href="#${s.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#petal"/></svg><span>${s.dataset.rail}</span></a>`)
+  .join("");
+const sectionLinks = $$(".top-nav a, .tabbar a, .rail a");
 function markSection() {
   const line = innerHeight * 0.4;
   let here = sections[0];
@@ -136,7 +141,7 @@ for (const p of papers) {
   const cite = $("[data-cite]", p);
   cite.hidden = false;
   cite.addEventListener("click", async () => {
-    if (await copy($(".bibtex", p).textContent.trim())) toast("BibTeX copied");
+    if (await copy($(".bibtex", p).textContent.trim())) toast("BibTeX copied ✿");
   });
   $("[data-read]", p).addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open the file in a new tab

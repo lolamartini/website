@@ -36,6 +36,9 @@
   --line: rgb(42 14 30 / .13);
   --line-2: rgb(42 14 30 / .3);
   --shadow: 0 30px 60px -30px rgb(120 20 60 / .45);
+  --wash-a: rgb(255 182 210 / .55);
+  --wash-b: rgb(205 190 255 / .4);
+  --btn: linear-gradient(115deg, #d12f6c, #b93a94);
 
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -58,6 +61,9 @@
   --line: rgb(255 214 228 / .13);
   --line-2: rgb(255 214 228 / .32);
   --shadow: 0 30px 70px -30px rgb(0 0 0 / .9);
+  --wash-a: rgb(150 40 100 / .38);
+  --wash-b: rgb(80 60 170 / .28);
+  --btn: linear-gradient(115deg, #ff9cbd, #e9a2f0);
 }
 
 /* ───────────── Base ───────────── */
@@ -67,7 +73,12 @@ html {
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; color: var(--ink);
+  background:
+    radial-gradient(60vw 52vw at 88% -8vw, var(--wash-a), transparent 68%),
+    radial-gradient(46vw 40vw at 4% 30vw, var(--wash-b), transparent 70%),
+    var(--paper);
+  background-repeat: no-repeat;
   font: 400 17px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
@@ -103,7 +114,7 @@ h2 {
 .link:hover { color: var(--rose); text-decoration-color: currentColor; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px;
-  border: 0; border-radius: 999px; background: var(--rose); color: var(--on-rose);
+  border: 0; border-radius: 999px; background: var(--btn); color: var(--on-rose);
   font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer;
   transition: transform .2s var(--ease), box-shadow .2s;
 }
@@ -119,11 +130,12 @@ h2 {
   display: flex; align-items: center; gap: 20px;
   --side: max(var(--gutter), (100% - var(--w)) / 2);
   padding: 0 max(var(--side), env(safe-area-inset-right)) 0 max(var(--side), env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-bottom: 1px solid transparent; transition: border-color .3s;
+  border-bottom: 1px solid transparent; transition: border-color .3s, background .3s;
 }
-.top.is-scrolled { border-bottom-color: var(--line); }
+.top.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 86%, transparent); border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
 .brand {
   display: flex; align-items: center; gap: 10px; margin-right: auto; text-decoration: none;
   font-family: var(--serif); font-style: italic; font-size: 21px; font-variation-settings: "SOFT" 100;
@@ -163,7 +175,12 @@ h2 {
   font-family: var(--serif); font-weight: 330; font-size: clamp(60px, 9.2vw, 136px);
   line-height: .9; letter-spacing: -.04em; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
 }
-.name span { display: block; font-style: italic; font-weight: 300; color: var(--rose); padding-left: .04em; }
+.name span {
+  display: block; font-style: italic; font-weight: 300; padding: 0 .08em .12em .04em; margin-bottom: -.12em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  background: linear-gradient(100deg, var(--rose) 20%, color-mix(in srgb, var(--rose) 45%, var(--lilac)) 95%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content;
+}
 .lede { margin-top: clamp(22px, 3vw, 36px); max-width: 33ch; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--ink-2); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 30px; }
 
@@ -329,7 +346,7 @@ html:not(.js) .filter { display: none; }
   display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 16px 40px;
   padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line-2);
 }
-.avatar { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-2); }
+.avatar { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px color-mix(in srgb, var(--rose) 55%, var(--lilac)), 0 14px 30px -14px var(--rose); }
 .email { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; }
 .email a {
   font-family: var(--serif); font-size: clamp(34px, 6vw, 64px); line-height: 1.1; letter-spacing: -.02em;
@@ -350,6 +367,41 @@ html:not(.js) .filter { display: none; }
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 36px;
   border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted);
 }
+
+.foot { align-items: center; }
+.foot-bloom { width: 30px; height: 30px; color: var(--rose); opacity: .8; }
+.ornament { display: flex; align-items: center; gap: 20px; color: var(--rose); padding-top: 28px; }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: var(--line-2); }
+.ornament svg { width: 46px; height: 46px; }
+.ornament + .contact { border-top: 0; padding-top: clamp(28px, 4vw, 48px); }
+
+/* ───────────── Side rail: where you are on the page (wide screens) ───────────── */
+.rail { display: none; }
+@media (min-width: 1240px) {
+  .rail {
+    position: fixed; z-index: 30; left: 18px; top: 50%; transform: translateY(-50%);
+    display: grid; gap: 2px; padding: 8px 6px; border-radius: 18px;
+  }
+  .rail a {
+    display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 10px 0 4px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 500; text-decoration: none; color: var(--muted); transition: color .2s;
+  }
+  .rail svg { flex: none; width: 18px; height: 18px; color: var(--muted); opacity: .55; transform: scale(.36); transition: transform .35s var(--ease), color .2s; }
+  .rail a:hover { color: var(--ink); }
+  .rail a:hover svg { color: var(--muted); }
+  .rail a[aria-current] { color: var(--ink); font-weight: 600; }
+  .rail a[aria-current] svg { color: var(--rose); opacity: 1; transform: scale(1) rotate(36deg); }
+  /* until there is room beside the page, names show only for the current section and on hover */
+  .rail span { opacity: 0; transition: opacity .2s; }
+  .rail:hover, .rail:focus-within { background: color-mix(in srgb, var(--paper) 92%, transparent); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+  .rail:hover span, .rail:focus-within span { opacity: 1; }
+}
+@media (min-width: 1440px) { .rail a[aria-current] span { opacity: 1; } }
+@media (min-width: 1540px) {
+  .rail span { opacity: 1; }
+  .rail:hover, .rail:focus-within { background: none; box-shadow: none; }
+}
+.is-reading .rail { display: none; }
 
 /* ───────────── Phone tab bar (hidden on larger screens) ───────────── */
 .tabbar { display: none; }
