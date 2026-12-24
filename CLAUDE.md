@@ -60,15 +60,16 @@ fields (`FILTER_FROM` in `tools/build.mjs`).
 
 ## Adding a project
 
-The page is a stack of sections: hero, then one section per project, then Papers, then Contact.
+The page is a stack of sections: hero, About, then one section per project, then Papers, then Contact.
+About (`#about`) is Lola in her own words; keep it to what she has said about herself, and update it when her work changes.
 
 - Give the new `<section>` an `id` and `data-rail="Short name"`. That alone adds it to the side
   rail (wide screens) and to the "where am I" tracking. Keep rail names to one or two words.
 - Put projects before Papers, newest or most important first. Alternate the background
   (`class="band"` is the tinted full-width band, `class="wrap"` the plain page) so neighbours differ.
 - Also add the link by hand in two places: the top bar (`.top-nav`) and the phone tab bar
-  (`.tabbar`). The tab bar holds five items at most and the top bar about five. When there are
-  more than two projects, replace the individual project links there with one "Projects" link
+  (`.tabbar`). The tab bar holds five items at most (it has five now: Home, About, Polartrace, Papers, Contact) and the top
+  bar about five. When a second project is added, replace the individual project links there with one "Projects" link
   to the first project; the side rail keeps listing every project.
 - Polartrace's section (`.pt-*` styles) is the model: a name, one sentence, a paragraph, real
   screenshots or a live demo, and one clear button to the project. Design each project's

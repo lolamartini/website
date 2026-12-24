@@ -126,9 +126,10 @@ const lede = `
 
 const person = {
   "@type": "Person", "@id": SITE + "#lola", name: AUTHOR.name, givenName: AUTHOR.given, familyName: AUTHOR.family,
-  url: SITE, image: SITE + "assets/img/avatar.png", email: "mailto:me@lola.art",
+  url: SITE, image: SITE + "assets/img/avatar.png", email: "mailto:me@lola.art", jobTitle: "Optical engineer",
+  description: "Optical engineer specializing in polarization ray tracing, creator of Polartrace, and author of papers with machine-checked proofs.",
   sameAs: ["https://github.com/lolamartini", "https://polartrace.studio"],
-  knowsAbout: ["Optics", "Polarization", "Lens design", ...fieldsUsed.map((f) => FIELDS[f].label), ...new Set(papers.flatMap((p) => p.topics))],
+  knowsAbout: ["Optical engineering", "Polarization ray tracing", "Lens design", "Scientific software", ...fieldsUsed.map((f) => FIELDS[f].label), ...new Set(papers.flatMap((p) => p.topics))],
 };
 const scholarly = (p) => ({
   "@type": "ScholarlyArticle", "@id": SITE + p.page + "#paper", headline: p.full, name: p.full,
@@ -143,7 +144,8 @@ const scholarly = (p) => ({
 const software = {
   "@type": "SoftwareApplication", name: "Polartrace", url: "https://polartrace.studio", applicationCategory: "Optical design software",
   operatingSystem: "Any (runs in the browser)", author: { "@id": SITE + "#lola" }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  description: "A polarization ray tracer and lens design studio that runs in the browser.",
+  description: "A polarization ray tracer and lens design studio that runs in the browser.", isAccessibleForFree: true,
+  sameAs: ["https://github.com/lolamartini/polartrace"],
 };
 const ld = (graph) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
 
