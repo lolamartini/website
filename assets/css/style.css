@@ -726,7 +726,7 @@ html:not(.js) .filter { display: none; }
   .is-playing .pt-tabs button[aria-selected="true"]::before { animation: fill-x 6s linear both; }
   .pt-verbs { grid-template-columns: repeat(2, 1fr); }
   .pt-note { margin-left: 0; width: 100%; }
-  .paper, .contact { grid-template-columns: 1fr; }
+  .paper, .contact { grid-template-columns: minmax(0, 1fr); } /* minmax: a long formula slides inside its line instead of widening the page */
   .project { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 16px 28px; }
   pre.project-pic { font-size: 10.5px; padding: 0 12px; }
   .paper-side { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }

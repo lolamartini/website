@@ -73,11 +73,15 @@ $("#rail").innerHTML = sections
   .map((s) => `<a href="#${s.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#petal"/></svg><span>${s.dataset.rail}</span></a>`)
   .join("");
 const sectionLinks = $$(".top-nav a, .tabbar a, .rail a");
-function markSection() {
+function sectionHere() {
   const line = innerHeight * 0.4;
   let here = sections[0];
   for (const s of sections) if (s.getBoundingClientRect().top <= line) here = s;
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) here = sections.at(-1);
+  return here;
+}
+function markSection() {
+  const here = sectionHere();
   for (const a of sectionLinks) {
     const on = a.getAttribute("href") === "#" + here.id;
     if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
@@ -87,6 +91,26 @@ function markSection() {
 addEventListener("scroll", markSection, { passive: true });
 addEventListener("resize", markSection);
 markSection();
+
+/* The address follows the reader: once the page comes to rest it names the section on screen. Before, it kept the last
+   link clicked, so a refresh at "#software" could land among the papers, where the reader had scrolled to since. */
+const named = () => { // the section the address is in: its own, or the one around a paper or a part of a section
+  const id = decodeURIComponent(location.hash.slice(1));
+  return id ? document.getElementById(id)?.closest("[data-rail]") ?? null : sections[0];
+};
+function nameSection() {
+  if (location.hash.startsWith("#play/") || $("dialog[open]")) return;
+  const here = sectionHere();
+  if (here !== named()) history.replaceState(history.state, "", here === sections[0] ? location.pathname + location.search : "#" + here.id);
+}
+let resting;
+function followAddress() {
+  // after a refresh the browser goes back to the old height, but opened abstracts have closed: make sure it is the same section
+  const at = named();
+  if (performance.getEntriesByType("navigation")[0]?.type === "reload" && location.hash && at && at !== sectionHere()) at.scrollIntoView({ behavior: "instant" });
+  addEventListener("scroll", () => { clearTimeout(resting); resting = setTimeout(nameSection, 200); }, { passive: true });
+}
+if (document.readyState === "complete") setTimeout(followAddress, 60); else addEventListener("load", () => setTimeout(followAddress, 60));
 
 /* ───────── Polartrace screenshots ─────────
    Plays only while on screen; stops for good once someone picks a screenshot themselves. */

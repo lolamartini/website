@@ -103,6 +103,7 @@ Something she mentions in passing is not a request to print it: show it to her f
 - A new *section* needs an `id` and `data-rail="Short name"`, which adds it to the side rail, and a link by hand in the top bar
   (`.top-nav`, also in `header` in `tools/build.mjs`) and the phone tab bar (`.tabbar`, five items at most, full now).
 - The frame of the live demos (`#pt-demos`) must be exactly as tall as what is in it, so no border on it: 2px hidden inside swallowed the mouse wheel.
+- The address follows the section on screen (`nameSection` in `main.js`), so a refresh stays where the reader was. A section needs `data-rail` for that.
 - Every section is transparent, so the moving background shows through (Lola's choice): do not give one its own background.
   Use `class="band"` with a `.wrap` inside, or `class="wrap"`.
 - If the project has its own site, check that site has a `sitemap.xml`, a `robots.txt` that allows crawlers, and a page description.
