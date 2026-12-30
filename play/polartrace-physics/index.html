@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- polartrace from its site, copied by tools/update-play.mjs from https://github.com/lolamartini/polartrace -->
-<meta name="description" content="Twelve live optics demos: polarization, Fresnel reflection, coatings, diffraction, crystals, gratings and stray light. From Polartrace, free and open source.">
+<meta name="description" content="Twelve live optics demos: polarization, Fresnel reflection, coatings, diffraction, crystals, gratings, and stray light. From Polartrace, free and open source.">
 <link rel="canonical" href="https://polartrace.studio/">
 <link rel="icon" type="image/svg+xml" href="app-icon.svg">
 <script>/* added by lola.art (tools/update-play.mjs) */
@@ -620,6 +620,7 @@ body > *:not(main, script, style, .px), main > *:not(.hero), .htop, .rail, .prog
 .slide h3, .pxh h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; letter-spacing: -.01em; font-stretch: 100%; } .slide h3 { font-size: 25px; margin: 0; }
 .slide .side > p { display: block; font-size: 15px; }
 .slide .side > * { flex-shrink: 0; }
+.car:not(.full) .slide .side { overscroll-behavior: auto; } /* the wheel goes on to the page around the demos */
 @media (min-width: 981px) { .car:not(.full) .track { flex: none; min-height: 0; } .car:not(.full) .viz { min-height: 460px; } }
 @media (max-width: 700px) {
   .hero .cbar { padding: 6px 8px 6px 12px; }

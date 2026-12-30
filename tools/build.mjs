@@ -29,7 +29,7 @@ const write = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true })
 /* ── small helpers ── */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const unesc = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1));
+const list = (a) => (a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + ", and " + a.at(-1)); // with the Oxford comma
 const longDate = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 
@@ -122,7 +122,7 @@ const papersHtml = `
 ${papers.map(article).join("\n")}
       `;
 
-const description = `Lola Rosa Martinez: free, open-source software for lens design (Polartrace), electronics, drone films and sound, and papers on ${about.replace("the algebra underneath them", "matrix algebra")}.`;
+const description = `Lola Rosa Martinez: free, open-source software for lens design (Polartrace), electronics, drone films, and sound, plus papers on ${about.replace("the algebra underneath them", "matrix algebra")}.`;
 const lede = `
         <p class="lede">
           I make free, open-source tools for engineers to build and artists to create.
@@ -167,12 +167,12 @@ const projects = [
     text: "An electronics workbench that takes a product from its first circuit to factory files, and shows what every change does to the finished thing. It opens on a survey drone; there is also a levitator that holds beads in mid-air with sound, and a pair of AR glasses with a projector lens designed in Polartrace.",
     agents: "On your own computer, your agent can draw circuits, place and route boards, run the checks and simulations, and prepare the factory files, while you watch every change.",
     agentsLink: ["Connect your agent", "https://github.com/lolamartini/soldiva#working-with-an-ai-app"],
-    caution: "Please be careful with it: a design could overheat, catch fire or hurt someone. Have a qualified electronics engineer check it before you build, and test with extreme caution.",
+    caution: "Please be careful with it: a design could overheat, catch fire, or hurt someone. Have a qualified electronics engineer check it before you build, and test with extreme caution.",
     facts: ["Early and experimental", "No hardware from it has been built and tested yet", "Runs in your browser"],
     pictures: [
       ["soldiva-levitator", "Two round purple circuit boards on brass posts in Soldiva, with bright and dark bands of simulated sound between them and six small beads circling in a double helix", "An acoustic levitator: six beads held up by sound. The bright bands are the simulated sound."],
-      ["soldiva-glasses-apart", "A pair of tortoiseshell AR glasses in Soldiva, pulled apart to show the circuit boards, battery, flex cable and projector inside", "AR glasses, pulled apart to show the boards, battery and projector inside."],
-      ["soldiva-drone", "A survey drone in Soldiva, partly taken apart, with every part labelled", "A survey drone, partly taken apart. Every change shows what it does to the flight."],
+      ["soldiva-glasses-apart", "A pair of tortoiseshell AR glasses in Soldiva, pulled apart to show the circuit boards, battery, flex cable, and projector inside", "AR glasses, pulled apart to show the boards, battery, and projector inside."],
+      ["soldiva-drone", "A survey drone in Soldiva, partly taken apart, with every part labeled", "A survey drone, partly taken apart. Every change shows what it does to the flight."],
       ["soldiva-board", "The drone’s flight controller board in Soldiva: violet, with gold pads and pink and blue tracks", "The drone’s flight controller. Pink tracks run on the front, blue on the back."],
       ["soldiva-levitator-board", "The underside of the levitator’s round purple circuit board, covered in small chips", "The underside of the levitator’s base board."],
       ["soldiva-glasses", "The finished tortoiseshell AR glasses in Soldiva", "The finished glasses, with everything in its real place."],
@@ -182,7 +182,7 @@ const projects = [
     name: "Swoopera", repo: "swoopera", play: "swoopera", category: "Film planning software",
     text: "Your whole film, in one fell swoop. Choreograph every move, see the scene through the drone’s eyes, and export a flight plan.",
     facts: ["Early and experimental", "Not yet flown on a real drone", "Runs in your browser"],
-    agents: "On your own computer, your agent can build scenes, plan shots, look through the drone’s camera, run the flight check and fix what it finds. You watch it work and can stop it at any time. It never flies a drone.",
+    agents: "On your own computer, your agent can build scenes, plan shots, look through the drone’s camera, run the flight check, and fix what it finds. You watch it work and can stop it at any time. It never flies a drone.",
     agentsLink: ["Connect your agent", "https://github.com/lolamartini/swoopera#ai-agents"],
     pictures: [
       ["swoopera-chase", "Two cars race across a red desert in Swoopera. A line shows the drone’s path, a white frame where its camera looks, and a small picture what it sees", "A desert car chase. The line is the drone’s path, and the small picture is what its camera sees."],
@@ -197,8 +197,8 @@ const projects = [
     aside: " The cat on the moon is part of a sound.", // about the picture, so only beside it
     facts: ["Early and experimental", "Runs in your browser"],
     pictures: [
-      ["phantascope-cat", "Two charts of frequency against time. The first holds drawings of stars, a cat on a crescent moon, a cloud and a shooting star. The second is the finished sound, with the same drawings in the same places", "Above, the pictures you put in. Below, the sound that comes out."],
-      ["phantascope-whale", "The Sound lab in Phantascope with a whale, a jellyfish and three fish hidden in a sound", "A whale and friends, hidden in a sound."],
+      ["phantascope-cat", "Two charts of frequency against time. The first holds drawings of stars, a cat on a crescent moon, a cloud, and a shooting star. The second is the finished sound, with the same drawings in the same places", "Above, the pictures you put in. Below, the sound that comes out."],
+      ["phantascope-whale", "The Sound lab in Phantascope with a whale, a jellyfish, and three fish hidden in a sound", "A whale and friends, hidden in a sound."],
       ["phantascope-lights", "The Lights room in Phantascope playing a blue pattern in time with a song", "A light show, playing in time with a song."],
       ["phantascope-score", "The Score room in Phantascope with a piano part", "Writing a piano part."],
       ["phantascope-mix", "The Mix room in Phantascope with four tracks playing", "Mixing four instruments."],
@@ -452,7 +452,7 @@ ${papers.map((p) => `- [${p.full}](${SITE}${p.md || p.page}): ${p.teaser} ${long
 
 ## Software
 
-- [Polartrace](https://polartrace.studio): ${software.description} Runs at https://polartrace.studio/app.html and ${SITE}play/polartrace/. Free and open source: https://github.com/lolamartini/polartrace. For AI agents: an MCP server (\`python -m polartrace.mcp\`), a Python workspace and a JSON API, so an agent can design, optimize and tolerance a lens from a brief. Set-up: https://github.com/lolamartini/polartrace/blob/HEAD/docs/agents/README.md
+- [Polartrace](https://polartrace.studio): ${software.description} Runs at https://polartrace.studio/app.html and ${SITE}play/polartrace/. Free and open source: https://github.com/lolamartini/polartrace. For AI agents: an MCP server (\`python -m polartrace.mcp\`), a Python workspace, and a JSON API, so an agent can design, optimize, and tolerance a lens from a brief. Set-up: https://github.com/lolamartini/polartrace/blob/HEAD/docs/agents/README.md
 ${projects.map((p) => `- [${p.name}](${p.url}): ${p.text} ${p.facts.join(". ")}.${p.play ? ` Runs at ${SITE}play/${p.play}/.` : ""} Free and open source.${p.agents ? ` For AI agents: ${p.agents} ${p.agentsLink[1]}` : ""}`).join("\n")}
 
 ## Contact

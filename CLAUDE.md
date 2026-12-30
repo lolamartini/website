@@ -102,6 +102,7 @@ Something she mentions in passing is not a request to print it: show it to her f
   characteristic of it, and add it to the structured data and `llms.txt` by hand (next to `software` in `tools/build.mjs`).
 - A new *section* needs an `id` and `data-rail="Short name"`, which adds it to the side rail, and a link by hand in the top bar
   (`.top-nav`, also in `header` in `tools/build.mjs`) and the phone tab bar (`.tabbar`, five items at most, full now).
+- The frame of the live demos (`#pt-demos`) must be exactly as tall as what is in it, so no border on it: 2px hidden inside swallowed the mouse wheel.
 - Every section is transparent, so the moving background shows through (Lola's choice): do not give one its own background.
   Use `class="band"` with a `.wrap` inside, or `class="wrap"`.
 - If the project has its own site, check that site has a `sitemap.xml`, a `robots.txt` that allows crawlers, and a page description.
@@ -154,7 +155,7 @@ engine will list a page.
 - Phones are first-class: check 390 px wide. Bottom tab bar, 44 px touch targets, safe areas.
 - Keep pages tight (`--sec` sets the space between sections) and a paper's details to one quiet line: Lola finds stacked details cluttered.
 - Links in running text are exactly the color of the text around them, in a subtle italic (not inside papers) with a hairline rose underline (a brighter word with a thick bar looked weird to her), never rose text (it looked "already clicked" to Lola).
-- Words: plain, sentence case, first person, no hype.
+- Words: plain, sentence case, first person, no hype. American spelling and the Oxford comma (Lola's choice). A paper's abstract keeps the wording of its PDF.
 
 ## Preview and checks
 

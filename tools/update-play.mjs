@@ -27,7 +27,7 @@ const APPS = {
   "polartrace-physics": { // the live demos at the top of Polartrace's own site, shown in the Polartrace section
     repo: "polartrace", url: "https://polartrace.studio/", icon: "site/favicon.svg", change: demosOnly,
     canonical: "https://polartrace.studio/",
-    about: "Twelve live optics demos: polarization, Fresnel reflection, coatings, diffraction, crystals, gratings and stray light. From Polartrace, free and open source.",
+    about: "Twelve live optics demos: polarization, Fresnel reflection, coatings, diffraction, crystals, gratings, and stray light. From Polartrace, free and open source.",
   },
   soldiva: {
     repo: "soldiva", from: "web", icon: "web/soldiva.svg", formerly: "Solderbird", skip: /^(js\/)?tests|^(build|sweep)\.html$|\.ico$/,
@@ -35,19 +35,19 @@ const APPS = {
     warning: {
       title: "Please be careful with this one",
       text: "Soldiva is an early experiment. No hardware designed with it has been built and tested yet. Its simulations can be wrong, and passing every check does not make a design safe.",
-      points: ["Anything you make with it could overheat, catch fire, crash or hurt someone.", "Have a qualified electronics engineer check a design before you order it.", "Lithium batteries can catch fire. Use protected cells and the right charger.", "Never use a design from here for mains voltage or medical equipment, or where a fault could injure someone."],
+      points: ["Anything you make with it could overheat, catch fire, crash, or hurt someone.", "Have a qualified electronics engineer check a design before you order it.", "Lithium batteries can catch fire. Use protected cells and the right charger.", "Never use a design from here for mains voltage or medical equipment, or where a fault could injure someone."],
       more: ["All the safety notes", "https://github.com/lolamartini/soldiva#readme"],
     },
-    about: "Soldiva: an electronics workbench in your browser, from the first circuit to factory files. Free, open source and experimental.",
+    about: "Soldiva: an electronics workbench in your browser, from the first circuit to factory files. Free, open source, and experimental.",
   },
   swoopera: {
     repo: "swoopera", formerly: "Skycrew", from: "web", icon: "web/logo.svg", skip: /^tests/,
     later: "vendor/onnx/", // 28 MB, only for "Place from a video": not fetched ahead
-    about: "Swoopera: plan drone camera moves for a film in your browser, see what the drone will see, and export a flight plan. Free, open source and experimental.",
+    about: "Swoopera: plan drone camera moves for a film in your browser, see what the drone will see, and export a flight plan. Free, open source, and experimental.",
   },
   phantascope: {
     repo: "phantascope", from: "dist/Phantascope.html", icon: "logo/app-icon.svg",
-    about: "Phantascope: a sound studio in a single web page. Make sounds from mathematics, hide pictures in them, write and record music. Free, open source and experimental.",
+    about: "Phantascope: a sound studio in a single web page. Make sounds from mathematics, hide pictures in them, write and record music. Free, open source, and experimental.",
   },
 };
 
@@ -104,6 +104,7 @@ body > *:not(main, script, style, .px), main > *:not(.hero), .htop, .rail, .prog
 .slide h3, .pxh h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; letter-spacing: -.01em; font-stretch: 100%; } .slide h3 { font-size: 25px; margin: 0; }
 .slide .side > p { display: block; font-size: 15px; }
 .slide .side > * { flex-shrink: 0; }
+.car:not(.full) .slide .side { overscroll-behavior: auto; } /* the wheel goes on to the page around the demos */
 @media (min-width: 981px) { .car:not(.full) .track { flex: none; min-height: 0; } .car:not(.full) .viz { min-height: 460px; } }
 @media (max-width: 700px) {
   .hero .cbar { padding: 6px 8px 6px 12px; }
