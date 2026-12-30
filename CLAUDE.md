@@ -85,7 +85,7 @@ Something she mentions in passing is not a request to print it: show it to her f
 
 - **A smaller project**: read its README first, then add an entry to `projects` in `tools/build.mjs`: a sentence or two in plain
   words, one quiet line of facts (say honestly if it is early or experimental), an `agents` line only if it really has tooling for AI agents (Lola wants that highlighted, labelled "Agentic tooling": visible text on the site avoids the word "AI", which can scare people), its repository, and its pictures from its README, best first, in
-  `assets/img/software/` (see the comment above `projects`). Visitors browse them on the page and zoom in full screen by clicking a picture (no button on it: Lola found that unnecessary). Keep a map's © line in its caption. The build writes the row, the structured data and `llms.txt`.
+  `assets/img/software/` (see the comment above `projects`). Visitors browse them on the page and zoom in full screen by clicking a picture (no button on it: Lola found that unnecessary). Keep a map's © line in its caption. The small picture (16:9) must show the whole object with room around it, never cut off. The build writes the row, the structured data and `llms.txt`.
 - **An app that runs in the browser** also gets a playground: add it to `APPS` in `tools/update-play.mjs` (its public repository, and the folder or
   single HTML file to serve, and its icon as an SVG), run that, run `node tools/check-play.mjs`, and add `play: "<name>"` to its entry in `projects`. The button, its place in the bar of icons at the top of Software (`#dock`), the
   sitemap, `llms.txt` and the automatic updates follow. It must work from any folder (relative addresses only). Lola does not want to buy a domain
