@@ -2,7 +2,7 @@
 /*
  * Puts the newest versions of Lola's browser apps into play/, where the home page opens them.
  *   node tools/update-play.mjs             all of them
- *   node tools/update-play.mjs skycrew     only that one
+ *   node tools/update-play.mjs swoopera     only that one
  * GitHub runs this by itself every few hours (.github/workflows/update-play.yml), so there is normally no need to.
  * Never edit play/ by hand: this replaces it.
  * Polartrace comes from its own site, where it is already built and checked; the others from their repositories.
@@ -14,7 +14,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-/* from: the folder or single HTML file to serve. url: take a finished page from there instead, with the files it loads.
+/* formerly: the name the app had: play/<old name>/ leads to the new address.
+   from: the folder or single HTML file to serve. url: take a finished page from there instead, with the files it loads.
    icon: the app's icon in its repository. skip: files the app does not need. */
 const APPS = {
   polartrace: {
@@ -28,21 +29,21 @@ const APPS = {
     canonical: "https://polartrace.studio/",
     about: "Twelve live optics demos: polarization, Fresnel reflection, coatings, diffraction, crystals, gratings and stray light. From Polartrace, free and open source.",
   },
-  solderbird: {
-    repo: "solderbird", from: "web", icon: "web/solderbird.svg", skip: /^(js\/)?tests|^(build|sweep)\.html$|\.ico$/,
+  soldiva: {
+    repo: "soldiva", from: "web", icon: "web/soldiva.svg", formerly: "Solderbird", skip: /^(js\/)?tests|^(build|sweep)\.html$|\.ico$/,
     // the words of its README's safety note; keep them in step with it
     warning: {
       title: "Please be careful with this one",
-      text: "Solderbird is an early experiment. No hardware designed with it has been built and tested yet. Its simulations can be wrong, and passing every check does not make a design safe.",
+      text: "Soldiva is an early experiment. No hardware designed with it has been built and tested yet. Its simulations can be wrong, and passing every check does not make a design safe.",
       points: ["Anything you make with it could overheat, catch fire, crash or hurt someone.", "Have a qualified electronics engineer check a design before you order it.", "Lithium batteries can catch fire. Use protected cells and the right charger.", "Never use a design from here for mains voltage or medical equipment, or where a fault could injure someone."],
-      more: ["All the safety notes", "https://github.com/lolamartini/solderbird#readme"],
+      more: ["All the safety notes", "https://github.com/lolamartini/soldiva#readme"],
     },
-    about: "Solderbird: an electronics workbench in your browser, from the first circuit to factory files. Free, open source and experimental.",
+    about: "Soldiva: an electronics workbench in your browser, from the first circuit to factory files. Free, open source and experimental.",
   },
-  skycrew: {
-    repo: "skycrew", from: "web", icon: "web/logo.svg", skip: /^tests/,
+  swoopera: {
+    repo: "swoopera", formerly: "Skycrew", from: "web", icon: "web/logo.svg", skip: /^tests/,
     later: "vendor/onnx/", // 28 MB, only for "Place from a video": not fetched ahead
-    about: "Skycrew: plan drone camera moves for a film in your browser, see what the drone will see, and export a flight plan. Free, open source and experimental.",
+    about: "Swoopera: plan drone camera moves for a film in your browser, see what the drone will see, and export a flight plan. Free, open source and experimental.",
   },
   phantascope: {
     repo: "phantascope", from: "dist/Phantascope.html", icon: "logo/app-icon.svg",
@@ -216,6 +217,17 @@ for (const [slug, app] of Object.entries(APPS)) {
       .map((f) => join(f.parentPath, f.name).slice(to.length + 1).replaceAll("\\", "/"));
     if (app.skip) for (const f of list()) if (app.skip.test(f)) rmSync(join(to, f));
     cpSync(join(tmp, app.icon), join(to, "app-icon.svg"));
+    if (app.formerly) {
+      const name = app.about.split(":")[0], old = join(ROOT, "play", app.formerly.toLowerCase());
+      rmSync(old, { recursive: true, force: true });
+      mkdirSync(old);
+      writeFileSync(join(old, "index.html"), `<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>${name}</title>
+<link rel="canonical" href="https://lola.art/play/${slug}/">
+<meta http-equiv="refresh" content="0; url=../${slug}/">
+<p>${app.formerly} is now called <a href="../${slug}/">${name}</a>.</p></html>
+`);
+    }
     for (const l of ["LICENSE", "LICENSE-MIT", "LICENSE-APACHE"]) if (existsSync(join(tmp, l))) cpSync(join(tmp, l), join(to, l));
     const html = (app.change ?? String)(readFileSync(page, "utf8")), head = html.match(/<meta charset=[^>]*>/i)?.[0];
     if (!head) throw new Error(`${slug}: no <meta charset> to add to`);

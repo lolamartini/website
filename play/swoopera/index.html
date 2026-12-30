@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- swoopera 7d8b99b, 2026-12-30, copied by tools/update-play.mjs from https://github.com/lolamartini/swoopera -->
+<meta name="description" content="Swoopera: plan drone camera moves for a film in your browser, see what the drone will see, and export a flight plan. Free, open source and experimental.">
+<link rel="canonical" href="https://lola.art/play/swoopera/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lola Rosa Martinez">
+<meta property="og:title" content="Swoopera">
+<meta property="og:description" content="Plan drone camera moves for a film in your browser, see what the drone will see, and export a flight plan. Free, open source and experimental.">
+<meta property="og:url" content="https://lola.art/play/swoopera/">
+<meta property="og:image" content="https://lola.art/assets/img/cards/swoopera.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swoopera, open in the browser">
+<meta name="twitter:card" content="summary_large_image">
+<script>/* added by lola.art (tools/update-play.mjs) */
+(() => {
+  if (parent === self) return;
+  const contexts = new Set(), media = new Set();
+  let resting = [];
+  for (const name of ["AudioContext", "webkitAudioContext"]) {
+    const Base = self[name];
+    if (Base) self[name] = class extends Base { constructor(...a) { super(...a); contexts.add(this); } };
+  }
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { media.add(this); return play.call(this); };
+  addEventListener("message", (e) => {
+    if (e.source !== parent) return;
+    if (e.data === "lola:rest") {
+      for (const c of contexts) if (c.state === "running") { c.suspend(); resting.push(() => c.resume()); }
+      for (const m of media) if (!m.paused) { m.pause(); resting.push(() => m.play()); }
+      media.clear();
+    } else if (e.data === "lola:wake") { for (const go of resting) go(); resting = []; }
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swoopera</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><img src="logo.svg" alt="" width="26" height="26"> <span>Swoopera</span></div>
+  <input id="proj-name" class="ghost" aria-label="Film name" spellcheck="false">
+  <div class="seg" id="mode" role="group" aria-label="Mode">
+    <button data-mode="plan" title="Design shots with keyframes">Plan</button>
+    <button data-mode="fly" title="Fly the drone yourself (F)">Fly</button>
+  </div>
+  <label class="pick">Frame <select id="aspect"></select></label>
+  <span class="grow"></span>
+  <button id="undo" class="icon" title="Undo (Ctrl+Z)">↶</button>
+  <button id="redo" class="icon" title="Redo (Ctrl+Y)">↷</button>
+  <button id="more" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <div id="menu">
+  <button id="keys" class="icon" title="The keyboard and controller, at a glance (?)">?<span class="ph"> Help</span></button>
+  <button id="examples" title="Example films to watch or take apart">Examples</button>
+  <button id="new" title="Start a new film, or open an example">New</button>
+  <button id="open" title="Your films, kept in this browser, and films saved as files">Open</button>
+  <button id="save">Save</button>
+  <button id="export" class="primary" title="Save the film as a video, or make files for the drone">Export</button>
+  <button class="ph" data-press="#video">🎞 Save as video</button>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <input id="logfile" type="file" accept=".csv,.txt,.tsv,.log,.srt,.gpx,.kml,.json,.geojson,.bin,.logbin,text/csv" hidden>
+  <input id="modelfile" type="file" accept=".glb,.gltf,model/gltf-binary" hidden>
+  <input id="musicfile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" hidden>
+  <input id="spacefile" type="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv" hidden>
+  <input id="clipfile" type="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv" hidden>
+</header>
+
+<nav id="tabs" aria-label="Scenes"></nav>
+
+<main>
+  <section id="filmboard" hidden></section>
+  <aside id="left">
+    <section>
+      <h2><span>Shots in <b id="shots-title"></b></span> <button id="add-shot" class="mini primary">＋ New shot</button></h2>
+      <div id="shots"></div>
+    </section>
+    <section>
+      <h2>On set</h2>
+      <div id="things"></div>
+      <div class="adders">
+        <button data-add="person">＋ Person</button><button data-add="tree">＋ Tree</button><button data-add="block">＋ Building</button><button data-add="car">＋ Car</button><button data-add="cat">＋ Cat</button><button data-add="bird">＋ Bird</button><button data-add="bee">＋ Bumblebee</button><button data-add="model" title="A .glb file from Unreal Engine, Blender or another 3D tool">＋ 3D model</button><button data-add="place" title="Build a real place in 3D from a video of it">＋ Place from a video…</button>
+      </div>
+    </section>
+    <section>
+      <h2>Scene</h2>
+      <div id="scene"></div>
+    </section>
+  </aside>
+
+  <section id="stage">
+    <div id="frame">
+      <i class="third v1"></i><i class="third v2"></i><i class="third h1"></i><i class="third h2"></i>
+      <canvas id="ghost"></canvas><div id="fade"></div><div id="title-card"></div><div id="credits"></div><div id="aim-mark" hidden></div>
+      <div id="hud-top"><span id="rec">● REC</span><span id="hud-name"></span></div>
+      <div id="hud"></div>
+    </div>
+    <button id="pip" title="Swap views (V)"><span id="pip-label"></span></button>
+    <div id="view-label"></div>
+    <div id="clipside" hidden><video muted playsinline preload="auto"></video><span>The clip</span><button title="Take the clip away (it is not part of the film)">✕</button></div>
+    <button id="near" title="Bring the Director's view in close and keep it with the person this shot is about. Drag and scroll still turn and zoom. (N)">◎ Near<span class="wide"> the hero</span></button>
+    <div id="roam-hint" title="Move the Director's view: W A S D across the set, Q E turn, R up, C down, hold Shift to go faster. A game controller works too: left stick moves, right stick looks round, R1 / L1 up and down, the triggers come closer and back off.">W A S D · Q E · R C move this view</div>
+    <div id="viewbar"><button id="frame-it" title="Bring the Director's view to whatever is chosen: a person, a prop or a keyframe. With nothing chosen, to the person this shot is about. (G, or double-click the thing)">⌖ Frame<span class="wide"> this</span></button><button id="here" title="The drone goes where this view is, looking the same way: it moves the chosen keyframe, or makes one at the playhead. (P)">⬇ <span class="wide">Put the drone here</span><span class="ph">Drone here</span></button><span id="spots" role="group" aria-label="Saved viewpoints"></span></div>
+    <div id="fly-help"></div>
+    <div id="sticks"><div class="stick" data-stick="l"><i></i><span></span></div>
+      <div class="stick-keys"><button data-hold="up" data-by="1"></button><button data-hold="zoom" data-by="1">＋<small>Zoom in</small></button><button data-hold="up" data-by="-1"></button><button data-hold="zoom" data-by="-1">－<small>Zoom out</small></button></div>
+      <div class="stick" data-stick="r"><i></i><span></span></div></div>
+    <div id="practice" hidden><svg viewBox="0 0 118 100" aria-hidden="true"><circle class="rim" cx="50" cy="50" r="46"/><circle class="rim in" cx="50" cy="50" r="21"/><path class="me" d="M50 42 L56 57 L50 53 L44 57 Z"/><circle id="pr-dot" cx="50" cy="50" r="6"/><line class="rim" x1="109" x2="109" y1="8" y2="92"/><line class="me-up" x1="103" x2="115" y1="50" y2="50"/><circle id="pr-up" cx="109" cy="50" r="5"/></svg><div><b id="pr-say"></b><span>Map: you are the arrow, the dot is where the plan is. The bar is higher or lower. Keep the ring in the middle of the picture.</span></div></div>
+    <div id="tool-bar" hidden><span id="tool-say"></span><span id="tool-more"></span><button id="tool-done">Done</button></div>
+    <div id="draw-bar" hidden><span id="draw-say"></span><button id="draw-done">Done</button></div>
+    <div id="fly-warn" role="status" hidden></div>
+    <div id="count" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="filmbar">
+      <button data-fb="prev" title="Back to the start of this scene, or the scene before (Page Up)">⏮</button>
+      <button data-fb="play" class="big" title="Play / pause (Space)">▶</button>
+      <button data-fb="next" title="The next scene (Page Down)">⏭</button>
+      <span id="fb-time">0:00 / 0:00</span>
+      <div id="fb-track" title="Click or drag to move through the film"><div id="fb-scenes"></div><i id="fb-fill"></i></div>
+      <button data-fb="pip" title="Show or hide the small Director's view while the film plays (D)">◰</button>
+      <button data-fb="swap" title="Swap the pictures: watch from the Director's view, with the film in the small one. Drag, scroll or W A S D to move about (V)">⇄</button>
+      <button data-fb="near" title="Keep the Director's view close to the person each shot is about (N)">◎</button>
+      <button data-fb="full" title="Full screen on and off (the film keeps its place)">⛶</button>
+      <button data-fb="close" title="Stop the film and go back to editing (Esc)">✎ <span class="wide">Edit</span></button>
+    </div>
+  </section>
+
+  <aside id="right"></aside>
+</main>
+
+<footer id="dock">
+  <div id="transport">
+    <button id="rewind" class="icon" title="Back to the start">⏮</button>
+    <button id="play" class="icon big" title="Play / pause (Space)">▶</button>
+    <span id="clock">0:00.0</span>
+    <button id="play-scene" title="Play the shots of this scene, with their transitions">▶ Scene</button>
+    <button id="play-all" title="Play the film from where you are, through the drone camera. Controls appear over the picture; Esc goes back to planning.">▶ Film</button>
+    <button id="fullscreen" title="Play the film filling the screen, from where you are. Leaving full screen keeps your place.">⛶ Full screen</button>
+    <button id="add-key" title="Add a keyframe at this moment (K)">＋ Keyframe</button>
+    <button id="board-toggle" title="Show or hide the storyboard: a picture of every shot">▦ Storyboard</button>
+    <button id="video" title="Save the film as a video file (MP4 where the browser can)">🎞 Save as video</button>
+    <button id="rehearse" hidden title="The actors move while you fly, and nothing is recorded (T)">▶ Rehearse</button>
+    <button id="practise" hidden title="Fly the chosen shot by hand, chasing a pale drone that flies the plan (G)">◎ Practise shot</button>
+    <button id="record" class="rec" hidden title="Record your flight as a new shot, with everyone starting from their marks (R)">● Record flight</button>
+    <button id="again" hidden title="Put the drone and the actors back where the take or rehearsal began. A take still running is dropped and started again. (Backspace)">↺ Try again</button>
+    <span id="pad-tools" hidden>
+      <label class="padpick">Controller <select id="pad-layout" title="How the sticks work"></select></label>
+      <button id="pad-overlay" title="Show or hide the controls picture (H)">🎮 Controls</button>
+    </span>
+    <button id="pad-settings" title="Controller settings: sensitivity, rumble and the DualSense triggers" aria-label="Controller settings">⚙<span class="wide"> Controller settings</span></button>
+    <span id="pad-status"></span>
+  </div>
+  <div id="board" aria-label="Storyboard"></div>
+  <div id="timeline"></div>
+</footer>
+
+<!-- phones only: one panel at a time, under the picture -->
+<nav id="panels" aria-label="Panels">
+  <button data-panel="" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 4-5 5 5"/></svg><span>Picture</span></button>
+  <button data-panel="shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h16l-2 4M9 5L7 9M15 5l-2 4"/></svg><span>Shots</span></button>
+  <button data-panel="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M4 20c0-5 2-7 5-7s5 2 5 7M18 20v-5M18 5l-3 5h6zM18 10l-3 5h6z"/></svg><span>On set</span></button>
+  <button data-panel="scene"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span>Scene</span></button>
+  <button data-panel="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Edit</span></button>
+  <button data-panel="check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><span>Check</span><b hidden></b></button>
+</nav>
+
+<div id="video-bar" hidden><div class="vb"><span class="vdot">●</span><span id="video-text">Recording the video</span><i><b id="video-fill"></b></i><button id="video-cancel" title="Stop and save nothing (Esc)">Cancel</button></div></div>
+<div id="tour" hidden></div>
+<div id="agent" role="status" hidden><span></span><button title="The agent can do nothing more here">Stop</button></div>
+<div id="other" role="alert" hidden><span><b>Swoopera is open in another window</b>, and that one has just saved. This window has stopped saving, so nothing gets wiped out. Which film should be kept?</span><button data-other="mine" class="primary">This one</button><button data-other="theirs">The other one</button></div>
+<dialog id="dlg"></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

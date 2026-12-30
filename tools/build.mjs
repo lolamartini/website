@@ -162,33 +162,33 @@ const software = {
    `agents`: what AI agents can do with it, only if it really has tooling for them. */
 const projects = [
   {
-    name: "Solderbird", repo: "solderbird", play: "solderbird", category: "Electronics design software",
+    name: "Soldiva", repo: "soldiva", play: "soldiva", category: "Electronics design software",
     note: "Early and experimental: have an engineer check any design before you build it.",
     text: "An electronics workbench that takes a product from its first circuit to factory files, and shows what every change does to the finished thing. It opens on a survey drone; there is also a levitator that holds beads in mid-air with sound, and a pair of AR glasses with a projector lens designed in Polartrace.",
     agents: "On your own computer, your agent can draw circuits, place and route boards, run the checks and simulations, and prepare the factory files, while you watch every change.",
-    agentsLink: ["Connect your agent", "https://github.com/lolamartini/solderbird#working-with-an-ai-app"],
+    agentsLink: ["Connect your agent", "https://github.com/lolamartini/soldiva#working-with-an-ai-app"],
     caution: "Please be careful with it: a design could overheat, catch fire or hurt someone. Have a qualified electronics engineer check it before you build, and test with extreme caution.",
     facts: ["Early and experimental", "No hardware from it has been built and tested yet", "Runs in your browser"],
     pictures: [
-      ["solderbird-levitator", "Two round purple circuit boards on brass posts in Solderbird, with bright and dark bands of simulated sound between them and six small beads circling in a double helix", "An acoustic levitator: six beads held up by sound. The bright bands are the simulated sound."],
-      ["solderbird-glasses-apart", "A pair of tortoiseshell AR glasses in Solderbird, pulled apart to show the circuit boards, battery, flex cable and projector inside", "AR glasses, pulled apart to show the boards, battery and projector inside."],
-      ["solderbird-drone", "A survey drone in Solderbird, partly taken apart, with every part labelled", "A survey drone, partly taken apart. Every change shows what it does to the flight."],
-      ["solderbird-board", "The drone’s flight controller board in Solderbird: violet, with gold pads and pink and blue tracks", "The drone’s flight controller. Pink tracks run on the front, blue on the back."],
-      ["solderbird-levitator-board", "The underside of the levitator’s round purple circuit board, covered in small chips", "The underside of the levitator’s base board."],
-      ["solderbird-glasses", "The finished tortoiseshell AR glasses in Solderbird", "The finished glasses, with everything in its real place."],
+      ["soldiva-levitator", "Two round purple circuit boards on brass posts in Soldiva, with bright and dark bands of simulated sound between them and six small beads circling in a double helix", "An acoustic levitator: six beads held up by sound. The bright bands are the simulated sound."],
+      ["soldiva-glasses-apart", "A pair of tortoiseshell AR glasses in Soldiva, pulled apart to show the circuit boards, battery, flex cable and projector inside", "AR glasses, pulled apart to show the boards, battery and projector inside."],
+      ["soldiva-drone", "A survey drone in Soldiva, partly taken apart, with every part labelled", "A survey drone, partly taken apart. Every change shows what it does to the flight."],
+      ["soldiva-board", "The drone’s flight controller board in Soldiva: violet, with gold pads and pink and blue tracks", "The drone’s flight controller. Pink tracks run on the front, blue on the back."],
+      ["soldiva-levitator-board", "The underside of the levitator’s round purple circuit board, covered in small chips", "The underside of the levitator’s base board."],
+      ["soldiva-glasses", "The finished tortoiseshell AR glasses in Soldiva", "The finished glasses, with everything in its real place."],
     ],
   },
   {
-    name: "Skycrew", repo: "skycrew", play: "skycrew", category: "Film planning software",
-    text: "Your camera crew in the sky. Plan drone shots for a film: choose a move, see what the drone’s camera will see, and export a flight plan.",
+    name: "Swoopera", repo: "swoopera", play: "swoopera", category: "Film planning software",
+    text: "Your whole film, in one fell swoop. Choreograph every move, see the scene through the drone’s eyes, and export a flight plan.",
     facts: ["Early and experimental", "Not yet flown on a real drone", "Runs in your browser"],
     agents: "On your own computer, your agent can build scenes, plan shots, look through the drone’s camera, run the flight check and fix what it finds. You watch it work and can stop it at any time. It never flies a drone.",
-    agentsLink: ["Connect your agent", "https://github.com/lolamartini/skycrew#ai-agents"],
+    agentsLink: ["Connect your agent", "https://github.com/lolamartini/swoopera#ai-agents"],
     pictures: [
-      ["skycrew-chase", "Two cars race across a red desert in Skycrew. A line shows the drone’s path, a white frame where its camera looks, and a small picture what it sees", "A desert car chase. The line is the drone’s path, and the small picture is what its camera sees."],
-      ["skycrew-town", "A flight path over the rooftops of Santorini in Skycrew", "A flight over Santorini, built from open map data. © OpenStreetMap contributors, Overture Maps Foundation."],
-      ["skycrew-board", "The Film board in Skycrew, with scenes in rows and a picture of every shot", "The Film board: every scene and shot of a short film."],
-      ["skycrew-window", "The whole Skycrew window, with a shot that passes its flight check", "The whole window, with a shot that passes its flight check."],
+      ["swoopera-chase", "Two cars race across a red desert in Swoopera. A line shows the drone’s path, a white frame where its camera looks, and a small picture what it sees", "A desert car chase. The line is the drone’s path, and the small picture is what its camera sees."],
+      ["swoopera-town", "A flight path over the rooftops of Santorini in Swoopera", "A flight over Santorini, built from open map data. © OpenStreetMap contributors, Overture Maps Foundation."],
+      ["swoopera-board", "The Film board in Swoopera, with scenes in rows and a picture of every shot", "The Film board: every scene and shot of a short film."],
+      ["swoopera-window", "The whole Swoopera window, with a shot that passes its flight check", "The whole window, with a shot that passes its flight check."],
     ],
   },
   {
@@ -509,19 +509,19 @@ if (at > 0) {
     console.log(`Preview written to ${file} (${(html.length / 1e6).toFixed(1)} MB)`);
   };
   cpSync(join(ROOT, "assets/img/software"), join(dirname(out), "assets/img/software"), { recursive: true });
-  // the apps, in a play/ folder beside the page. Browsers refuse script modules from a folder, so Skycrew's are
+  // the apps, in a play/ folder beside the page. Browsers refuse script modules from a folder, so Swoopera's are
   // folded into one plain script by esbuild (fetched by npx, for the preview only)
   cpSync(join(ROOT, "play"), join(dirname(out), "play"), { recursive: true });
   cpSync(join(ROOT, "assets/fonts"), join(dirname(out), "assets/fonts"), { recursive: true }); // for the physics demos
-  const sky = join(dirname(out), "play/skycrew");
+  const sky = join(dirname(out), "play/swoopera");
   execFileSync("npx", ["--yes", "esbuild@0.25.0", join(sky, "js/app.js"), "--bundle", "--format=iife", "--log-level=error", `--alias:three=${join(sky, "vendor/three.module.js")}`, `--outfile=${join(sky, "app.preview.js")}`], { stdio: "inherit" });
   const skyPage = join(sky, "index.html");
   writeFileSync(skyPage, swap(swap(readFileSync(skyPage, "utf8"), '<script type="module" src="js/app.js"></script>', '<script src="app.preview.js"></script>'), /<script type="importmap">.*<\/script>/.exec(readFileSync(skyPage, "utf8"))[0], ""));
   for (const d of ["js", "vendor"]) rmSync(join(sky, d), { recursive: true }); // folded in; only "Place from a video" is missing here
   const pt = join(dirname(out), "play/polartrace/index.html"); // its data files come from its own site here
   writeFileSync(pt, readFileSync(pt, "utf8").replaceAll('"data/', '"https://polartrace.studio/data/'));
-  // Solderbird the same way, with its background worker and data files folded in too
-  const bird = join(dirname(out), "play/solderbird");
+  // Soldiva the same way, with its background worker and data files folded in too
+  const bird = join(dirname(out), "play/soldiva");
   const fold = (js, name) => {
     execFileSync("npx", ["--yes", "esbuild@0.25.0", join(bird, "js", js), "--bundle", "--format=iife", "--log-level=error", '--define:import.meta.url="http://preview/js/a/b.js"', `--outfile=${join(bird, name)}`], { stdio: "inherit" });
     return readFileSync(join(bird, name), "utf8");

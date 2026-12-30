@@ -17,19 +17,20 @@
   body.app main { left: 60px; top: 0; width: 370px; height: 630px; display: flex; flex-direction: column; justify-content: center; }
   body.app h1 { font-size: 64px; margin-top: 22px; }
   body.app main img { width: 96px; height: 96px; border-radius: 23%; background: #090d13; }
-  body.app p { font-size: 28px; margin-top: 14px; }
+  body.app p { text-wrap: balance; font-size: 28px; margin-top: 14px; }
+  body.app small { display: block; margin-top: 14px; font-size: 22px; line-height: 1.4; opacity: .78; text-wrap: balance; }
   body.app b { margin: 26px 0 0; }
   #shot { position: absolute; left: 460px; top: 50%; width: 680px; transform: translateY(-50%); border-radius: 16px; box-shadow: 0 0 0 1px rgb(255 214 228 / .25), 0 30px 60px -20px rgb(0 0 0 / .7); } /* the whole picture, never cropped */
 </style>
 <img id="ball" alt="" style="position:absolute;left:40px;top:80px;width:470px">
 <main><h1>Lola Rosa <em>Martinez</em></h1>
 <p>Free, open-source tools for engineers to build and artists to create.</p>
-<div><img src="../play/polartrace/app-icon.svg" alt=""><img src="../play/solderbird/app-icon.svg" alt=""><img src="../play/skycrew/app-icon.svg" alt=""><img src="../play/phantascope/app-icon.svg" alt=""><b>lola.art</b></div></main>
+<div><img src="../play/polartrace/app-icon.svg" alt=""><img src="../play/soldiva/app-icon.svg" alt=""><img src="../play/swoopera/app-icon.svg" alt=""><img src="../play/phantascope/app-icon.svg" alt=""><b>lola.art</b></div></main>
 <script>
   const APPS = { // name, line, picture
     polartrace: ["Polartrace", "Lens design that keeps track of polarization.", "pt/layout.webp"],
-    solderbird: ["Solderbird", "Electronics, from the first circuit to factory files.", "software/solderbird-glasses-apart.webp"],
-    skycrew: ["Skycrew", "Your camera crew in the sky: plan drone shots for a film.", "software/skycrew-chase-full.webp"],
+    soldiva: ["Soldiva", "Electronics, from the first circuit to factory files.", "software/soldiva-glasses-apart.webp"],
+    swoopera: ["Swoopera", "Your whole film, in one fell swoop.<small>Plan and preview drone shots in your browser.</small>", "software/swoopera-chase-full.webp"],
     phantascope: ["Phantascope", "Make sounds from mathematics, and hide pictures in them.", "software/phantascope-cat.webp"],
   };
   const slug = new URLSearchParams(location.search).get("app");

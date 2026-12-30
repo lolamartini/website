@@ -67,7 +67,7 @@ install. Lola is not a web developer: do the work for her, explain in plain word
    abstract open, its own page at `papers/<slug>/`, the full text at `papers/<slug>/full/`, and the PDF opening in the reader.
 8. Commit everything the build changed: `papers.js`, the PDF, `index.html`, `papers/<slug>/`,
    `papers/<slug>.md`, `tools/full-text/<slug>.*`, `llms.txt`, `sitemap.xml`.
-9. **Once it is live, walk Lola through "Getting it found" below.** Do not skip this.
+9. **Once it is live, walk Lola through "Getting it found" below.** Do not skip this. Then update her private notes (see "Private notes").
 
 Only published papers go on the site (they need a Zenodo record and DOI). Unpublished work in
 Lola's Research Hub stays off it until she says it is out.
@@ -90,10 +90,12 @@ Something she mentions in passing is not a request to print it: show it to her f
   single HTML file to serve, and its icon as an SVG), run that, run `node tools/check-play.mjs`, and add `play: "<name>"` to its entry in `projects`. The button, its place in the bar of icons at the top of Software (`#dock`), the
   sitemap, `llms.txt` and the automatic updates follow. It must work from any folder (relative addresses only). Lola does not want to buy a domain
   for each app; Polartrace, her flagship, has its own too, and its copy here is taken from that site.
-  An app that needs a server on the visitor's computer only fits if it also runs without one (Solderbird does).
+  An app that needs a server on the visitor's computer only fits if it also runs without one (Soldiva does).
   Something with no screen of its own, like GPU Crunch, gets no icon and no playground.
-- **Real danger** (Solderbird: fire, batteries) is said twice, at Lola's request: `caution` in `projects`, and `warning` in `APPS` in `tools/update-play.mjs`, a
+- **Real danger** (Soldiva: fire, batteries) is said twice, at Lola's request: `caution` in `projects`, and `warning` in `APPS` in `tools/update-play.mjs`, a
   message to accept before the app can be used, once per visit. Both use the words of the project's own README; if that changes, change them.
+- **Renamed apps:** Soldiva was Solderbird and Swoopera was Skycrew until 30 December 2026 (others already used those names). The repositories have the new names too. `formerly` in `APPS`
+  forwards the old addresses: keep it. Before naming an app, search for others with the name.
 - **Speed and precision claims** must match the repository's own measurements, with their conditions. Polartrace's 1.1 billion rays a second is
   geometry only, in single precision, on a laptop RTX 5070; high precision is slower. GPU Crunch's arithmetic came from Polartrace, not the other way round.
 - **A big one** that deserves its own showcase: give it a block like Polartrace's inside `#software`, designed around what is most
@@ -103,7 +105,14 @@ Something she mentions in passing is not a request to print it: show it to her f
 - Every section is transparent, so the moving background shows through (Lola's choice): do not give one its own background.
   Use `class="band"` with a `.wrap` inside, or `class="wrap"`.
 - If the project has its own site, check that site has a `sitemap.xml`, a `robots.txt` that allows crawlers, and a page description.
+- **Update Lola's private notes** (new project, new name, new paper): see "Private notes" below.
 - **Once it is live, walk Lola through "Getting it found" below.** Do not skip this.
+
+## Private notes
+
+Lola keeps notes about all her projects on her own computer, in `Documents\Gawdess Files` in her user folder; `START-HERE.md` is the overview.
+They are private: never copy them into this repository or onto the site, which are public. With access to her computer, read the overview first,
+and update it whenever a project starts, launches or changes its name. Without access, remind her, and give her the lines to paste.
 
 ## Getting it found (every new paper or project)
 
