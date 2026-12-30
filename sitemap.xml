@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lola.art/</loc></url>
+  <url><loc>https://lola.art/play/solderbird/</loc></url>
+  <url><loc>https://lola.art/play/skycrew/</loc></url>
+  <url><loc>https://lola.art/play/phantascope/</loc></url>
   <url><loc>https://lola.art/papers/keyed-watermarks-quantum-noise/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lola.art/papers/keyed-watermarks-quantum-noise/full/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lola.art/papers/keyed-watermarks-quantum-noise.md</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lola.art/papers/keyed-watermarks-quantum-noise.pdf</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lola.art/papers/certifying-markovian-pauli-noise/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lola.art/papers/certifying-markovian-pauli-noise/full/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lola.art/papers/certifying-markovian-pauli-noise.md</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lola.art/papers/certifying-markovian-pauli-noise.pdf</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lola.art/papers/unital-matrix-subalgebra-dimensions/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lola.art/papers/unital-matrix-subalgebra-dimensions/full/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://lola.art/papers/unital-matrix-subalgebra-dimensions.md</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lola.art/papers/unital-matrix-subalgebra-dimensions.pdf</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://lola.art/papers/optimal-hidden-shift-measurements/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://lola.art/papers/optimal-hidden-shift-measurements/full/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://lola.art/papers/optimal-hidden-shift-measurements.md</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://lola.art/papers/optimal-hidden-shift-measurements.pdf</loc><lastmod>2026-11-27</lastmod></url>
 </urlset>

@@ -1,0 +1,1019 @@
+[
+ {
+  "name": "overview",
+  "description": "The open project: its boards, headline figures, optics and open problems. Call this first.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "list_projects",
+  "description": "Names of all saved projects, newest first, and the examples a new project can start from.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "open_project",
+  "description": "Open a saved project. The one open now is saved first.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Name from list_projects"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "new_project",
+  "description": "Start a project from an example: drone, levitator (beads floating on sound), ar (see-through glasses with a PolarTrace projector lens), headset (VR) or board (empty).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "template": {
+     "type": "string",
+     "enum": [
+      "drone",
+      "headset",
+      "ar",
+      "levitator",
+      "board"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "description": "Letters, numbers, spaces, dots, dashes and underscores"
+    }
+   },
+   "required": [
+    "template"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "copy_project",
+  "description": "Save the open project under a new name and carry on in the copy. The original stays as it is.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Name of the copy"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "show",
+  "description": "Bring something up in the user's window, so they can see what you mean.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "view": {
+     "type": "string",
+     "enum": [
+      "vehicle",
+      "headset",
+      "levitate",
+      "schematic",
+      "board",
+      "assembly",
+      "bench",
+      "flight",
+      "faults",
+      "make"
+     ]
+    },
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "References to select, such as U1"
+    },
+    "net": {
+     "type": "string",
+     "description": "Net to highlight"
+    }
+   },
+   "required": [
+    "view"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "picture",
+  "description": "A picture of the user's window as it is now. Text uses a fallback font.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "read_board",
+  "description": "Parts of a board with their value, position and what each pin connects to. Limit it to some parts or one net on large boards.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "net": {
+     "type": "string",
+     "description": "Only parts on this net"
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "find_parts",
+  "description": "Search the parts library. Returns ids, pins, land pattern and typical price.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string",
+     "description": "Words such as 'buck', 'ESP32' or 'capacitor'. Every word must match."
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "edit_schematic",
+  "description": "Change a circuit. All changes are made together as one undo step, or none if one is wrong. op add: part, value, nets {pin: net}, optional ref and near (put it by this part). op remove: ref. op connect: ref, pin, net (null disconnects). op value: ref, value. op rename_net: from, to. Call place_and_route afterwards.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "label": {
+     "type": "string",
+     "description": "What this does, in a few words, for the undo list"
+    },
+    "changes": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "add",
+         "remove",
+         "connect",
+         "value",
+         "rename_net"
+        ]
+       },
+       "part": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       },
+       "near": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       },
+       "nets": {
+        "type": "object"
+       },
+       "pin": {
+        "type": "string"
+       },
+       "net": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "op"
+      ]
+     }
+    }
+   },
+   "required": [
+    "changes"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "get_parameters",
+  "description": "The settings of the headset, aircraft (vehicle), mission, levitator or a board, with the choices for those that take one of a list.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "of": {
+     "type": "string",
+     "enum": [
+      "headset",
+      "vehicle",
+      "mission",
+      "levitator",
+      "board"
+     ]
+    },
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    }
+   },
+   "required": [
+    "of"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "set_parameters",
+  "description": "Change settings and see what it does to weight, battery life, field of view and the rest. Use names from get_parameters, with dots for nested ones. With try_only nothing is changed.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "of": {
+     "type": "string",
+     "enum": [
+      "headset",
+      "vehicle",
+      "mission",
+      "levitator",
+      "board"
+     ]
+    },
+    "values": {
+     "type": "object"
+    },
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "label": {
+     "type": "string",
+     "description": "What this does, for the undo list"
+    },
+    "try_only": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "of",
+    "values"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "place_and_route",
+  "description": "Place parts and route the copper, then check it. Can take minutes. place 'new' places only parts that have no position, 'all' starts again, 'none' keeps every part where it is.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "place": {
+     "type": "string",
+     "enum": [
+      "new",
+      "all",
+      "none"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "move_parts",
+  "description": "Put parts at exact places on a board, turn them or change side. Millimetres from the board centre, y pointing down. All moves are one undo step. Tracks do not follow: call place_and_route with place none afterwards.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "moves": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ref": {
+        "type": "string",
+        "description": "Reference, such as U1"
+       },
+       "x": {
+        "type": "number",
+        "description": "mm from the centre, right is positive"
+       },
+       "y": {
+        "type": "number",
+        "description": "mm from the centre, down is positive"
+       },
+       "rot": {
+        "type": "number",
+        "description": "Degrees"
+       },
+       "side": {
+        "type": "string",
+        "enum": [
+         "front",
+         "back"
+        ]
+       },
+       "keep_here": {
+        "type": "boolean",
+        "description": "true keeps it here even when every part is placed again"
+       }
+      },
+      "required": [
+       "ref"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "label": {
+     "type": "string",
+     "description": "Short name for the undo list"
+    }
+   },
+   "required": [
+    "moves"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "read_copper",
+  "description": "The pads, tracks, vias and poured layers of one net, with coordinates. Use it before edit_copper.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "net": {
+     "type": "string",
+     "description": "Net name"
+    }
+   },
+   "required": [
+    "net"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "edit_copper",
+  "description": "Draw or erase copper by hand, as one undo step. op track: net, points [[x, y], ...], optional layer (F, B, In1, In2) and width. op via: net, at, optional diameter and drill. op erase: net, at or both, optional radius and layer. Returns the rule check. Hand-drawn copper stays when the board is routed again.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "changes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "track",
+         "via",
+         "erase"
+        ]
+       },
+       "net": {
+        "type": "string",
+        "description": "Net name"
+       },
+       "layer": {
+        "type": "string",
+        "enum": [
+         "F",
+         "In1",
+         "In2",
+         "B"
+        ]
+       },
+       "points": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       },
+       "width": {
+        "type": "number",
+        "description": "mm. The net's own width if left out."
+       },
+       "at": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "diameter": {
+        "type": "number",
+        "description": "mm"
+       },
+       "drill": {
+        "type": "number",
+        "description": "mm"
+       },
+       "radius": {
+        "type": "number",
+        "description": "mm around at, 0.5 if left out"
+       }
+      },
+      "required": [
+       "op"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "label": {
+     "type": "string",
+     "description": "Short name for the undo list"
+    }
+   },
+   "required": [
+    "changes"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "list_circuits",
+  "description": "Ready-made circuits that can be added to a board: USB-C, chargers, supplies, processors, sensors, motor drivers and more.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "add_circuit",
+  "description": "Add a ready-made circuit to a board. Supplies join by name and other nets get fresh names if needed. Call place_and_route afterwards.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "circuit": {
+     "type": "string",
+     "description": "Id from list_circuits"
+    }
+   },
+   "required": [
+    "circuit"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "make_part",
+  "description": "Make a part that is not in the library, from its datasheet. Give package and sizes for a computed land pattern, or land_pattern for a KiCad one. Take every number from the datasheet, never guess.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "What to call it"
+    },
+    "order_code": {
+     "type": "string",
+     "description": "Manufacturer's order code"
+    },
+    "package": {
+     "type": "string",
+     "enum": [
+      "dual",
+      "dfn",
+      "quad",
+      "qfn",
+      "bga",
+      "chip",
+      "header"
+     ],
+     "description": "dual: SOIC, SOT, TSSOP. dfn: two rows, no leads. quad: LQFP. qfn: four sides, no leads. bga: balls. chip: two terminals. header: pins through the board."
+    },
+    "sizes": {
+     "type": "object",
+     "description": "mm. dual, dfn: n pins, pitch, L overall tip to tip, T foot length, W lead width, A body width, B body length, H height, eA and eB thermal pad. quad, qfn: the same without B. bga: rows, cols, pitch, ball, A, B, H. chip: L, T, W, H. header: n, rows, pitch, drill, A, B, H.",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "land_pattern": {
+     "type": "string",
+     "description": "Text of a KiCad .kicad_mod file, in place of package and sizes"
+    },
+    "pins": {
+     "type": "string",
+     "description": "One pin on each line: pad number or numbers, name, type (power, ground, input, output, io, passive, nc, power output). A thermal pad takes the number after the last pin."
+    },
+    "price_usd": {
+     "type": "number",
+     "description": "Price of one"
+    },
+    "supply_ma": {
+     "type": "number",
+     "description": "Typical supply current in mA"
+    },
+    "chip_to_air_k_per_w": {
+     "type": "number",
+     "description": "Datasheet chip-to-air thermal resistance"
+    },
+    "chip_to_board_k_per_w": {
+     "type": "number",
+     "description": "Datasheet psi-JB or chip-to-board figure, if it has one"
+    }
+   },
+   "required": [
+    "name",
+    "pins"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "simulate",
+  "description": "Simulate any circuit from a SPICE netlist, separate from the open project. Knows R, C, L, K, V, I, D, M, Q, S, E, G and B with .param, .model, .tran, .ac, .ic and .probe. Node 0 is ground.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "netlist": {
+     "type": "string",
+     "description": "The netlist, one element per line, for example:\nV1 in 0 5\nR1 in out 1k\nC1 out 0 1u\n.tran 10u 5m uic"
+    },
+    "mode": {
+     "type": "string",
+     "enum": [
+      "time",
+      "sweep",
+      "dc"
+     ],
+     "description": "time needs .tran, sweep needs .ac. Worked out from the netlist if left out."
+    },
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Nodes to report, or i(v1) for a current. All if left out."
+    },
+    "points": {
+     "type": "number",
+     "description": "Samples per node, 24 if left out"
+    }
+   },
+   "required": [
+    "netlist"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "check_physics",
+  "description": "Physics of a board. heat: how warm the board and chips get. noise: radio noise against the legal limit, and crosstalk. current: voltage lost in the copper of a net. first_power_up: what to measure, where and what to expect when a new board is first switched on.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "check": {
+     "type": "string",
+     "enum": [
+      "heat",
+      "noise",
+      "current",
+      "first_power_up"
+     ]
+    },
+    "net": {
+     "type": "string",
+     "description": "For current: the net, such as +5V"
+    }
+   },
+   "required": [
+    "check"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "check_fit",
+  "description": "Look for parts of the whole drone or headset that take up the same space, and the smallest gap around the propellers.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "fly_mission",
+  "description": "Fly the drone's mission in simulation: landed or crashed, battery left, highest current, speed and temperatures, and how far it can go and stay in radio range. Change the mission or its wind with set_parameters of mission.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "list_versions",
+  "description": "Earlier saved versions of the open project, newest first.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "restore_version",
+  "description": "Bring back an earlier version of the open project. undo takes it back.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Id from list_versions"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "redo",
+  "description": "Do again the change that was last undone.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "check_design",
+  "description": "Electrical and copper rule findings of every board, or one.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "run_bench",
+  "description": "Simulate the circuits on a board: supply impedance, USB plug-in, fast signals and so on. Returns each measurement and whether it passes.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "test": {
+     "type": "string",
+     "description": "Test id, to run just one"
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "what_if",
+  "description": "Break every part in turn, shorted and open, and list the worst consequences for the whole product.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "board": {
+     "type": "string",
+     "description": "Board id from overview. Leave out for the board shown in the window."
+    },
+    "limit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "get_optics",
+  "description": "The projector or eyepiece lens as a PolarTrace request, how it performs here, and a brief of what the headset needs from it.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "set_optics",
+  "description": "Fit a lens to the headset or the drone camera. Give a PolarTrace request object, or the text of a ZMX file or a lens table.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "request": {
+     "type": "object"
+    },
+    "text": {
+     "type": "string",
+     "description": "ZMX file or table: radius, thickness, glass, clear radius per line"
+    },
+    "name": {
+     "type": "string",
+     "description": "Name for the lens"
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "link_polartrace",
+  "description": "PolarTrace is separate lens design software that Solderbird can use. Everything else works without it. With no arguments this says whether it is ready and what is missing. With folder it links the cloned PolarTrace repository on this computer. An empty folder unlinks it.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "folder": {
+     "type": "string",
+     "description": "Full path of the PolarTrace folder made by git clone"
+    }
+   },
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "optics_polartrace",
+  "description": "Send the current lens to PolarTrace on this computer. do 'evaluate' returns its figures. do 'improve' optimises the curves and gaps and returns before and after; keep true also fits the result here.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "do": {
+     "type": "string",
+     "enum": [
+      "evaluate",
+      "improve"
+     ]
+    },
+    "keep": {
+     "type": "boolean"
+    },
+    "steps": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 200
+    }
+   },
+   "required": [
+    "do"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "undo",
+  "description": "Undo the last change.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "export_package",
+  "description": "Write the full manufacturing package (Gerbers, drills, parts and placement lists, KiCad, STEP, firmware header, lens) and return where it is saved. Nothing is ordered or uploaded.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ }
+]

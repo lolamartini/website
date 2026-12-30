@@ -1,0 +1,19 @@
+// Trace impedance from a real 2D electrostatic field solution of the board cross-section, not a curve fit.
+/** geometry in mm: w, t, h (to reference), er, optional h2/er2 above (buried trace with upper plane), gap for a differential pair, mask. even: both traces driven together, giving the even-mode impedance of one of them. */
+export function impedance({ w, t = 0.035, h, er = 4.4, h2 = 0, gap = 0, mask = 0.015, ermask = 3.8, cells = 14, even = false }) {
+  const g0 = Math.min(h, w, gap || 9) / cells, g = h / Math.round(h / g0), side = Math.max(6 * h, 3 * w) , span = gap ? 2 * w + gap : w, top = h2 || Math.max(8 * h, 4 * w), W = Math.min(900, Math.ceil((span + 2 * side) / g)), H = Math.min(700, Math.round((h + top) / g) + 1), nT = 1 + Math.round(t / g), jh = Math.round(h / g), cx = W / 2, id = new Int8Array(W * H);
+  const mark = (a, c, v) => { for (let j = jh; j < jh + nT; j++) for (let i = Math.round(cx + a / g); i < Math.round(cx + c / g); i++) id[j * W + i] = v; }; if (gap) { mark(-gap / 2 - w, -gap / 2, 1); mark(gap / 2, gap / 2 + w, 2); } else mark(-w / 2, w / 2, 1);
+  const wEff = gap ? (Math.round(cx + (gap / 2 + w) / g) - Math.round(cx + gap / 2 / g)) * g : (Math.round(cx + w / 2 / g) - Math.round(cx - w / 2 / g)) * g; const mk = mask && !h2 ? Math.max(1, Math.round(mask / g)) : 0, top2 = new Int32Array(W).fill(jh); for (let i = 0; i < W; i++) if (id[jh * W + i]) top2[i] = jh + nT - 1;
+  const cond = (v1, v2, air) => {
+    // Permittivity lives on the edges between nodes, so the board surface is represented exactly.
+    const V = new Float32Array(W * H), eh = new Float32Array(W * H).fill(1), ev = new Float32Array(W * H).fill(1); for (let k = 0; k < W * H; k++) { if (id[k] === 1) V[k] = v1; else if (id[k] === 2) V[k] = v2; }
+    if (!air) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i, over = mk && j >= jh && j < top2[i] + mk; ev[k] = j < jh || h2 ? er : over ? ermask : 1; eh[k] = h2 || j < jh ? er : j === jh ? (er + (mk ? ermask : 1)) / 2 : over ? ermask : 1; }
+    const om = 2 / (1 + Math.PI / Math.max(60, Math.min(W, H))); for (let it = 0; it < 1500; it++) { let dm = 0; for (let c = 0; c < 2; c++) for (let j = 1; j < H - 1; j++) for (let i = 1 + ((j + c) & 1); i < W - 1; i += 2) { const k = j * W + i; if (id[k]) continue; const a = eh[k - 1], b = eh[k], d = ev[k - W], u = ev[k], n = (a * V[k - 1] + b * V[k + 1] + d * V[k - W] + u * V[k + W]) / (a + b + d + u), dv = om * (n - V[k]); V[k] += dv; if (dv > dm) dm = dv; else if (-dv > dm) dm = -dv; } if (dm < 2e-6) break; }
+    let U = 0; for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) { const k = j * W + i; let d = V[k] - V[k + 1]; U += eh[k] * d * d; d = V[k] - V[k + W]; U += ev[k] * d * d; } return { C: 8.854e-12 * U, V };
+  };
+  const v2 = gap ? (even ? 1 : -1) : 0, a = cond(1, v2, false), b = cond(1, v2, true), k = gap ? (even ? 2 : 4) : 1, Z = k / (299792458 * Math.sqrt(a.C * b.C)); return { z: Z, eeff: a.C / b.C, delay: Math.sqrt(a.C / b.C) / 0.299792458, V: a.V, W, H, g, jh, nT, id, w: wEff };
+}
+/** Hammerstad-Jensen microstrip, kept as an independent cross-check of the field solver. */
+export function hammerstad(w, h, er) { const u = w / h, a = 1 + Math.log((u ** 4 + (u / 52) ** 2) / (u ** 4 + 0.432)) / 49 + Math.log(1 + (u / 18.1) ** 3) / 18.7, b = 0.564 * ((er - 0.9) / (er + 3)) ** 0.053, ee = (er + 1) / 2 + (er - 1) / 2 * (1 + 10 / u) ** (-a * b), F = 6 + (2 * Math.PI - 6) * Math.exp(-((30.666 / u) ** 0.7528)); return 59.96 / Math.sqrt(ee) * Math.log(F / u + Math.sqrt(1 + (2 / u) ** 2)); }
+/** Find the width that gives a target impedance. */
+export function widthFor(z, o) { let a = 0.05, b = 1.6; for (let i = 0; i < 9; i++) { const m = Math.sqrt(a * b); if (impedance({ ...o, w: m, cells: 9 }).z > z) a = m; else b = m; } return Math.sqrt(a * b); }

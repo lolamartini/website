@@ -1,0 +1,41 @@
+# Keeps the apps under lola.art/play/ the same as their own repositories. Every three hours it fetches them, opens each
+# one in a browser, and publishes only if something changed and everything starts. If a new version does not start, the
+# site keeps the old one and GitHub emails Lola. To run it at once: Actions, "Update the apps", "Run workflow".
+name: Update the apps
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: update-play
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the newest versions
+        run: node tools/update-play.mjs
+      - name: Anything new?
+        id: new
+        run: |
+          git add play
+          if git diff --cached --quiet; then echo "Nothing new."; else echo "yes=1" >> "$GITHUB_OUTPUT"; git diff --cached --stat; fi
+      - name: Check that they start
+        if: steps.new.outputs.yes
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP" playwright-core@1.63.0
+          CHROME=1 PLAYWRIGHT_AT="$RUNNER_TEMP" node tools/check-play.mjs
+      - name: Publish
+        if: steps.new.outputs.yes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Update the apps in play/ to their newest versions"
+          git pull -q --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" # a push made here does not start a Pages build by itself

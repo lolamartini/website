@@ -28,6 +28,10 @@ node tools/build.mjs
   maths already rendered, so search engines read them without running any script)
 - the sentence under the name, the page description and the structured data for search engines
 - one page per paper at `papers/<slug>/`, with the tags Google Scholar reads
+- the full text, once `node tools/full-text.mjs <slug> <paper.tex>` has converted it (needs
+  [pandoc](https://pandoc.org)): a web page at `papers/<slug>/full/` and Markdown for AI agents at
+  `papers/<slug>.md`
+- `llms.txt`, a plain guide to the site for AI agents
 - `sitemap.xml`
 
 ## Fields

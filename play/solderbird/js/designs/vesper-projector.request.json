@@ -1,0 +1,211 @@
+{
+ "format": "polartrace-request",
+ "cmd": "metrics",
+ "prescription": {
+  "name": "Vesper projector lens",
+  "rows": [
+   {
+    "name": "Exit pupil, meets the waveguide",
+    "radius": null,
+    "thickness": 0.8,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    },
+    "semi_diameter": 1.8
+   },
+   {
+    "radius": -5.396588897326813,
+    "thickness": 2.6,
+    "material": {
+     "Catalog": {
+      "name": "N-SK16"
+     }
+    },
+    "semi_diameter": 2.5
+   },
+   {
+    "radius": -7.057763659613183,
+    "thickness": 1.2,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    },
+    "semi_diameter": 2.7,
+    "conic": -0.09211227000253393,
+    "asphere": [
+     0.00010515200975585233,
+     1.1361783026234358e-06
+    ]
+   },
+   {
+    "radius": 8.517941330738386,
+    "thickness": 1.1343924348193601,
+    "material": {
+     "Catalog": {
+      "name": "N-SK16"
+     }
+    },
+    "semi_diameter": 2.9
+   },
+   {
+    "radius": -23.695005262949422,
+    "thickness": 0.15,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    },
+    "semi_diameter": 2.9
+   },
+   {
+    "radius": 3.9181358085130364,
+    "thickness": 1.7411015954853502,
+    "material": {
+     "Catalog": {
+      "name": "N-SK16"
+     }
+    },
+    "semi_diameter": 2.8
+   },
+   {
+    "radius": 11.436628153171387,
+    "thickness": 0.2901281326808345,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    },
+    "semi_diameter": 2.6,
+    "conic": -1.7449228017271643,
+    "asphere": [
+     -0.0001962411260830035,
+     6.4466528837302024e-06
+    ]
+   },
+   {
+    "radius": 18.81320180873073,
+    "thickness": 1.0176737119795762,
+    "material": {
+     "Catalog": {
+      "name": "N-SF11"
+     }
+    },
+    "semi_diameter": 2.3
+   },
+   {
+    "radius": 2.85043555136877,
+    "thickness": 1.7165387085362138,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    },
+    "semi_diameter": 2.1,
+    "conic": 0.17935794365276184,
+    "asphere": [
+     4.4006839575266086e-05,
+     8.174149107487421e-05
+    ]
+   },
+   {
+    "radius": 2.8557873291827782,
+    "thickness": 1.9816340632318623,
+    "material": {
+     "Catalog": {
+      "name": "N-SK16"
+     }
+    },
+    "semi_diameter": 2.2
+   },
+   {
+    "radius": 5.6519418746145345,
+    "thickness": 0.9448802783487168,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    },
+    "semi_diameter": 2.1,
+    "conic": -9.10845543489091,
+    "asphere": [
+     0.019836208652137033,
+     0.0006188572193911197
+    ]
+   },
+   {
+    "name": "Micro-LED display",
+    "radius": null,
+    "thickness": 0.0,
+    "material": {
+     "Constant": {
+      "n": 1.0,
+      "k": 0.0
+     }
+    }
+   }
+  ],
+  "stop": 0,
+  "ambient": {
+   "Catalog": {
+    "name": "AIR"
+   }
+  }
+ },
+ "wl": 0.525,
+ "wavelengths": [
+  0.515,
+  0.525,
+  0.535
+ ],
+ "source": {
+  "kind": "collimated",
+  "radius": 1.8,
+  "fields": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    0,
+    16.4
+   ]
+  ],
+  "pattern": "grid",
+  "n": 7,
+  "aim": "stop"
+ },
+ "requirements": [
+  {
+   "metric": "efl_mm",
+   "min": 5.5,
+   "max": 5.7
+  },
+  {
+   "metric": "max_rms_spot_um",
+   "op": "<",
+   "value": 3
+  },
+  {
+   "metric": "bfl_mm",
+   "op": ">",
+   "value": 0.45
+  }
+ ]
+}

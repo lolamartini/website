@@ -3,27 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lola Rosa Martinez · Polartrace and papers on quantum information and mathematics</title>
+  <title>Lola Rosa Martinez · Free tools for optics, electronics, film and sound, and papers on quantum information</title>
   <!-- build:description -->
-  <meta name="description" content="Lola Rosa Martinez: creator of Polartrace, a polarization ray tracer and lens design studio, and author of papers on quantum noise, quantum algorithms and matrix algebra.">
+  <meta name="description" content="Lola Rosa Martinez: free, open-source software for lens design (Polartrace), electronics, drone films and sound, and papers on quantum noise, quantum algorithms and matrix algebra.">
   <!-- /build:description -->
   <meta name="author" content="Lola Rosa Martinez">
-  <meta name="theme-color" content="#fcf0f3" id="theme-color">
+  <meta name="theme-color" content="#160a13" id="theme-color">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lola Rosa Martinez">
-  <meta property="og:description" content="Optics software and research in quantum information and mathematics.">
-  <meta property="og:image" content="https://lola.art/assets/img/banner.jpg">
+  <meta property="og:description" content="Free, open-source tools for engineers to build and artists to create, and papers on quantum information and mathematics.">
+  <meta property="og:image" content="https://lola.art/assets/img/banner.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lola Rosa Martinez: optics, quantum and mathematics. Polartrace and papers at lola.art">
+  <meta property="og:image:alt" content="Lola Rosa Martinez: free, open-source tools for engineers to build and artists to create. Software and papers at lola.art">
   <meta property="og:site_name" content="Lola Rosa Martinez">
   <meta property="og:url" content="https://lola.art/">
   <link rel="canonical" href="https://lola.art/">
+  <link rel="alternate" type="text/plain" href="https://lola.art/llms.txt" title="Guide to this site for AI agents">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lola Rosa Martinez">
-  <meta name="twitter:description" content="Optics software and research in quantum information and mathematics.">
-  <meta name="twitter:image" content="https://lola.art/assets/img/banner.jpg">
-  <meta name="twitter:image:alt" content="Lola Rosa Martinez: optics, quantum and mathematics. Polartrace and papers at lola.art">
+  <meta name="twitter:description" content="Free, open-source tools for engineers to build and artists to create, and papers on quantum information and mathematics.">
+  <meta name="twitter:image" content="https://lola.art/assets/img/banner.jpg?v=2">
+  <meta name="twitter:image:alt" content="Lola Rosa Martinez: free, open-source tools for engineers to build and artists to create. Software and papers at lola.art">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Lola Rosa">
@@ -39,7 +40,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <noscript><style>.bench { display: none; } .hero { grid-template-columns: 1fr; min-height: 0; padding-bottom: 72px; }</style></noscript>
   <!-- build:jsonld -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lola.art/#site","url":"https://lola.art/","name":"Lola Rosa Martinez","author":{"@id":"https://lola.art/#lola"}},{"@type":"Person","@id":"https://lola.art/#lola","name":"Lola Rosa Martinez","givenName":"Lola Rosa","familyName":"Martinez","url":"https://lola.art/","image":"https://lola.art/assets/img/avatar.png","email":"mailto:me@lola.art","jobTitle":"Optical engineer","description":"Optical engineer specializing in polarization ray tracing, creator of Polartrace, and author of papers with machine-checked proofs.","sameAs":["https://github.com/lolamartini","https://polartrace.studio"],"knowsAbout":["Optical engineering","Polarization ray tracing","Lens design","Scientific software","Quantum information","Mathematics","Quantum cloud","Cryptography","Quantum noise","Complexity","Algebra","Quantum dynamics","Quantum algorithms","Number theory"]},{"@type":"SoftwareApplication","name":"Polartrace","url":"https://polartrace.studio","applicationCategory":"Optical design software","operatingSystem":"Any (runs in the browser)","author":{"@id":"https://lola.art/#lola"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A polarization ray tracer and lens design studio that runs in the browser.","isAccessibleForFree":true,"sameAs":["https://github.com/lolamartini/polartrace"]},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/keyed-watermarks-quantum-noise/#paper","headline":"Keyed Watermarks in Quantum Noise: Undetectable under LPN, Unforgeable without Quantum Memory","name":"Keyed Watermarks in Quantum Noise: Undetectable under LPN, Unforgeable without Quantum Memory","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-12-13","inLanguage":"en","abstract":"Cloud users cannot see which quantum processor ran their job, and existing noise fingerprints can be learned and therefore imitated. We propose a keyed watermark that a provider embeds in the twirled noise of its own device, entirely in software, by injecting Pauli errors drawn from Learning-Parity-with-Noise (LPN) samples during Pauli twirling. A key holder verifies the mark with three ancilla-free Pauli-fidelity estimates per watermarked layer. The mark has five properties. (i) It costs the same fidelity as adding depolarizing noise of the same strength. (ii) Under the quantum hardness of LPN, no efficient algorithm can tell a watermarked device from an unmarked one, even with unlimited entanglement. (iii) A forger without the key passes each layer with probability at most about $1/(1+\\beta L)$ in the limit of tight verification windows, where $\\beta$ is the LPN bias and $L$ the device’s fidelity at the secret Pauli, and this bound multiplies across independently keyed layers. A forger with $k$ ancilla qubits must, in addition, use $2^{\\Omega(n-k)}$ channel queries before its view depends on the key. (iv) Conversely, a forger with an $n$-qubit quantum memory forges the mark by recording Bell samples and replaying them. Unforgeability is therefore governed exactly by quantum memory. (v) Replay is traceable: with per-customer keys, a replayed forgery identifies the leaking customers, and a device built without an innocent customer’s sessions frames them only with probability exponentially small in the number of marked layers. In Pauli-frame simulations on 20 to 60 qubits, the genuine device passed in every trial and a depolarized control in none, the best key-less forgery we found passed half the time, record-and-replay succeeded in every trial, and replayed forgeries were traced to their sources in every trial. The combinatorial core of the soundness proof is machine-checked in Lean 4.","description":"A secret signature a provider can hide in its quantum processor's noise. It is invisible without the key, and it can't be forged by anyone without a quantum memory.","keywords":"Quantum cloud, Cryptography","about":"Quantum information","url":"https://lola.art/papers/keyed-watermarks-quantum-noise/","sameAs":["https://doi.org/10.5281/zenodo.25167255","https://zenodo.org/records/25167255"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25167255"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/keyed-watermarks-quantum-noise.pdf"},"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"9 pages"},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/certifying-markovian-pauli-noise/#paper","headline":"Certifying Markovian Pauli Noise: An Exponential Memory Advantage and an LPN Barrier","name":"Certifying Markovian Pauli Noise: An Exponential Memory Advantage and an LPN Barrier","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-12-13","inLanguage":"en","abstract":"Pauli–Lindblad models with nonnegative rates underpin probabilistic error cancellation and amplification, yet twirled noise frequently violates them. We study the complexity of testing whether an unknown $n$-qubit Pauli channel is Pauli–Lindblad Markovian or $\\varepsilon$-far from every such channel. With an entangled ancilla, $\\Theta(n/\\varepsilon^2)$ channel uses are necessary and sufficient, and no other strategy does better. Without quantum memory, $\\Omega(2^n/\\varepsilon^2)$ measurements are needed, even with adaptivity and concatenation. With $k$ ancilla qubits and no concatenation the cost is $\\tilde\\Theta(2^{n-k}/\\varepsilon^2)$, for which we give a short self-contained lower-bound proof. The sample-efficient entangled tester is, however, unlikely to be efficient: any polynomial-time tester, quantum or classical, with any form of access, would solve decision Learning Parity with Noise with secrets of length $2n-1$ at constant noise. This barrier persists for gates within diamond distance $O(\\tau)$ of the identity, assuming LPN at noise rate $\\tau$, but disappears under a sparse-generator promise. For approximately sparse noise, certification is efficient when the model residual is $O(\\varepsilon/n)$ and LPN-hard once it reaches $O(\\varepsilon)$. Hence there exist “pseudo-non-Markovian” Pauli channels, a constant distance from Markovian, that no efficient experiment can tell apart from a Markovian one under the LPN assumption. Along the way we show that Markovian Pauli eigenvalues are supermultiplicative, $\\lambda_{b+c} \\ge \\lambda_b\\lambda_c$, which is also sufficient for one qubit but not for two. We also show that the error support of a Markovian Pauli channel is a subgroup, so its Kraus rank is a power of two. Near the identity, non-Markovianity is second order in the infidelity $t$, and repeating the channel $\\Theta(1/t)$ times amplifies it linearly, which cuts the memoryless cost by a factor $1/t$. We illustrate this on a twirled cross-resonance gate. Verifying a violation at a known triple of Paulis costs only $O(1/\\varepsilon^2)$ uses, even without an ancilla: the hardness lies entirely in finding the violation. The finite and algebraic steps are machine-checked in Lean 4.","description":"How hard is it to check that a device's noise is Markovian? Quantum memory makes it exponentially cheaper in samples, but a Learning-Parity-with-Noise barrier blocks efficient testing.","keywords":"Quantum noise, Complexity","about":"Quantum information","url":"https://lola.art/papers/certifying-markovian-pauli-noise/","sameAs":["https://doi.org/10.5281/zenodo.25162914","https://zenodo.org/records/25162914"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25162914"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/certifying-markovian-pauli-noise.pdf"},"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"17 pages"},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/unital-matrix-subalgebra-dimensions/#paper","headline":"The Dimensions of Unital Matrix Subalgebras: A Complete Self-Similar Description","name":"The Dimensions of Unital Matrix Subalgebras: A Complete Self-Similar Description","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-12-13","inLanguage":"en","abstract":"Let $\\mathcal{D}(n)$ be the set of dimensions of unital subalgebras of $M_n(\\mathbb{F})$, $\\mathbb{F}$ algebraically closed. We determine $\\mathcal{D}(n)$ for every $n$. For $n \\ge 9$ it is given by the self-similar recursion $\\mathcal{D}(n) = \\{n^2\\} \\cup [1,n] \\cup \\bigcup_{k=1}^{n-1} \\Big( n^2 - kn + \\big(\\mathcal{D}(k) \\cap [1,n]\\big) \\Big),$ and for $n \\le 8$, where this truncated recursion fails (only at $n = 8$, by the single value 48), it is listed explicitly. Thus the window $(n^2-kn,\\, n^2-(k-1)n]$ is a translate of an initial segment of $\\mathcal{D}(k)$. The top windows recover the theorem of Agore that the largest proper dimension is $n^2-n+1$, and give a second gap $\\{n^2-2n+5, \\dots, n^2-n\\}$ and, from $n = 9$ on, further gaps. Without truncating the windows, the single recursion $\\mathcal{D}(n) = [1, 1+\\binom{n}{2}] \\cup \\{n^2\\} \\cup \\bigcup_{1\\le k \u003c n} (n^2-kn+\\mathcal{D}(k))$ holds for every $n \\ge 1$. There are $\\tfrac{2}{3}n^{3/2} + O(n^{5/4})$ integers in $[1,n^2]$ that are not dimensions. The proof combines structural algebra, analytic bounds for large $n$ and a verified computation for small and intermediate $n$: a collapse theorem: an algebra with a composition factor of size $N > n/2$ has the same dimension as an algebra obtained by shrinking that factor; a flag bound, which forces such a factor in the top windows; a combinatorial closure property of the recursion, proved by explicit inequalities for $n \\ge 400$; a finite computer verification, by two independent programs: the exact recursion for $n \\le 56$, and the closure property for $9 \\le n \\le 399$. Burnside’s theorem, the maximal-dimension bound, the second gap for all $n \\ge 3$ and the constructive half of the recursion are machine-checked in Lean 4 with Mathlib. The Kraus operators of a quantum dynamical semigroup span a translate $e^{tK}\\mathcal{A}$ of a unital algebra, so $\\mathcal{D}(n)$ contains every Kraus rank of a Markovian quantum channel on an $n$-level system. We show that every element is attained by a trace-preserving GKSL semigroup, so $\\mathcal{D}(n)$ is exactly the set of Kraus ranks of Markovian CPTP channels. For unital Markovian channels, and more generally whenever there is a faithful invariant state, the algebra is semisimple and the ranks are exactly the dimensions of unital $*$-subalgebras. A Kraus rank outside this set therefore certifies a transient subspace.","description":"Which numbers can be the dimension of a subalgebra of n×n matrices? A complete answer through a self-similar recursion, which also turns out to be exactly the set of Kraus ranks of Markovian quantum channels.","keywords":"Algebra, Quantum dynamics","about":"Mathematics","url":"https://lola.art/papers/unital-matrix-subalgebra-dimensions/","sameAs":["https://doi.org/10.5281/zenodo.25140396","https://zenodo.org/records/25140396"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25140396"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/unital-matrix-subalgebra-dimensions.pdf"},"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"18 pages"},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/optimal-hidden-shift-measurements/#paper","headline":"Optimal Hidden-Shift Measurements and a Polynomial-Time Quantum Algorithm for Shifted Quadratic Characters in Characteristic Three","name":"Optimal Hidden-Shift Measurements and a Polynomial-Time Quantum Algorithm for Shifted Quadratic Characters in Characteristic Three","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-11-27","inLanguage":"en","abstract":"We study the hidden shift problem for unimodular functions on finite abelian groups: given a known $f$ and a phase oracle for $f(x+s)$, find $s$. Query optimality. For $k$ parallel queries on the uniform superposition, the optimal success probability is $\\big(\\sum_\\chi \\sqrt{p^{*k}(\\chi)}\\big)^2/|G| = 2^{H_{1/2}(p^{*k})}/|G|$, where $p$ is the Fourier power spectrum of $f$. This extends the pretty-good-measurement analysis of Childs, Kothari, Ozols and Rötteler to all finite abelian groups and proves optimality. For one query, $\\|\\hat f\\|_1^2/|G|$ is optimal over all algorithms. For Boolean functions with a bit oracle we give the exact optimum, which beats the pretty good measurement for about 79% of random functions. The optimal failure probability is asymptotically a quarter of the $2k$-th moment of the autocorrelation of $f$. Computational cost. The optimal measurement consists of efficient Fourier transforms and one “junk erasure” step. No unimodular function has a Sidon-set Fourier support. Main result. For $f(x) = \\chi(x^2+a)$, with $\\chi$ the quadratic character, the Fourier coefficients are Kloosterman sums. Over $\\mathbb{F}_{3^n}$ these are elliptic-curve point counts, which are computable in polynomial time. This gives a one-query quantum algorithm with $O(n^{3+\\varepsilon})$ gates that succeeds with probability at least $q/(2\\sqrt{q}+2)^2 \\to 1/4$, and about 0.72 in experiments, where $q = 3^n$. Classically, $\\Theta(n)$ queries are necessary and sufficient, and for $-a$ a square the problem is at least as hard as the shifted Legendre symbol problem; superpolynomial classical hardness remains a conjecture. The success guarantee and the optimality theorems are formally verified in Lean 4 with Mathlib, without Weil’s theorem.","description":"The exact limits of measuring a hidden shift, and a one-query polynomial-time quantum algorithm whose key ingredient is counting points on elliptic curves.","keywords":"Quantum algorithms, Number theory","about":"Quantum information","url":"https://lola.art/papers/optimal-hidden-shift-measurements/","sameAs":["https://doi.org/10.5281/zenodo.24577607","https://zenodo.org/records/24577607"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24577607"},"encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/optimal-hidden-shift-measurements.pdf"},"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"23 pages"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lola.art/#site","url":"https://lola.art/","name":"Lola Rosa Martinez","author":{"@id":"https://lola.art/#lola"}},{"@type":"Person","@id":"https://lola.art/#lola","name":"Lola Rosa Martinez","givenName":"Lola Rosa","familyName":"Martinez","url":"https://lola.art/","image":"https://lola.art/assets/img/avatar.png","email":"mailto:me@lola.art","jobTitle":"Optical engineer and independent researcher","description":"Optical engineer and independent researcher specializing in polarization ray tracing, creator of Polartrace and other free, open-source software, and author of papers with machine-checked proofs.","sameAs":["https://github.com/lolamartini","https://polartrace.studio"],"knowsAbout":["Optical engineering","Polarization ray tracing","Lens design","Scientific software","Quantum information","Mathematics","Quantum cloud","Cryptography","Quantum noise","Complexity","Algebra","Quantum dynamics","Quantum algorithms","Number theory"]},{"@type":"SoftwareApplication","name":"Polartrace","url":"https://polartrace.studio","applicationCategory":"Optical design software","operatingSystem":"Any (runs in the browser)","author":{"@id":"https://lola.art/#lola"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A polarization ray tracer and lens design studio that runs in the browser. On a graphics card it traces over a billion rays a second (geometry only, single precision, laptop RTX 5070), and up to 28 digits at lower speed.","isAccessibleForFree":true,"sameAs":["https://github.com/lolamartini/polartrace"]},{"@type":"SoftwareSourceCode","name":"Solderbird","url":"https://lola.art/play/solderbird/","codeRepository":"https://github.com/lolamartini/solderbird","description":"An electronics workbench that takes a product from its first circuit to factory files, and shows what every change does to the finished thing. It opens on a survey drone; there is also a levitator that holds beads in mid-air with sound, and a pair of AR glasses with a projector lens designed in Polartrace.","about":"Electronics design software","author":{"@id":"https://lola.art/#lola"},"isAccessibleForFree":true},{"@type":"SoftwareSourceCode","name":"Skycrew","url":"https://lola.art/play/skycrew/","codeRepository":"https://github.com/lolamartini/skycrew","description":"Your camera crew in the sky. Plan drone shots for a film: choose a move, see what the drone’s camera will see, and export a flight plan.","about":"Film planning software","author":{"@id":"https://lola.art/#lola"},"isAccessibleForFree":true},{"@type":"SoftwareSourceCode","name":"Phantascope","url":"https://lola.art/play/phantascope/","codeRepository":"https://github.com/lolamartini/phantascope","description":"A sound studio in a single web page. Make sounds from mathematics, hide pictures inside them, write and record music, and mix it all together.","about":"Sound studio","author":{"@id":"https://lola.art/#lola"},"isAccessibleForFree":true},{"@type":"SoftwareSourceCode","name":"GPU Crunch","url":"https://github.com/lolamartini/gpucrunch","codeRepository":"https://github.com/lolamartini/gpucrunch","description":"High-precision math on your graphics card, from one line of Python. It runs thousands of small calculations at once, where a processor manages a handful, and keeps up to 28 digits, where ordinary numbers stop at about 16. Its arithmetic was first written for Polartrace’s ray tracer.","about":"Scientific computing library","author":{"@id":"https://lola.art/#lola"},"isAccessibleForFree":true},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/keyed-watermarks-quantum-noise/#paper","headline":"Keyed Watermarks in Quantum Noise: Undetectable under LPN, Unforgeable without Quantum Memory","name":"Keyed Watermarks in Quantum Noise: Undetectable under LPN, Unforgeable without Quantum Memory","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-12-13","inLanguage":"en","abstract":"Cloud users cannot see which quantum processor ran their job, and existing noise fingerprints can be learned and therefore imitated. We propose a keyed watermark that a provider embeds in the twirled noise of its own device, entirely in software, by injecting Pauli errors drawn from Learning-Parity-with-Noise (LPN) samples during Pauli twirling. A key holder verifies the mark with three ancilla-free Pauli-fidelity estimates per watermarked layer. The mark has five properties. (i) It costs the same fidelity as adding depolarizing noise of the same strength. (ii) Under the quantum hardness of LPN, no efficient algorithm can tell a watermarked device from an unmarked one, even with unlimited entanglement. (iii) A forger without the key passes each layer with probability at most about $1/(1+\\beta L)$ in the limit of tight verification windows, where $\\beta$ is the LPN bias and $L$ the device’s fidelity at the secret Pauli, and this bound multiplies across independently keyed layers. A forger with $k$ ancilla qubits must, in addition, use $2^{\\Omega(n-k)}$ channel queries before its view depends on the key. (iv) Conversely, a forger with an $n$-qubit quantum memory forges the mark by recording Bell samples and replaying them. Unforgeability is therefore governed exactly by quantum memory. (v) Replay is traceable: with per-customer keys, a replayed forgery identifies the leaking customers, and a device built without an innocent customer’s sessions frames them only with probability exponentially small in the number of marked layers. In Pauli-frame simulations on 20 to 60 qubits, the genuine device passed in every trial and a depolarized control in none, the best key-less forgery we found passed half the time, record-and-replay succeeded in every trial, and replayed forgeries were traced to their sources in every trial. The combinatorial core of the soundness proof is machine-checked in Lean 4.","description":"A secret signature a provider can hide in its quantum processor's noise. It is invisible without the key, and it can't be forged by anyone without a quantum memory.","keywords":"Quantum cloud, Cryptography","about":"Quantum information","url":"https://lola.art/papers/keyed-watermarks-quantum-noise/","sameAs":["https://doi.org/10.5281/zenodo.25167255","https://zenodo.org/records/25167255"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25167255"},"encoding":[{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/keyed-watermarks-quantum-noise.pdf"},{"@type":"MediaObject","encodingFormat":"text/html","contentUrl":"https://lola.art/papers/keyed-watermarks-quantum-noise/full/"},{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lola.art/papers/keyed-watermarks-quantum-noise.md"}],"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"9 pages"},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/certifying-markovian-pauli-noise/#paper","headline":"Certifying Markovian Pauli Noise: An Exponential Memory Advantage and an LPN Barrier","name":"Certifying Markovian Pauli Noise: An Exponential Memory Advantage and an LPN Barrier","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-12-13","inLanguage":"en","abstract":"Pauli–Lindblad models with nonnegative rates underpin probabilistic error cancellation and amplification, yet twirled noise frequently violates them. We study the complexity of testing whether an unknown $n$-qubit Pauli channel is Pauli–Lindblad Markovian or $\\varepsilon$-far from every such channel. With an entangled ancilla, $\\Theta(n/\\varepsilon^2)$ channel uses are necessary and sufficient, and no other strategy does better. Without quantum memory, $\\Omega(2^n/\\varepsilon^2)$ measurements are needed, even with adaptivity and concatenation. With $k$ ancilla qubits and no concatenation the cost is $\\tilde\\Theta(2^{n-k}/\\varepsilon^2)$, for which we give a short self-contained lower-bound proof. The sample-efficient entangled tester is, however, unlikely to be efficient: any polynomial-time tester, quantum or classical, with any form of access, would solve decision Learning Parity with Noise with secrets of length $2n-1$ at constant noise. This barrier persists for gates within diamond distance $O(\\tau)$ of the identity, assuming LPN at noise rate $\\tau$, but disappears under a sparse-generator promise. For approximately sparse noise, certification is efficient when the model residual is $O(\\varepsilon/n)$ and LPN-hard once it reaches $O(\\varepsilon)$. Hence there exist “pseudo-non-Markovian” Pauli channels, a constant distance from Markovian, that no efficient experiment can tell apart from a Markovian one under the LPN assumption. Along the way we show that Markovian Pauli eigenvalues are supermultiplicative, $\\lambda_{b+c} \\ge \\lambda_b\\lambda_c$, which is also sufficient for one qubit but not for two. We also show that the error support of a Markovian Pauli channel is a subgroup, so its Kraus rank is a power of two. Near the identity, non-Markovianity is second order in the infidelity $t$, and repeating the channel $\\Theta(1/t)$ times amplifies it linearly, which cuts the memoryless cost by a factor $1/t$. We illustrate this on a twirled cross-resonance gate. Verifying a violation at a known triple of Paulis costs only $O(1/\\varepsilon^2)$ uses, even without an ancilla: the hardness lies entirely in finding the violation. The finite and algebraic steps are machine-checked in Lean 4.","description":"How hard is it to check that a device's noise is Markovian? Quantum memory makes it exponentially cheaper in samples, but a Learning-Parity-with-Noise barrier blocks efficient testing.","keywords":"Quantum noise, Complexity","about":"Quantum information","url":"https://lola.art/papers/certifying-markovian-pauli-noise/","sameAs":["https://doi.org/10.5281/zenodo.25162914","https://zenodo.org/records/25162914"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25162914"},"encoding":[{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/certifying-markovian-pauli-noise.pdf"},{"@type":"MediaObject","encodingFormat":"text/html","contentUrl":"https://lola.art/papers/certifying-markovian-pauli-noise/full/"},{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lola.art/papers/certifying-markovian-pauli-noise.md"}],"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"17 pages"},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/unital-matrix-subalgebra-dimensions/#paper","headline":"The Dimensions of Unital Matrix Subalgebras: A Complete Self-Similar Description","name":"The Dimensions of Unital Matrix Subalgebras: A Complete Self-Similar Description","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-12-13","inLanguage":"en","abstract":"Let $\\mathcal{D}(n)$ be the set of dimensions of unital subalgebras of $M_n(\\mathbb{F})$, $\\mathbb{F}$ algebraically closed. We determine $\\mathcal{D}(n)$ for every $n$. For $n \\ge 9$ it is given by the self-similar recursion $\\mathcal{D}(n) = \\{n^2\\} \\cup [1,n] \\cup \\bigcup_{k=1}^{n-1} \\Big( n^2 - kn + \\big(\\mathcal{D}(k) \\cap [1,n]\\big) \\Big),$ and for $n \\le 8$, where this truncated recursion fails (only at $n = 8$, by the single value 48), it is listed explicitly. Thus the window $(n^2-kn,\\, n^2-(k-1)n]$ is a translate of an initial segment of $\\mathcal{D}(k)$. The top windows recover the theorem of Agore that the largest proper dimension is $n^2-n+1$, and give a second gap $\\{n^2-2n+5, \\dots, n^2-n\\}$ and, from $n = 9$ on, further gaps. Without truncating the windows, the single recursion $\\mathcal{D}(n) = [1, 1+\\binom{n}{2}] \\cup \\{n^2\\} \\cup \\bigcup_{1\\le k \u003c n} (n^2-kn+\\mathcal{D}(k))$ holds for every $n \\ge 1$. There are $\\tfrac{2}{3}n^{3/2} + O(n^{5/4})$ integers in $[1,n^2]$ that are not dimensions. The proof combines structural algebra, analytic bounds for large $n$ and a verified computation for small and intermediate $n$: a collapse theorem: an algebra with a composition factor of size $N > n/2$ has the same dimension as an algebra obtained by shrinking that factor; a flag bound, which forces such a factor in the top windows; a combinatorial closure property of the recursion, proved by explicit inequalities for $n \\ge 400$; a finite computer verification, by two independent programs: the exact recursion for $n \\le 56$, and the closure property for $9 \\le n \\le 399$. Burnside’s theorem, the maximal-dimension bound, the second gap for all $n \\ge 3$ and the constructive half of the recursion are machine-checked in Lean 4 with Mathlib. The Kraus operators of a quantum dynamical semigroup span a translate $e^{tK}\\mathcal{A}$ of a unital algebra, so $\\mathcal{D}(n)$ contains every Kraus rank of a Markovian quantum channel on an $n$-level system. We show that every element is attained by a trace-preserving GKSL semigroup, so $\\mathcal{D}(n)$ is exactly the set of Kraus ranks of Markovian CPTP channels. For unital Markovian channels, and more generally whenever there is a faithful invariant state, the algebra is semisimple and the ranks are exactly the dimensions of unital $*$-subalgebras. A Kraus rank outside this set therefore certifies a transient subspace.","description":"Which numbers can be the dimension of a subalgebra of n×n matrices? A complete answer through a self-similar recursion, which also turns out to be exactly the set of Kraus ranks of Markovian quantum channels.","keywords":"Algebra, Quantum dynamics","about":"Mathematics","url":"https://lola.art/papers/unital-matrix-subalgebra-dimensions/","sameAs":["https://doi.org/10.5281/zenodo.25140396","https://zenodo.org/records/25140396"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.25140396"},"encoding":[{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/unital-matrix-subalgebra-dimensions.pdf"},{"@type":"MediaObject","encodingFormat":"text/html","contentUrl":"https://lola.art/papers/unital-matrix-subalgebra-dimensions/full/"},{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lola.art/papers/unital-matrix-subalgebra-dimensions.md"}],"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"18 pages"},{"@type":"ScholarlyArticle","@id":"https://lola.art/papers/optimal-hidden-shift-measurements/#paper","headline":"Optimal Hidden-Shift Measurements and a Polynomial-Time Quantum Algorithm for Shifted Quadratic Characters in Characteristic Three","name":"Optimal Hidden-Shift Measurements and a Polynomial-Time Quantum Algorithm for Shifted Quadratic Characters in Characteristic Three","author":{"@id":"https://lola.art/#lola"},"datePublished":"2026-11-27","inLanguage":"en","abstract":"We study the hidden shift problem for unimodular functions on finite abelian groups: given a known $f$ and a phase oracle for $f(x+s)$, find $s$. Query optimality. For $k$ parallel queries on the uniform superposition, the optimal success probability is $\\big(\\sum_\\chi \\sqrt{p^{*k}(\\chi)}\\big)^2/|G| = 2^{H_{1/2}(p^{*k})}/|G|$, where $p$ is the Fourier power spectrum of $f$. This extends the pretty-good-measurement analysis of Childs, Kothari, Ozols and Rötteler to all finite abelian groups and proves optimality. For one query, $\\|\\hat f\\|_1^2/|G|$ is optimal over all algorithms. For Boolean functions with a bit oracle we give the exact optimum, which beats the pretty good measurement for about 79% of random functions. The optimal failure probability is asymptotically a quarter of the $2k$-th moment of the autocorrelation of $f$. Computational cost. The optimal measurement consists of efficient Fourier transforms and one “junk erasure” step. No unimodular function has a Sidon-set Fourier support. Main result. For $f(x) = \\chi(x^2+a)$, with $\\chi$ the quadratic character, the Fourier coefficients are Kloosterman sums. Over $\\mathbb{F}_{3^n}$ these are elliptic-curve point counts, which are computable in polynomial time. This gives a one-query quantum algorithm with $O(n^{3+\\varepsilon})$ gates that succeeds with probability at least $q/(2\\sqrt{q}+2)^2 \\to 1/4$, and about 0.72 in experiments, where $q = 3^n$. Classically, $\\Theta(n)$ queries are necessary and sufficient, and for $-a$ a square the problem is at least as hard as the shifted Legendre symbol problem; superpolynomial classical hardness remains a conjecture. The success guarantee and the optimality theorems are formally verified in Lean 4 with Mathlib, without Weil’s theorem.","description":"The exact limits of measuring a hidden shift, and a one-query polynomial-time quantum algorithm whose key ingredient is counting points on elliptic curves.","keywords":"Quantum algorithms, Number theory","about":"Quantum information","url":"https://lola.art/papers/optimal-hidden-shift-measurements/","sameAs":["https://doi.org/10.5281/zenodo.24577607","https://zenodo.org/records/24577607"],"identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.5281/zenodo.24577607"},"encoding":[{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://lola.art/papers/optimal-hidden-shift-measurements.pdf"},{"@type":"MediaObject","encodingFormat":"text/html","contentUrl":"https://lola.art/papers/optimal-hidden-shift-measurements/full/"},{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://lola.art/papers/optimal-hidden-shift-measurements.md"}],"publisher":{"@type":"Organization","name":"Zenodo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"pagination":"23 pages"}]}</script>
   <!-- /build:jsonld -->
 </head>
 <body>
@@ -52,10 +53,11 @@
     </a>
     <nav class="top-nav" aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#polartrace">Polartrace</a>
+      <a href="#software">Software</a>
       <a href="#papers">Papers</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="motion" id="motion-toggle" type="button" aria-label="Pause the animations" title="Pause the animations"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
     <button class="analyzer" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme" title="Cross the polarizers">
       <svg viewBox="0 0 40 24" aria-hidden="true">
         <g class="an-a"><circle cx="15" cy="12" r="9"/><path d="M9.2 6.2h11.6M6.6 9.1h16.8M6 12h18M6.6 14.9h16.8M9.2 17.8h11.6"/></g>
@@ -74,14 +76,16 @@
         <h1 class="name">Lola Rosa <span>Martinez</span></h1>
         <!-- build:lede -->
         <p class="lede">
-          I build tools that follow light, polarization and all, and write papers about
-          quantum noise, quantum algorithms and the algebra underneath them.
+          I make free, open-source tools for engineers to build and artists to create.
+          I also write papers about quantum noise, quantum algorithms and the algebra underneath them.
         </p>
         <!-- /build:lede -->
         <p class="hero-actions">
-          <a class="btn" href="#polartrace">See Polartrace</a>
+          <a class="btn" href="#software">Try my software</a>
           <a class="link" href="#papers">Read the papers</a>
         </p>
+        <!-- Filled in by downloads.js once Zenodo answers; its space is kept so nothing jumps -->
+        <div class="hero-count"><p class="dl dl-total" data-downloads-total data-before="paper " data-words="" hidden></p></div>
       </div>
 
       <figure class="bench" id="bench">
@@ -114,8 +118,8 @@
           </div>
         </div>
         <figcaption>
-          <button class="play" id="bench-play" type="button" aria-label="Pause the turning plate"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
-          <span>Horizontally polarized light, after a wave plate that turns. The dot is its polarization on the Poincaré sphere, and the small figure is the path its electric field traces. <a href="https://polartrace.studio/#demos" target="_blank" rel="noopener">Twelve more live demos are on polartrace.studio.</a></span>
+          <button class="play" id="bench-play" type="button" aria-label="Pause the motion"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <span>Horizontally polarized light, after a wave plate that turns. The dot is its polarization on the Poincaré sphere, and the small figure is the path its electric field traces. <a href="#physics">Play with twelve more live demos</a></span>
         </figcaption>
       </figure>
     </section>
@@ -125,8 +129,8 @@
       <h2>About me</h2>
       <div class="about-text">
         <p class="about-lead">
-          Hi, I’m Lola. I’m an optical engineer. There is beauty in the waves and vibrations of
-          light, and in the way the right design brings them into harmony.
+          Hi, I’m Lola. I’m an optical engineer and independent researcher. There is
+          beauty in the waves and vibrations of light, and in the way the right design brings them into harmony.
         </p>
         <p>
           What I follow is the part you can’t see: how that vibration changes as light flows
@@ -135,7 +139,13 @@
           software, and I wanted to share it with the world.
         </p>
         <p>
-          I should be honest about how it was made: I didn’t write it line by line. My skills
+          I studied physics and math before optics, and my curiosity still doesn’t stay in one
+          place. Solderbird is for designing electronics, Skycrew for planning drone films, and
+          Phantascope for making sounds and hiding pictures inside them. All of it is free and
+          open source, because I want everyone to have access to it. No gatekeeping here.
+        </p>
+        <p>
+          I should be honest about how Polartrace was made: I didn’t write it line by line. My skills
           as a developer are echoes of a bygone era, so I vibe-coded it with Claude, describing
           what I wanted and holding every result up against the textbooks.
         </p>
@@ -148,32 +158,46 @@
       </div>
     </section>
 
-    <!-- POLARTRACE -->
-    <section class="band" id="polartrace" data-rail="Polartrace">
+    <!-- SOFTWARE: Polartrace first, then the smaller projects -->
+    <section class="band" id="software" data-rail="Software">
       <div class="wrap">
-        <div class="pt-head">
+        <div class="soft-head">
           <div>
-            <h2>Polartrace</h2>
-            <p class="sub">Lens design that keeps track of polarization.</p>
+            <h2>Software</h2>
+            <p class="sub">Free and open source, starting with Polartrace.</p>
           </div>
-          <p class="pt-lede">
-            Every lens surface, coating and mirror changes the polarization of light a little.
-            Polartrace is lens-design software that follows it on every ray, with the lens
-            designer’s tools on top.
-            It runs entirely in your browser: nothing to install, nothing uploaded.
-          </p>
+          <!-- build:dock -->
+          <nav class="dock" id="dock" aria-label="Try my apps">
+            <p class="dock-label">Try one right here</p>
+            <ul>
+              <li><a href="play/polartrace/" data-play="polartrace" data-title="Polartrace" data-note=""><img src="play/polartrace/app-icon.svg" width="60" height="60" alt=""><span>Polartrace</span></a></li>
+              <li><a href="play/solderbird/" data-play="solderbird" data-title="Solderbird" data-note="Early and experimental: have an engineer check any design before you build it."><img src="play/solderbird/app-icon.svg" width="60" height="60" alt=""><span>Solderbird</span></a></li>
+              <li><a href="play/skycrew/" data-play="skycrew" data-title="Skycrew" data-note="Early and experimental."><img src="play/skycrew/app-icon.svg" width="60" height="60" alt=""><span>Skycrew</span></a></li>
+              <li><a href="play/phantascope/" data-play="phantascope" data-title="Phantascope" data-note="Early and experimental."><img src="play/phantascope/app-icon.svg" width="60" height="60" alt=""><span>Phantascope</span></a></li>
+            </ul>
+          </nav>
+          <!-- /build:dock -->
         </div>
-
-        <div class="pt-show" id="pt-show">
-          <div class="pt-tabs" role="tablist" aria-label="Polartrace screenshots" id="pt-tabs">
-            <button role="tab" aria-selected="true" data-desc="A Cooke triplet traced at three field angles, live.">Workbench</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="A retarder solved into wave plates, with a Monte Carlo error cloud.">Poincaré sphere</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="The lens in a cut-away aluminum barrel, ready for STEP export.">Optomechanics</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="Interference figures of a liquid-crystal C-plate.">Conoscopy</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="Folded paths and a six-reflection ghost, traced to the eye.">VR pancake lens</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="RCWA diffraction orders switching on as the period grows.">Rigorous gratings</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="Contrast of a twisted-nematic cell over every angle.">LCD viewing cone</button>
-            <button role="tab" aria-selected="false" tabindex="-1" data-desc="A broadband anti-reflection stack fitted to a spectrum.">Coating designer</button>
+        <div class="pt-show" id="polartrace">
+          <div class="pt-intro">
+            <h3 class="pt-name">Polartrace</h3>
+            <p class="pt-sub">Lens design that keeps track of polarization.</p>
+            <p class="pt-lede">
+              Every lens surface, coating and mirror changes the polarization of light a little.
+              Polartrace is lens-design software that follows it on every ray, with the lens
+              designer’s tools on top.
+              It runs entirely in your browser: nothing to install, nothing uploaded.
+            </p>
+            <div class="pt-tabs" role="tablist" aria-label="Polartrace screenshots" id="pt-tabs">
+              <button role="tab" aria-selected="true" data-desc="A Cooke triplet traced at three field angles, live.">Workbench</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="A retarder solved into wave plates, with a Monte Carlo error cloud.">Poincaré sphere</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="The lens in a cut-away aluminum barrel, ready for STEP export.">Optomechanics</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="Interference figures of a liquid-crystal C-plate.">Conoscopy</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="Folded paths and a six-reflection ghost, traced to the eye.">VR pancake lens</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="RCWA diffraction orders switching on as the period grows.">Rigorous gratings</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="Contrast of a twisted-nematic cell over every angle.">LCD viewing cone</button>
+              <button role="tab" aria-selected="false" tabindex="-1" data-desc="A broadband anti-reflection stack fitted to a spectrum.">Coating designer</button>
+            </div>
           </div>
           <div class="pt-stage">
             <div class="shots" id="shots">
@@ -193,6 +217,7 @@
                    alt="Viewing cone of a twisted-nematic cell: contrast against angle of incidence and azimuth as a polar map">
               <img src="assets/img/pt/coating.webp" width="2160" height="1320" loading="lazy" decoding="async"
                    alt="The coating designer fitting a broadband anti-reflection stack">
+              <button class="ibtn shot-full" id="shot-full" type="button" aria-label="See this screenshot full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg></button>
             </div>
             <p class="pt-cap" id="pt-cap" aria-live="polite">A Cooke triplet traced at three field angles, live.</p>
           </div>
@@ -205,12 +230,107 @@
           <li><strong>Check</strong> ghosts, scatter and tolerances.</li>
         </ul>
 
+        <div class="pt-physics" id="physics">
+          <div class="pt-physics-head">
+            <h4>Play with the physics</h4>
+            <p>Twelve small experiments, all live. Drag a slider and watch what the light does.</p>
+          </div>
+          <iframe id="pt-demos" data-src="play/polartrace-physics/" title="Twelve live optics demos" allow="fullscreen *"></iframe>
+        </div>
+
+        <div class="pt-extra">
+          <div class="pt-speed">
+            <p class="pt-rate"><strong>1.1 billion</strong> rays a second, on a laptop</p>
+            <p>A processor traces a few rays at a time. Polartrace can hand the whole job to the graphics
+              card instead, which makes, traces and adds up thousands of rays at once. When a design needs more
+              digits, the same card can trace with up to 28.</p>
+            <p class="pt-fine">Ten billion rays through a Cooke triplet in 9.1 seconds on an RTX 5070: ray paths only,
+              in single precision. <a href="https://github.com/lolamartini/polartrace/blob/HEAD/docs/large-traces.md" target="_blank" rel="noopener">How it was measured</a></p>
+          </div>
+          <p class="for-agents"><strong>Agentic tooling</strong> Give your agent a lens-design brief, and it can design,
+            optimize and tolerance the lens, then write the report.
+            <a href="https://github.com/lolamartini/polartrace/blob/HEAD/docs/agents/README.md" target="_blank" rel="noopener">Set up the MCP server</a></p>
+        </div>
+
         <p class="pt-actions">
-          <a class="btn" href="https://polartrace.studio" target="_blank" rel="noopener">Open polartrace.studio</a>
+          <a class="btn" href="play/polartrace/" data-play="polartrace" data-title="Polartrace" data-note="">Try it here</a>
+          <a class="link" href="https://polartrace.studio" target="_blank" rel="noopener">polartrace.studio</a>
           <a class="link" href="https://polartrace.studio/docs/" target="_blank" rel="noopener">Tutorials</a>
           <a class="link" href="https://github.com/lolamartini/polartrace" target="_blank" rel="noopener">Source on GitHub</a>
-          <span class="pt-note">Free and open source. Checked against the textbooks on every build.</span>
+          <span class="pt-note">Checked against the textbooks on every build.</span>
         </p>
+
+        <!-- build:projects -->
+        <div class="projects">
+          <article class="project">
+            <div class="gallery" data-name="Solderbird" data-pics="[[&quot;solderbird-levitator&quot;,&quot;Two round purple circuit boards on brass posts in Solderbird, with bright and dark bands of simulated sound between them and six small beads circling in a double helix&quot;,&quot;An acoustic levitator: six beads held up by sound. The bright bands are the simulated sound.&quot;],[&quot;solderbird-glasses-apart&quot;,&quot;A pair of tortoiseshell AR glasses in Solderbird, pulled apart to show the circuit boards, battery, flex cable and projector inside&quot;,&quot;AR glasses, pulled apart to show the boards, battery and projector inside.&quot;],[&quot;solderbird-drone&quot;,&quot;A survey drone in Solderbird, partly taken apart, with every part labelled&quot;,&quot;A survey drone, partly taken apart. Every change shows what it does to the flight.&quot;],[&quot;solderbird-board&quot;,&quot;The drone’s flight controller board in Solderbird: violet, with gold pads and pink and blue tracks&quot;,&quot;The drone’s flight controller. Pink tracks run on the front, blue on the back.&quot;],[&quot;solderbird-levitator-board&quot;,&quot;The underside of the levitator’s round purple circuit board, covered in small chips&quot;,&quot;The underside of the levitator’s base board.&quot;],[&quot;solderbird-glasses&quot;,&quot;The finished tortoiseshell AR glasses in Solderbird&quot;,&quot;The finished glasses, with everything in its real place.&quot;]]">
+              <button class="gallery-open" type="button" aria-label="See the pictures of Solderbird full screen" title="Full screen"><img class="project-pic" src="assets/img/software/solderbird-levitator.webp" width="960" height="540" loading="lazy" decoding="async" alt="Two round purple circuit boards on brass posts in Solderbird, with bright and dark bands of simulated sound between them and six small beads circling in a double helix"></button>
+              <p class="gallery-nav">
+                <button class="ibtn" type="button" data-step="-1" aria-label="Previous picture of Solderbird"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+                <span aria-live="polite">1 of 6</span>
+                <button class="ibtn" type="button" data-step="1" aria-label="Next picture of Solderbird"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+              </p>
+            </div>
+            <div>
+              <h3>Solderbird</h3>
+              <p class="project-text">An electronics workbench that takes a product from its first circuit to factory files, and shows what every change does to the finished thing. It opens on a survey drone; there is also a levitator that holds beads in mid-air with sound, and a pair of AR glasses with a projector lens designed in Polartrace.</p>
+              <p class="paper-meta"><span>Early and experimental</span><span>No hardware from it has been built and tested yet</span><span>Runs in your browser</span></p>
+              <p class="caution">Please be careful with it: a design could overheat, catch fire or hurt someone. Have a qualified electronics engineer check it before you build, and test with extreme caution.</p>
+              <p class="for-agents"><strong>Agentic tooling</strong> On your own computer, your agent can draw circuits, place and route boards, run the checks and simulations, and prepare the factory files, while you watch every change. <a href="https://github.com/lolamartini/solderbird#working-with-an-ai-app" target="_blank" rel="noopener">Connect your agent</a></p>
+              <p class="project-link"><a class="btn btn-small" href="play/solderbird/" data-play="solderbird" data-title="Solderbird" data-note="Early and experimental: have an engineer check any design before you build it.">Try it here</a> <a class="link" href="https://github.com/lolamartini/solderbird" target="_blank" rel="noopener">Solderbird on GitHub</a></p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="gallery" data-name="Skycrew" data-pics="[[&quot;skycrew-chase&quot;,&quot;Two cars race across a red desert in Skycrew. A line shows the drone’s path, a white frame where its camera looks, and a small picture what it sees&quot;,&quot;A desert car chase. The line is the drone’s path, and the small picture is what its camera sees.&quot;],[&quot;skycrew-town&quot;,&quot;A flight path over the rooftops of Santorini in Skycrew&quot;,&quot;A flight over Santorini, built from open map data. © OpenStreetMap contributors, Overture Maps Foundation.&quot;],[&quot;skycrew-board&quot;,&quot;The Film board in Skycrew, with scenes in rows and a picture of every shot&quot;,&quot;The Film board: every scene and shot of a short film.&quot;],[&quot;skycrew-window&quot;,&quot;The whole Skycrew window, with a shot that passes its flight check&quot;,&quot;The whole window, with a shot that passes its flight check.&quot;]]">
+              <button class="gallery-open" type="button" aria-label="See the pictures of Skycrew full screen" title="Full screen"><img class="project-pic" src="assets/img/software/skycrew-chase.webp" width="960" height="540" loading="lazy" decoding="async" alt="Two cars race across a red desert in Skycrew. A line shows the drone’s path, a white frame where its camera looks, and a small picture what it sees"></button>
+              <p class="gallery-nav">
+                <button class="ibtn" type="button" data-step="-1" aria-label="Previous picture of Skycrew"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+                <span aria-live="polite">1 of 4</span>
+                <button class="ibtn" type="button" data-step="1" aria-label="Next picture of Skycrew"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+              </p>
+            </div>
+            <div>
+              <h3>Skycrew</h3>
+              <p class="project-text">Your camera crew in the sky. Plan drone shots for a film: choose a move, see what the drone’s camera will see, and export a flight plan.</p>
+              <p class="paper-meta"><span>Early and experimental</span><span>Not yet flown on a real drone</span><span>Runs in your browser</span></p>
+              <p class="for-agents"><strong>Agentic tooling</strong> On your own computer, your agent can build scenes, plan shots, look through the drone’s camera, run the flight check and fix what it finds. You watch it work and can stop it at any time. It never flies a drone. <a href="https://github.com/lolamartini/skycrew#ai-agents" target="_blank" rel="noopener">Connect your agent</a></p>
+              <p class="project-link"><a class="btn btn-small" href="play/skycrew/" data-play="skycrew" data-title="Skycrew" data-note="Early and experimental.">Try it here</a> <a class="link" href="https://github.com/lolamartini/skycrew" target="_blank" rel="noopener">Skycrew on GitHub</a></p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="gallery" data-name="Phantascope" data-pics="[[&quot;phantascope-cat&quot;,&quot;Two charts of frequency against time. The first holds drawings of stars, a cat on a crescent moon, a cloud and a shooting star. The second is the finished sound, with the same drawings in the same places&quot;,&quot;Above, the pictures you put in. Below, the sound that comes out.&quot;],[&quot;phantascope-whale&quot;,&quot;The Sound lab in Phantascope with a whale, a jellyfish and three fish hidden in a sound&quot;,&quot;A whale and friends, hidden in a sound.&quot;],[&quot;phantascope-lights&quot;,&quot;The Lights room in Phantascope playing a blue pattern in time with a song&quot;,&quot;A light show, playing in time with a song.&quot;],[&quot;phantascope-score&quot;,&quot;The Score room in Phantascope with a piano part&quot;,&quot;Writing a piano part.&quot;],[&quot;phantascope-mix&quot;,&quot;The Mix room in Phantascope with four tracks playing&quot;,&quot;Mixing four instruments.&quot;]]">
+              <button class="gallery-open" type="button" aria-label="See the pictures of Phantascope full screen" title="Full screen"><img class="project-pic" src="assets/img/software/phantascope-cat.webp" width="960" height="540" loading="lazy" decoding="async" alt="Two charts of frequency against time. The first holds drawings of stars, a cat on a crescent moon, a cloud and a shooting star. The second is the finished sound, with the same drawings in the same places"></button>
+              <p class="gallery-nav">
+                <button class="ibtn" type="button" data-step="-1" aria-label="Previous picture of Phantascope"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+                <span aria-live="polite">1 of 5</span>
+                <button class="ibtn" type="button" data-step="1" aria-label="Next picture of Phantascope"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+              </p>
+            </div>
+            <div>
+              <h3>Phantascope</h3>
+              <p class="project-text">A sound studio in a single web page. Make sounds from mathematics, hide pictures inside them, write and record music, and mix it all together. The cat on the moon is part of a sound.</p>
+              <p class="paper-meta"><span>Early and experimental</span><span>Runs in your browser</span></p>
+              <p class="project-link"><a class="btn btn-small" href="play/phantascope/" data-play="phantascope" data-title="Phantascope" data-note="Early and experimental.">Try it here</a> <a class="link" href="https://github.com/lolamartini/phantascope" target="_blank" rel="noopener">Phantascope on GitHub</a></p>
+            </div>
+          </article>
+          <article class="project">
+            <pre class="project-pic"><code><i># a million square roots,
+# to 28 digits each</i>
+gpucrunch.<b>map</b>(
+  10**6,
+  "y = sqrt(real(i));",
+  real="qf128")</code></pre>
+            <div>
+              <h3>GPU Crunch</h3>
+              <p class="project-text">High-precision math on your graphics card, from one line of Python. It runs thousands of small calculations at once, where a processor manages a handful, and keeps up to 28 digits, where ordinary numbers stop at about 16. Its arithmetic was first written for Polartrace’s ray tracer.</p>
+              <p class="paper-meta"><span>Python</span><span>Calculations need an NVIDIA card</span></p>
+              <p class="for-agents"><strong>Agentic tooling</strong> Agents sharing your computer take turns with it, so they don’t run it into the ground. <a href="https://github.com/lolamartini/gpucrunch#telling-your-agents" target="_blank" rel="noopener">What to tell your agents</a></p>
+              <p class="project-link"><a class="link" href="https://github.com/lolamartini/gpucrunch" target="_blank" rel="noopener">GPU Crunch on GitHub</a></p>
+            </div>
+          </article>
+        </div>
+        <p class="bugs"><strong>Found a bug?</strong> Please tell me. <a href="#contact" data-bug>Report a bug</a> and I’ll look into it. It opens an email with a few questions to fill in.</p>
+        <!-- /build:projects -->
       </div>
     </section>
 
@@ -222,19 +342,18 @@
           <h2>Papers</h2>
           <p class="sub">Four preprints on Zenodo, each with its key steps machine-checked in Lean&nbsp;4. Read the abstracts below, or open a PDF right here.</p>
         </div>
+        <p class="dl dl-total" data-downloads-total hidden></p>
       </div>
 
       <article class="paper" id="paper/keyed-watermarks-quantum-noise" data-slug="keyed-watermarks-quantum-noise" data-field="quantum" data-pdf="papers/keyed-watermarks-quantum-noise.pdf">
-        <div class="paper-side">
+        <div class="paper-side" id="in-list/keyed-watermarks-quantum-noise">
           <p class="paper-no">No. 4</p>
-          <p class="when"><time datetime="2026-12-13">13 December 2026</time> <span>9 pages</span></p>
-          <p class="field">Quantum information</p>
-          <p>Quantum cloud, Cryptography</p>
-          <p class="lean">Checked in Lean 4</p>
+          <p class="dl" data-downloads="25167255" data-words="" hidden></p>
         </div>
         <div class="paper-main">
           <h3><a href="papers/keyed-watermarks-quantum-noise/">Keyed Watermarks in Quantum Noise</a></h3>
           <p class="paper-sub">Undetectable under LPN, Unforgeable without Quantum Memory</p>
+          <p class="paper-meta"><time datetime="2026-12-13">13 December 2026</time><span>9 pages</span><span>Quantum cloud, Cryptography</span><span class="lean">Checked in Lean 4</span></p>
           <p class="paper-teaser">A secret signature a provider can hide in its quantum processor's noise. It is invisible without the key, and it can't be forged by anyone without a quantum memory.</p>
           <details>
             <summary>Abstract</summary>
@@ -244,6 +363,7 @@
           </details>
           <p class="paper-links">
             <a class="btn btn-small" data-read href="papers/keyed-watermarks-quantum-noise.pdf">Read the PDF</a>
+            <a class="link" href="papers/keyed-watermarks-quantum-noise/full/">Read as a web page</a>
             <a class="link" href="https://zenodo.org/records/25167255" target="_blank" rel="noopener">Zenodo record</a>
             <a class="link doi" href="https://doi.org/10.5281/zenodo.25167255" target="_blank" rel="noopener">doi:10.5281/zenodo.25167255</a>
             <button class="link" type="button" data-cite hidden>Copy BibTeX</button>
@@ -260,16 +380,14 @@
       </article>
 
       <article class="paper" id="paper/certifying-markovian-pauli-noise" data-slug="certifying-markovian-pauli-noise" data-field="quantum" data-pdf="papers/certifying-markovian-pauli-noise.pdf">
-        <div class="paper-side">
+        <div class="paper-side" id="in-list/certifying-markovian-pauli-noise">
           <p class="paper-no">No. 3</p>
-          <p class="when"><time datetime="2026-12-13">13 December 2026</time> <span>17 pages</span></p>
-          <p class="field">Quantum information</p>
-          <p>Quantum noise, Complexity</p>
-          <p class="lean">Checked in Lean 4</p>
+          <p class="dl" data-downloads="25162914" data-words="" hidden></p>
         </div>
         <div class="paper-main">
           <h3><a href="papers/certifying-markovian-pauli-noise/">Certifying Markovian Pauli Noise</a></h3>
           <p class="paper-sub">An Exponential Memory Advantage and an LPN Barrier</p>
+          <p class="paper-meta"><time datetime="2026-12-13">13 December 2026</time><span>17 pages</span><span>Quantum noise, Complexity</span><span class="lean">Checked in Lean 4</span></p>
           <p class="paper-teaser">How hard is it to check that a device's noise is Markovian? Quantum memory makes it exponentially cheaper in samples, but a Learning-Parity-with-Noise barrier blocks efficient testing.</p>
           <details>
             <summary>Abstract</summary>
@@ -279,6 +397,7 @@
           </details>
           <p class="paper-links">
             <a class="btn btn-small" data-read href="papers/certifying-markovian-pauli-noise.pdf">Read the PDF</a>
+            <a class="link" href="papers/certifying-markovian-pauli-noise/full/">Read as a web page</a>
             <a class="link" href="https://zenodo.org/records/25162914" target="_blank" rel="noopener">Zenodo record</a>
             <a class="link doi" href="https://doi.org/10.5281/zenodo.25162914" target="_blank" rel="noopener">doi:10.5281/zenodo.25162914</a>
             <button class="link" type="button" data-cite hidden>Copy BibTeX</button>
@@ -295,16 +414,14 @@
       </article>
 
       <article class="paper" id="paper/unital-matrix-subalgebra-dimensions" data-slug="unital-matrix-subalgebra-dimensions" data-field="mathematics" data-pdf="papers/unital-matrix-subalgebra-dimensions.pdf">
-        <div class="paper-side">
+        <div class="paper-side" id="in-list/unital-matrix-subalgebra-dimensions">
           <p class="paper-no">No. 2</p>
-          <p class="when"><time datetime="2026-12-13">13 December 2026</time> <span>18 pages</span></p>
-          <p class="field">Mathematics</p>
-          <p>Algebra, Quantum dynamics</p>
-          <p class="lean">Checked in Lean 4</p>
+          <p class="dl" data-downloads="25140396" data-words="" hidden></p>
         </div>
         <div class="paper-main">
           <h3><a href="papers/unital-matrix-subalgebra-dimensions/">The Dimensions of Unital Matrix Subalgebras</a></h3>
           <p class="paper-sub">A Complete Self-Similar Description</p>
+          <p class="paper-meta"><time datetime="2026-12-13">13 December 2026</time><span>18 pages</span><span>Algebra, Quantum dynamics</span><span class="lean">Checked in Lean 4</span></p>
           <p class="paper-teaser">Which numbers can be the dimension of a subalgebra of n×n matrices? A complete answer through a self-similar recursion, which also turns out to be exactly the set of Kraus ranks of Markovian quantum channels.</p>
           <details>
             <summary>Abstract</summary>
@@ -322,6 +439,7 @@
           </details>
           <p class="paper-links">
             <a class="btn btn-small" data-read href="papers/unital-matrix-subalgebra-dimensions.pdf">Read the PDF</a>
+            <a class="link" href="papers/unital-matrix-subalgebra-dimensions/full/">Read as a web page</a>
             <a class="link" href="https://zenodo.org/records/25140396" target="_blank" rel="noopener">Zenodo record</a>
             <a class="link doi" href="https://doi.org/10.5281/zenodo.25140396" target="_blank" rel="noopener">doi:10.5281/zenodo.25140396</a>
             <button class="link" type="button" data-cite hidden>Copy BibTeX</button>
@@ -338,16 +456,14 @@
       </article>
 
       <article class="paper" id="paper/optimal-hidden-shift-measurements" data-slug="optimal-hidden-shift-measurements" data-field="quantum" data-pdf="papers/optimal-hidden-shift-measurements.pdf">
-        <div class="paper-side">
+        <div class="paper-side" id="in-list/optimal-hidden-shift-measurements">
           <p class="paper-no">No. 1</p>
-          <p class="when"><time datetime="2026-11-27">27 November 2026</time> <span>23 pages</span></p>
-          <p class="field">Quantum information</p>
-          <p>Quantum algorithms, Number theory</p>
-          <p class="lean">Checked in Lean 4</p>
+          <p class="dl" data-downloads="24577607" data-words="" hidden></p>
         </div>
         <div class="paper-main">
           <h3><a href="papers/optimal-hidden-shift-measurements/">Optimal Hidden-Shift Measurements</a></h3>
           <p class="paper-sub">and a Polynomial-Time Quantum Algorithm for Shifted Quadratic Characters in Characteristic Three</p>
+          <p class="paper-meta"><time datetime="2026-11-27">27 November 2026</time><span>23 pages</span><span>Quantum algorithms, Number theory</span><span class="lean">Checked in Lean 4</span></p>
           <p class="paper-teaser">The exact limits of measuring a hidden shift, and a one-query polynomial-time quantum algorithm whose key ingredient is counting points on elliptic curves.</p>
           <details>
             <summary>Abstract</summary>
@@ -379,6 +495,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
           </details>
           <p class="paper-links">
             <a class="btn btn-small" data-read href="papers/optimal-hidden-shift-measurements.pdf">Read the PDF</a>
+            <a class="link" href="papers/optimal-hidden-shift-measurements/full/">Read as a web page</a>
             <a class="link" href="https://zenodo.org/records/24577607" target="_blank" rel="noopener">Zenodo record</a>
             <a class="link doi" href="https://doi.org/10.5281/zenodo.24577607" target="_blank" rel="noopener">doi:10.5281/zenodo.24577607</a>
             <button class="link" type="button" data-cite hidden>Copy BibTeX</button>
@@ -402,7 +519,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <img class="avatar" src="assets/img/avatar.png" width="72" height="72" alt="" loading="lazy">
       <div>
         <h2>Write to me</h2>
-        <p class="sub">Questions about Polartrace, the papers or a collaboration are all welcome.</p>
+        <p class="sub">Questions about my software, the papers or a collaboration are all welcome, and so are bug reports.</p>
         <p class="email">
           <a id="email-link" href="#contact"><span id="email-text" data-u="me" data-d="lola.art">me [at] lola.art</span></a>
           <button class="copy" id="email-copy" type="button" hidden>Copy address</button>
@@ -426,31 +543,21 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   <nav class="tabbar" id="tabbar" aria-label="Sections">
     <a href="#top" data-sec="top"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span>Home</span></a>
     <a href="#about" data-sec="about"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-me"/></svg><span>About</span></a>
-    <a href="#polartrace" data-sec="polartrace"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lens"/></svg><span>Polartrace</span></a>
+    <a href="#software" data-sec="software"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code"/></svg><span>Software</span></a>
     <a href="#papers" data-sec="papers"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg><span>Papers</span></a>
     <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a>
   </nav>
 
-  <!-- PDF READER -->
-  <dialog class="reader" id="reader" aria-labelledby="rd-title">
-    <header class="rd-head">
-      <button class="ibtn" id="rd-close" type="button" aria-label="Close the reader"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
-      <div class="rd-titles">
-        <p class="rd-title" id="rd-title"></p>
-        <p class="rd-status" id="rd-status"></p>
-      </div>
-      <div class="rd-tools">
-        <button class="ibtn" id="rd-prev" type="button" aria-label="Previous paper" title="Previous paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
-        <button class="ibtn" id="rd-next" type="button" aria-label="Next paper" title="Next paper"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
-        <span class="rd-sep" aria-hidden="true"></span>
-        <button class="ibtn" id="zoom-out" type="button" aria-label="Zoom out">−</button>
-        <span class="rd-zoom" id="zoom-label">100%</span>
-        <button class="ibtn" id="zoom-in" type="button" aria-label="Zoom in">+</button>
-        <span class="rd-sep" aria-hidden="true"></span>
-        <a class="ibtn" id="rd-download" download aria-label="Download the PDF" title="Download the PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
-      </div>
-    </header>
-    <div class="rd-body" id="rd-body" tabindex="0"><div class="pdf-pages" id="pdf-pages"></div></div>
+  <!-- SCREENSHOT VIEWER (the PDF reader is made by reader.js) -->
+  <dialog class="viewer" id="viewer" aria-label="Pictures">
+    <div class="vw-shell" id="vw-shell">
+    <div class="vw-pan" id="vw-pan"><img id="vw-img" alt="" draggable="false"></div>
+    <p class="vw-cap" id="vw-cap" aria-live="polite"></p>
+    <button class="ibtn vw-prev" id="vw-prev" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="ibtn vw-next" id="vw-next" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button class="ibtn vw-zoom" id="vw-zoom" type="button" aria-label="Zoom in" aria-pressed="false" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    <button class="ibtn vw-close" id="vw-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -478,16 +585,24 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     <symbol id="petal" viewBox="-12 -12 24 24"><path d="M11.00 0.00L10.98 0.12L10.94 0.23L10.86 0.34L10.75 0.45L10.61 0.56L10.44 0.66L10.24 0.75L10.01 0.84L9.76 0.92L9.47 1.00L9.16 1.06L8.83 1.12L8.47 1.16L8.09 1.19L7.68 1.22L7.26 1.23L6.81 1.23L6.35 1.21L5.87 1.18L5.38 1.14L4.87 1.09L4.36 1.02L3.83 0.94L3.29 0.85L2.75 0.74L2.20 0.62L1.65 0.48L1.10 0.33L0.55 0.17L0.00 0.00L-0.55 -0.18L-1.09 -0.38L-1.62 -0.58L-2.14 -0.80L-2.66 -1.02L-3.16 -1.25L-3.65 -1.49L-4.12 -1.73L-4.58 -1.98L-5.02 -2.24L-5.45 -2.49L-5.85 -2.75L-6.23 -3.01L-6.59 -3.27L-6.93 -3.53L-7.24 -3.79L-7.53 -4.04L-7.80 -4.29L-8.04 -4.53L-8.25 -4.76L-8.44 -4.99L-8.60 -5.21L-8.73 -5.41L-8.83 -5.61L-8.91 -5.79L-8.96 -5.95L-8.99 -6.11L-8.98 -6.24L-8.95 -6.36L-8.90 -6.47L-8.82 -6.55L-8.71 -6.61L-8.58 -6.66L-8.43 -6.68L-8.26 -6.69L-8.06 -6.67L-7.84 -6.63L-7.61 -6.57L-7.35 -6.48L-7.08 -6.37L-6.79 -6.24L-6.49 -6.09L-6.17 -5.92L-5.84 -5.72L-5.50 -5.50L-5.15 -5.26L-4.79 -5.00L-4.43 -4.71L-4.06 -4.41L-3.68 -4.09L-3.30 -3.75L-2.92 -3.39L-2.54 -3.01L-2.17 -2.62L-1.79 -2.21L-1.42 -1.79L-1.05 -1.36L-0.70 -0.92L-0.34 -0.46L-0.00 -0.00L0.33 0.47L0.66 0.94L0.97 1.42L1.27 1.90L1.55 2.39L1.82 2.87L2.08 3.35L2.32 3.83L2.54 4.30L2.75 4.76L2.94 5.22L3.11 5.67L3.27 6.10L3.41 6.52L3.53 6.93L3.63 7.32L3.72 7.70L3.79 8.05L3.84 8.39L3.87 8.70L3.89 8.99L3.89 9.26L3.88 9.51L3.85 9.73L3.81 9.92L3.75 10.08L3.68 10.22L3.60 10.33L3.50 10.41L3.40 10.46L3.28 10.48L3.16 10.47L3.03 10.43L2.89 10.36L2.75 10.26L2.60 10.13L2.45 9.97L2.29 9.78L2.14 9.57L1.98 9.32L1.82 9.04L1.67 8.74L1.51 8.41L1.36 8.06L1.22 7.68L1.08 7.28L0.94 6.86L0.81 6.41L0.69 5.95L0.57 5.47L0.47 4.97L0.37 4.46L0.29 3.93L0.21 3.39L0.15 2.84L0.10 2.29L0.05 1.72L0.02 1.15L0.01 0.58L0.00 0.00L0.01 -0.58L0.02 -1.15L0.05 -1.72L0.10 -2.29L0.15 -2.84L0.21 -3.39L0.29 -3.93L0.37 -4.46L0.47 -4.97L0.57 -5.47L0.69 -5.95L0.81 -6.41L0.94 -6.86L1.08 -7.28L1.22 -7.68L1.36 -8.06L1.51 -8.41L1.67 -8.74L1.82 -9.04L1.98 -9.32L2.14 -9.57L2.29 -9.78L2.45 -9.97L2.60 -10.13L2.75 -10.26L2.89 -10.36L3.03 -10.43L3.16 -10.47L3.28 -10.48L3.40 -10.46L3.50 -10.41L3.60 -10.33L3.68 -10.22L3.75 -10.08L3.81 -9.92L3.85 -9.73L3.88 -9.51L3.89 -9.26L3.89 -8.99L3.87 -8.70L3.84 -8.39L3.79 -8.05L3.72 -7.70L3.63 -7.32L3.53 -6.93L3.41 -6.52L3.27 -6.10L3.11 -5.67L2.94 -5.22L2.75 -4.76L2.54 -4.30L2.32 -3.83L2.08 -3.35L1.82 -2.87L1.55 -2.39L1.27 -1.90L0.97 -1.42L0.66 -0.94L0.33 -0.47L0.00 -0.00L-0.34 0.46L-0.70 0.92L-1.05 1.36L-1.42 1.79L-1.79 2.21L-2.17 2.62L-2.54 3.01L-2.92 3.39L-3.30 3.75L-3.68 4.09L-4.06 4.41L-4.43 4.71L-4.79 5.00L-5.15 5.26L-5.50 5.50L-5.84 5.72L-6.17 5.92L-6.49 6.09L-6.79 6.24L-7.08 6.37L-7.35 6.48L-7.61 6.57L-7.84 6.63L-8.06 6.67L-8.26 6.69L-8.43 6.68L-8.58 6.66L-8.71 6.61L-8.82 6.55L-8.90 6.47L-8.95 6.36L-8.98 6.24L-8.99 6.11L-8.96 5.95L-8.91 5.79L-8.83 5.61L-8.73 5.41L-8.60 5.21L-8.44 4.99L-8.25 4.76L-8.04 4.53L-7.80 4.29L-7.53 4.04L-7.24 3.79L-6.93 3.53L-6.59 3.27L-6.23 3.01L-5.85 2.75L-5.45 2.49L-5.02 2.24L-4.58 1.98L-4.12 1.73L-3.65 1.49L-3.16 1.25L-2.66 1.02L-2.14 0.80L-1.62 0.58L-1.09 0.38L-0.55 0.18L-0.00 0.00L0.55 -0.17L1.10 -0.33L1.65 -0.48L2.20 -0.62L2.75 -0.74L3.29 -0.85L3.83 -0.94L4.36 -1.02L4.87 -1.09L5.38 -1.14L5.87 -1.18L6.35 -1.21L6.81 -1.23L7.26 -1.23L7.68 -1.22L8.09 -1.19L8.47 -1.16L8.83 -1.12L9.16 -1.06L9.47 -1.00L9.76 -0.92L10.01 -0.84L10.24 -0.75L10.44 -0.66L10.61 -0.56L10.75 -0.45L10.86 -0.34L10.94 -0.23L10.98 -0.12L11.00 -0.00Z" fill="currentColor" transform="rotate(-90)"/></symbol>
     <symbol id="i-me" viewBox="0 0 24 24"><path d="M12 12.2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.8 20c.5-3.6 3.5-5.6 7.2-5.6s6.700 2 7.200 5.600" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-    <symbol id="i-lens" viewBox="0 0 24 24"><path d="M12 3c3.2 2.4 3.2 15.600 0 18M12 3c-3.2 2.4-3.2 15.600 0 18M3 12h4M17 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M13.5 5H19v5.5M19 5l-8 8M10 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-dark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></g></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.500-4.500M12 15l4.500-4.500M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6l9 6-9 6z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   </svg>
 
+  <script type="module" src="assets/js/play.js"></script>
   <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/sky.js"></script>
+  <script type="module" src="assets/js/downloads.js"></script>
 </body>
 </html>

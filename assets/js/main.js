@@ -1,22 +1,21 @@
 import { initBench } from "./sphere.js";
+import { openReader, reader } from "./reader.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* Where the PDFs and the PDF reader's code live. The page itself, unless a preview says otherwise. */
-const ASSETS = $('meta[name="asset-base"]')?.content || document.baseURI;
-const asset = (path) => new URL(path, ASSETS).href;
 
 document.documentElement.classList.add("js");
 $("#year").textContent = new Date().getFullYear();
 initBench();
 
 /* ───────── Email (assembled here to keep it away from spam scrapers) ───────── */
+import { bugReport } from "./bug.js";
 const emailText = $("#email-text");
 const email = `${emailText.dataset.u}@${emailText.dataset.d}`;
 emailText.textContent = email;
 $("#email-link").href = `mailto:${email}`;
+for (const a of document.querySelectorAll("[data-bug]")) a.href = bugReport();
 $("#email-copy").hidden = false;
 $("#email-copy").addEventListener("click", async () => {
   if (await copy(email)) toast("Address copied ✿");
@@ -71,11 +70,12 @@ markSection();
 
 /* ───────── Polartrace screenshots ─────────
    Plays only while on screen; stops for good once someone picks a screenshot themselves. */
-const show = $("#pt-show");
+const show = $("#polartrace");
 const tabs = $$("#pt-tabs [role=tab]");
 const shots = $$("#shots img");
 const SLIDE_MS = 6000;
-let shotIdx = 0, shotTimer = 0, inView = false, hovering = false, auto = !still;
+const viewer = $("#viewer"), frame = $("#vw-shell"); // a dialog itself may not go full screen, what is in it may
+let shotIdx = 0, shotTimer = 0, inView = false, hovering = false, auto = true;
 
 function showShot(i, byUser = false) {
   shotIdx = (i + shots.length) % shots.length;
@@ -90,11 +90,12 @@ function showShot(i, byUser = false) {
   const strip = $("#pt-tabs"), tab = tabs[shotIdx];
   if (strip.scrollWidth > strip.clientWidth) // phones: keep the chosen name in view
     strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+  if (viewer.open) fillViewer();
   schedule();
 }
 function schedule() {
   clearTimeout(shotTimer);
-  const playing = auto && inView && !hovering && !document.hidden;
+  const playing = auto && document.documentElement.dataset.motion === "on" && inView && !hovering && !viewer.open && !document.hidden;
   show.classList.toggle("is-playing", playing);
   if (playing) shotTimer = setTimeout(() => showShot(shotIdx + 1), SLIDE_MS);
 }
@@ -107,6 +108,7 @@ $("#pt-tabs").addEventListener("keydown", (e) => {
   tabs[shotIdx].focus();
 });
 document.addEventListener("visibilitychange", schedule);
+document.addEventListener("motionchange", schedule);
 new IntersectionObserver(([en]) => { inView = en.isIntersecting; schedule(); }, { threshold: 0.5 }).observe($("#shots"));
 if (matchMedia("(hover: hover)").matches) {
   show.addEventListener("pointerenter", () => { hovering = true; schedule(); });
@@ -122,6 +124,112 @@ stage.addEventListener("pointerup", (e) => {
   if (Math.abs(dx) > 40) showShot(shotIdx + (dx < 0 ? 1 : -1), true);
 });
 stage.addEventListener("pointercancel", () => { swipe = null; });
+
+stage.addEventListener("click", () => openViewer({
+  at: () => shotIdx, go: (i) => showShot(i, true), closed: schedule,
+  picture: () => ({ src: shots[shotIdx].src, alt: shots[shotIdx].alt, text: tabs[shotIdx].dataset.desc }),
+}));
+
+/* ───────── Pictures of the smaller projects ───────── */
+for (const box of $$(".gallery")) {
+  const pics = JSON.parse(box.dataset.pics), img = box.querySelector("img"), count = box.querySelector(".gallery-nav span");
+  const file = (i, size = "") => `assets/img/software/${pics[i][0]}${size}.webp`;
+  let idx = 0;
+  const go = (i) => {
+    idx = (i + pics.length) % pics.length;
+    Object.assign(img, { src: file(idx), alt: pics[idx][1] });
+    count.textContent = `${idx + 1} of ${pics.length}`;
+    new Image().src = file((idx + 1) % pics.length); // fetch the next one ahead of time
+    if (viewer.open) fillViewer();
+  };
+  for (const b of box.querySelectorAll("[data-step]")) b.addEventListener("click", () => go(idx + Number(b.dataset.step)));
+  let x = null, swiped = false;
+  const open = box.querySelector(".gallery-open");
+  open.addEventListener("pointerdown", (e) => { x = e.pointerType === "mouse" ? null : e.clientX; swiped = false; });
+  open.addEventListener("pointerup", (e) => {
+    const dx = x === null ? 0 : e.clientX - x; x = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(idx + (dx < 0 ? 1 : -1)); }
+  });
+  open.addEventListener("pointercancel", () => { x = null; });
+  open.addEventListener("click", () => {
+    if (swiped) { swiped = false; return; }
+    openViewer({ at: () => idx, go, picture: () => ({ src: file(idx, "-full"), alt: pics[idx][1], text: pics[idx][2] }) });
+  });
+}
+
+/* ───────── A picture as large as the screen ─────────
+   Shared by the Polartrace screenshots and the galleries. A click in the middle or the magnifier zooms in; then drag or scroll. */
+let shown = null; // whose pictures these are
+const pan = $("#vw-pan"), vwImg = $("#vw-img"), zoomBtn = $("#vw-zoom");
+function fillViewer() {
+  const { src, alt, text } = shown.picture();
+  zoom(false);
+  Object.assign(vwImg, { src, alt });
+  $("#vw-cap").textContent = text;
+}
+function openViewer(from) {
+  shown = from;
+  viewer.showModal();
+  fillViewer();
+  schedule();
+  document.documentElement.classList.add("is-reading");
+  frame.requestFullscreen?.().catch(() => {}); // where it is refused, the viewer still fills the window
+}
+function zoom(on, x, y) {
+  const r = vwImg.getBoundingClientRect(); // the point under the pointer stays where it is
+  x ??= r.left + r.width / 2; y ??= r.top + r.height / 2;
+  const u = (x - r.left) / r.width, v = (y - r.top) / r.height;
+  pan.classList.toggle("is-zoomed", on);
+  vwImg.style.width = on ? `${Math.round(Math.max(r.width * 2, Math.min(vwImg.naturalWidth, r.width * 3)))}px` : "";
+  if (on) { const n = vwImg.getBoundingClientRect(); pan.scrollBy(n.left + u * n.width - x, n.top + v * n.height - y); }
+  zoomBtn.setAttribute("aria-pressed", String(on));
+  zoomBtn.title = on ? "Zoom out" : "Zoom in";
+  zoomBtn.setAttribute("aria-label", zoomBtn.title);
+}
+const zoomed = () => pan.classList.contains("is-zoomed");
+const step = (d) => shown.go(shown.at() + d);
+$("#vw-prev").addEventListener("click", () => step(-1));
+$("#vw-next").addEventListener("click", () => step(1));
+$("#vw-close").addEventListener("click", () => viewer.close());
+zoomBtn.addEventListener("click", () => zoom(!zoomed()));
+viewer.addEventListener("keydown", (e) => {
+  if (e.key === "+" || e.key === "=") return zoom(true);
+  if (e.key === "-") return zoom(false);
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (d && !zoomed()) { e.preventDefault(); step(d); }
+  else if (zoomed() && e.key.startsWith("Arrow")) { e.preventDefault(); pan.scrollBy({ left: (d ?? 0) * 120, top: { ArrowDown: 120, ArrowUp: -120 }[e.key] ?? 0 }); }
+});
+/* the left and right fifth of the screen turn to the picture before and after; the middle zooms */
+const edge = (x) => x < innerWidth / 5 ? -1 : x > innerWidth * 4 / 5 ? 1 : 0;
+pan.addEventListener("pointermove", (e) => { pan.dataset.edge = zoomed() ? 0 : edge(e.clientX); });
+let grab = null; // where a press began
+pan.addEventListener("pointerdown", (e) => { grab = { x: e.clientX, y: e.clientY, left: pan.scrollLeft, top: pan.scrollTop, moved: false, mouse: e.pointerType === "mouse" }; });
+pan.addEventListener("pointermove", (e) => {
+  if (!grab) return;
+  if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 6) grab.moved = true;
+  if (grab.mouse && e.buttons && zoomed()) pan.scrollTo(grab.left + grab.x - e.clientX, grab.top + grab.y - e.clientY); // fingers scroll by themselves
+});
+pan.addEventListener("pointerup", (e) => {
+  const dx = grab && !grab.mouse ? e.clientX - grab.x : 0;
+  if (Math.abs(dx) > 40 && !zoomed() && !(visualViewport?.scale > 1)) step(dx < 0 ? 1 : -1);
+});
+pan.addEventListener("click", (e) => {
+  const moved = grab?.moved; grab = null;
+  if (moved) return;
+  const side = zoomed() ? 0 : edge(e.clientX);
+  if (side) step(side);
+  else if (e.target === vwImg) zoom(!zoomed(), e.clientX, e.clientY); else viewer.close();
+});
+let wasFull = false;
+document.addEventListener("fullscreenchange", () => { // leaving full screen with Esc closes it as well
+  if (document.fullscreenElement === frame) wasFull = true;
+  else if (wasFull) { wasFull = false; if (viewer.open) viewer.close(); }
+});
+viewer.addEventListener("close", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  document.documentElement.classList.remove("is-reading");
+  shown.closed?.();
+});
 
 /* ───────── Papers ───────── */
 const papers = $$(".paper");
@@ -146,124 +254,21 @@ for (const p of papers) {
   $("[data-read]", p).addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open the file in a new tab
     e.preventDefault();
-    openReader(p.dataset.slug);
+    readPaper(p);
   });
   $("details", p).addEventListener("toggle", (e) => {
     if (e.target.open && !reader.open) history.replaceState(null, "", `#paper/${p.dataset.slug}`);
   });
 }
 
-/* ───────── PDF reader (PDF.js, fetched only when first opened) ───────── */
-const reader = $("#reader");
-const pages = $("#pdf-pages");
-const body = $("#rd-body");
-let current = null;   // the paper's <article>
-let pdf = null;       // { slug, doc, zoom }
-let pdfjs;
-const ensurePdfjs = () =>
-  (pdfjs ??= import(asset("assets/vendor/pdfjs/pdf.min.mjs")).then((lib) => {
-    lib.GlobalWorkerOptions.workerSrc = asset("assets/vendor/pdfjs/pdf.worker.min.mjs");
-    return lib;
-  }));
-
-function openReader(slug) {
-  const p = bySlug(slug);
-  if (!p) return;
-  current = p;
-  $("#rd-title").textContent = $("h3", p).textContent;
-  $("#rd-download").href = asset(p.dataset.pdf);
-  $("#rd-download").setAttribute("download", p.dataset.pdf.split("/").pop());
-  if (!reader.open) {
-    reader.showModal();
-    document.documentElement.classList.add("is-reading");
-  }
-  history.replaceState(null, "", `#paper/${slug}/pdf`);
-  body.scrollTop = 0;
-  renderPdf();
+/* ───────── The PDF reader (reader.js), stepping through the papers on show ───────── */
+const forReader = (p) => ({ slug: p.dataset.slug, title: $("h3", p).textContent, pdf: p.dataset.pdf });
+function readPaper(p) {
+  openReader(forReader(p), {
+    among: papers.filter((x) => !x.hidden).map(forReader),
+    moved: (paper, open) => history.replaceState(null, "", `#paper/${paper.slug}${open ? "/pdf" : ""}`),
+  });
 }
-
-async function renderPdf(force = false) {
-  if (!current) return;
-  const slug = current.dataset.slug, url = asset(current.dataset.pdf);
-  if (!force && pdf?.slug === slug && pages.childElementCount) return;
-  const status = $("#rd-status");
-  pages.innerHTML = "";
-  status.textContent = "Loading the PDF…";
-  try {
-    const lib = await ensurePdfjs();
-    const doc = pdf?.slug === slug ? pdf.doc : await lib.getDocument(url).promise;
-    if (current?.dataset.slug !== slug) return;
-    const zoom = pdf?.slug === slug ? pdf.zoom : 1;
-    pdf = { slug, doc, zoom };
-    $("#zoom-label").textContent = Math.round(zoom * 100) + "%";
-    status.textContent = `${doc.numPages} pages`;
-
-    const first = await doc.getPage(1);
-    const base = first.getViewport({ scale: 1 });
-    const cssW = Math.min(body.clientWidth - 2 * parseFloat(getComputedStyle(body).paddingLeft), 860) * zoom;
-    const cssScale = cssW / base.width;
-
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach(async (en) => {
-          if (!en.isIntersecting) return;
-          io.unobserve(en.target);
-          const page = await doc.getPage(+en.target.dataset.n);
-          const dpr = Math.min(devicePixelRatio || 1, 2.5);
-          const vp = page.getViewport({ scale: cssScale * dpr });
-          const canvas = document.createElement("canvas");
-          canvas.width = vp.width;
-          canvas.height = vp.height;
-          en.target.append(canvas);
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-        }),
-      { root: body, rootMargin: "900px 0px" }
-    );
-    for (let n = 1; n <= doc.numPages; n++) {
-      const d = document.createElement("div");
-      d.className = "pdf-page";
-      d.dataset.n = n;
-      d.style.width = cssW + "px";
-      d.style.height = (cssW * base.height) / base.width + "px";
-      pages.append(d);
-      io.observe(d);
-    }
-  } catch (err) {
-    console.error(err);
-    status.textContent = "";
-    pages.innerHTML = `<div class="pdf-fallback"><p>The reader could not load this PDF. It still opens in your browser’s own viewer.</p>
-      <p><a class="btn" href="${url}" target="_blank" rel="noopener">Open the PDF</a></p></div>`;
-  }
-}
-
-function setZoom(delta) {
-  if (!pdf) return;
-  pdf.zoom = Math.min(2.5, Math.max(0.5, Math.round((pdf.zoom + delta) * 100) / 100));
-  renderPdf(true);
-}
-$("#zoom-in").addEventListener("click", () => setZoom(0.25));
-$("#zoom-out").addEventListener("click", () => setZoom(-0.25));
-
-function stepPaper(dir) {
-  if (!current) return;
-  const list = papers.filter((p) => !p.hidden);
-  const i = Math.max(0, list.indexOf(current));
-  openReader(list[(i + dir + list.length) % list.length].dataset.slug);
-}
-$("#rd-prev").addEventListener("click", () => stepPaper(-1));
-$("#rd-next").addEventListener("click", () => stepPaper(1));
-reader.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") stepPaper(-1);
-  if (e.key === "ArrowRight") stepPaper(1);
-});
-
-$("#rd-close").addEventListener("click", () => reader.close());
-reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
-reader.addEventListener("close", () => {
-  document.documentElement.classList.remove("is-reading");
-  if (current) history.replaceState(null, "", `#paper/${current.dataset.slug}`);
-  current = null;
-});
 
 /* ───────── Links straight to a paper: #paper/<slug> and #paper/<slug>/pdf ───────── */
 function route() {
@@ -275,8 +280,11 @@ function route() {
   $("details", p).open = true;
   if (m[2]) {
     p.scrollIntoView();
-    openReader(m[1]);
+    readPaper(p);
   }
 }
 addEventListener("hashchange", route);
 route();
+// from here on, jumps glide (see style.css); the one that opened the page is over by now
+const settle = () => setTimeout(() => document.documentElement.classList.add("is-settled"), 100);
+if (document.readyState === "complete") settle(); else addEventListener("load", settle);

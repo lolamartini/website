@@ -64,4 +64,4 @@ writeFileSync(join(ROOT, `papers/${slug}.pdf`), pdf);
 const data = join(ROOT, "assets/js/papers.js");
 writeFileSync(data, readFileSync(data, "utf8").replace("export const PAPERS = [\n", () => "export const PAPERS = [\n" + entry));
 execFileSync("node", [join(ROOT, "tools/build.mjs")], { stdio: "inherit" });
-console.log(`Added "${title}" as papers/${slug}.pdf. Now edit its teaser${pages ? "" : ", page count"} and tags in assets/js/papers.js, then run: node tools/build.mjs`);
+console.log(`Added "${title}" as papers/${slug}.pdf. Now edit its teaser${pages ? "" : ", page count"} and tags in assets/js/papers.js, then run: node tools/build.mjs. For the full text, see tools/full-text.mjs.`);

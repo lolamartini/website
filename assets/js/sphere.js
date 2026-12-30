@@ -21,7 +21,7 @@ export function initBench() {
   const cv = $("sphere");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = document.documentElement.dataset.motion === "off"; // see theme.js
 
   const st = {
     theta: 22 * D, delta: 90 * D,     // plate angle, retardance
@@ -187,13 +187,17 @@ export function initBench() {
   const play = $("bench-play");
   function setSpin(on) {
     st.spin = on;
-    play.setAttribute("aria-label", on ? "Pause the turning plate" : "Turn the plate");
+    play.setAttribute("aria-label", on ? "Pause the motion" : "Start the motion");
     play.querySelector("use").setAttribute("href", on ? "#i-pause" : "#i-play");
   }
   setSpin(st.spin);
   play.addEventListener("click", () => {
-    const on = !st.spin;
-    setSpin(on); st.tip = on; refresh();
+    window.setMotion(!st.spin); // the background and the button in the top bar follow
+  });
+  document.addEventListener("motionchange", ({ detail: on }) => {
+    setSpin(on); st.tip = on;
+    if (!on) st.drawn = 1;
+    refresh();
   });
 
   rAngle.addEventListener("input", () => { st.theta = rAngle.value * D; setSpin(false); st.drawn = 1; refresh(); });

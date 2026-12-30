@@ -1,0 +1,538 @@
+<h2 id="abstract">Abstract</h2>
+<p>Pauli–Lindblad models with nonnegative rates underpin probabilistic error cancellation and amplification, yet twirled noise frequently violates them. We study the complexity of <em>testing</em> whether an unknown \(n\)-qubit Pauli channel is Pauli–Lindblad Markovian or \(\varepsilon\)-far from every such channel. With an entangled ancilla, \(\Theta(n/\varepsilon^2)\) channel uses are necessary and sufficient, and no other strategy does better. Without quantum memory, \(\Omega(2^n/\varepsilon^2)\) measurements are needed, even with adaptivity and concatenation. With \(k\) ancilla qubits and no concatenation the cost is \(\tilde\Theta(2^{n-k}/\varepsilon^2)\), for which we give a short self-contained lower-bound proof. The sample-efficient entangled tester is, however, unlikely to be efficient: any polynomial-time tester, quantum or classical, with any form of access, would solve decision Learning Parity with Noise with secrets of length \(2n-1\) at constant noise. This barrier persists for gates within diamond distance \(O(\tau)\) of the identity, assuming LPN at noise rate \(\tau\), but disappears under a sparse-generator promise. For approximately sparse noise, certification is efficient when the model residual is \(O(\varepsilon/n)\) and LPN-hard once it reaches \(O(\varepsilon)\). Hence there exist “pseudo-non-Markovian” Pauli channels, a constant distance from Markovian, that no efficient experiment can tell apart from a Markovian one under the LPN assumption. Along the way we show that Markovian Pauli eigenvalues are supermultiplicative, \(\lambda_{b+c}\ge\lambda_b\lambda_c\), which is also sufficient for one qubit but not for two. We also show that the error support of a Markovian Pauli channel is a subgroup, so its Kraus rank is a power of two. Near the identity, non-Markovianity is second order in the infidelity \(t\), and repeating the channel \(\Theta(1/t)\) times amplifies it linearly, which cuts the memoryless cost by a factor \(1/t\). We illustrate this on a twirled cross-resonance gate. Verifying a violation at a <em>known</em> triple of Paulis costs only \(O(1/\varepsilon^2)\) uses, even without an ancilla: the hardness lies entirely in finding the violation. The finite and algebraic steps are machine-checked in Lean 4.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>Pauli twirling turns arbitrary gate noise into a Pauli channel \(\Phi(\rho)=\sum_a p_a P_a\rho P_a\). Error-mitigation pipelines then fit a sparse Pauli–Lindblad (PL) generator \(\mathcal L(\rho)=\sum_a\gamma_a(P_a\rho P_a-\rho)\) and assume \(\gamma_a\ge0\) <span>[</span><a href="#ref-1">1</a><span>]</span>. This assumption fails in practice: twirling can turn Markovian physical noise into a channel that needs negative rates <span>[</span><a href="#ref-2">2</a>, <a href="#ref-3">3</a><span>]</span>, and random Pauli channels are almost never PL-Markovian <span>[</span><a href="#ref-3">3</a><span>]</span>. A natural question is therefore how hard it is to <em>certify</em> the assumption from data.</p>
+<p>Pauli channel <em>learning</em> is a flagship example of an exponential advantage from quantum memory. With an \(n\)-qubit ancilla, all \(4^n\) eigenvalues can be estimated to \(\pm\varepsilon\) with \(O(n/\varepsilon^2)\) uses <span>[</span><a href="#ref-4">4</a><span>]</span>. Without memory, \(\Omega(2^n/\varepsilon^2)\) measurements are required <span>[</span><a href="#ref-6">6</a>, <a href="#ref-7">7</a><span>]</span>; see also <span>[</span><a href="#ref-5">5</a><span>]</span>. Learning, however, is not testing. Testing could in principle be much easier, as with many classical distribution-testing problems, or the advantage could disappear. Here we settle the question for PL-Markovianity:</p>
+<ul>
+<li><p><strong>Structure (<a href="#sec-structure">Section 2</a>).</strong> PL-Markov channels are exactly convolution products of independent “flips” with flip probability below \(1/2\). Their eigenvalues are supermultiplicative, and their error support is a subgroup of \(\mathbb F_2^{2n}\).</p></li>
+<li><p><strong>With entanglement (<a href="#thm-ent">Theorem 7</a>).</strong> \(\Theta(n/\varepsilon^2)\) uses are necessary and sufficient. Bell sampling is optimal among <em>all</em> strategies.</p></li>
+<li><p><strong>Without memory (<a href="#thm-nomem">Theorem 8</a>).</strong> \(\Omega(2^n/\varepsilon^2)\) measurements are necessary, by a reduction from the many-versus-one problem of <span>[</span><a href="#ref-6">6</a><span>]</span>.</p></li>
+<li><p><strong>Partial memory (<a href="#thm-kanc">Theorem 10</a>).</strong> With \(k\) ancillas, \(\tilde\Theta(2^{n-k}/\varepsilon^2)\) uses without concatenation. With concatenation, \(O(\log n/\varepsilon^2)\) ancillas make the number of measurements polynomial, but the number of queries stays exponential, \(\Omega(2^{(n-k)/3}/\varepsilon)\).</p></li>
+<li><p><strong>Computational barrier (<a href="#thm-lpn">Theorem 11</a>).</strong> A polynomial-time tester would break decision LPN with secrets of length \(2n-1\) at constant noise rate.</p></li>
+<li><p><strong>High fidelity vs. sparsity (<a href="#sec-local">Section 7</a>).</strong> The barrier persists for gates close to the identity, where the non-Markovianity is spread over exponentially many tiny negative rates. Under a sparse-generator promise, certification is local and efficient.</p></li>
+<li><p><strong>A residual threshold (<a href="#sec-robust">Section 8</a>).</strong> For noise within \(\delta\) of a sparse model, testing is efficient if \(\delta\lesssim\varepsilon/n\) and LPN-hard if \(\delta\gtrsim\varepsilon\). Rejections come with promise-free distance certificates.</p></li>
+</ul>
+<p>The memory advantage is therefore real but purely statistical. A quantum memory buys exponentially fewer channel uses, yet under a standard cryptographic assumption the resulting data cannot be processed efficiently. As far as we know, this is the first channel-certification task with an exponential memory separation and a matching LPN obstruction to efficient testing.</p>
+<p><strong>Notation.</strong> Pauli operators are labelled by \(a=(x,z)\in\mathbb F_2^{2n}\), with \(P_a\propto X^xZ^z\). The symplectic form \(\langle a,b\rangle=x_a\!\cdot z_b+z_a\!\cdot x_b\in\mathbb F_2\) equals \(1\) iff \(P_a,P_b\) anticommute, and \(\chi_b(a)=(-1)^{\langle a,b\rangle}\). A Pauli channel has error distribution \(p\) and eigenvalues \(\lambda_b=2^{-n}\operatorname{tr}[P_b\Phi(P_b)]=\sum_a\chi_b(a)p_a\); the inverse is \(p_a=4^{-n}\sum_b\chi_b(a)\lambda_b\). We write \(N=4^n\). For Pauli channels \(|\lambda_b-\mu_b|\le\|p-q\|_1=\|\Phi-\Psi\|_\diamond\), so the eigenvalue distance \(d_\infty(\Phi,\Psi)=\max_b|\lambda_b-\mu_b|\) lower-bounds the diamond distance. All our “far” instances are far in \(d_\infty\), and hence also in diamond norm.</p>
+<div class="theorem">
+<p><strong>Definition 1.</strong> A Pauli channel is <em>PL-Markov</em> if \(\Phi=e^{\mathcal L}\) for a PL generator with \(\gamma_a\ge0\). We write \(\mathcal M\) for the closure of the set of PL-Markov channels. A channel is <em>\(\varepsilon\)-far</em> from \(\mathcal M\) if \(d_\infty(\Phi,\Psi)\ge\varepsilon\) for every \(\Psi\in\mathcal M\). An <em>\((\varepsilon,n)\)-tester</em> accepts every \(\Phi\in\mathcal M\) and rejects every \(\varepsilon\)-far \(\Phi\), each with probability at least \(2/3\).</p>
+</div>
+<h2 id="structure-of-markovian-pauli-channels">2. Structure of Markovian Pauli channels</h2>
+<div id="sec-structure">
+
+</div>
+<div class="theorem">
+<p><strong>Proposition 2 (Flip decomposition).</strong> <span id="prop-flip"></span> Let \(\gamma\ge0\). Then \(e^{\mathcal L}\) is the composition, in any order, of the flip channels \(\rho\mapsto(1-w_a)\rho+w_aP_a\rho P_a\) with \(w_a=\tfrac12(1-e^{-2\gamma_a})\in[0,\tfrac12)\). Equivalently, \(p\) is the law of \(\sum_a\xi_a a\) for independent \(\xi_a\sim\mathrm{Bern}(w_a)\), and <span id="eq-eig"></span>\[\lambda_b=\exp\Bigl(-2\sum_{a}\gamma_a\langle a,b\rangle\Bigr),\qquad \gamma_a=\frac1N\sum_{b\ne0}\chi_b(a)\ln\lambda_b\quad(a\neq0).\tag{1}\]</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> The superoperators \(\mathcal P_a(\rho)=P_a\rho P_a\) commute and satisfy \(\mathcal P_a^2=\mathrm{id}\). Hence \(e^{\gamma(\mathcal P_a-\mathrm{id})}=e^{-\gamma}(\cosh\gamma\,\mathrm{id}+\sinh\gamma\,\mathcal P_a)\), and \(e^{-\gamma}\cosh\gamma=1-w\), \(e^{-\gamma}\sinh\gamma=w\) (<code>flip_semigroup</code>, <code>flip_weight</code>). Since \(\mathcal P_a(P_b)=\chi_b(a)P_b\), the flip multiplies \(\lambda_b\) by \(1-2w_a=e^{-2\gamma_a}\) when \(\langle a,b\rangle=1\), which gives <a href="#eq-eig">(1)</a>. Inverting with the Walsh–Hadamard transform, the constant term drops out for \(a\ne0\), which gives the formula for \(\gamma_a\) (cf. <span>[</span><a href="#ref-2">2</a><span>]</span>). The inversion is machine-checked for every \(n\): <code>rates_inversion</code> for any finite exponent-two group with a nondegenerate commutation form, instantiated to \(n\) qubits in <code>rates_inversion_qubits</code> using <code>symp_nondeg</code>. \(\square\)</p>
+</div>
+<p>So for channels with \(\lambda&gt;0\), membership in \(\mathcal M\) is the linear condition that the Walsh–Hadamard transform of \(\ln\lambda\) be nonnegative away from \(0\). The first consequence is a three-point necessary condition.</p>
+<div class="theorem">
+<p><strong>Proposition 3 (Supermultiplicativity).</strong> <span id="prop-super"></span> Every \(\Phi\in\mathcal M\) satisfies \(\lambda_{b+c}\ge\lambda_b\lambda_c\) for all \(b,c\). For \(n=1\) this condition is also sufficient. For \(n=2\) it is not.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> Each map \(b\mapsto\langle a,b\rangle\) is a character into \(\mathbb F_2\), and \((u+v)^{\mathrm{val}}\le u^{\mathrm{val}}+v^{\mathrm{val}}\) in \(\{0,1\}\). With \(\gamma\ge0\), the function \(f(b)=\sum_a\gamma_a\langle a,b\rangle\) is therefore subadditive, and \(\lambda=e^{-2f}\) is supermultiplicative (<code>rateFn_subadd</code>, <code>eig_supermult</code>). The inequality is closed, so it passes to \(\mathcal M\). For one qubit, <a href="#eq-eig">(1)</a> reads \(f_X=\gamma_Y+\gamma_Z\) and cyclically. Thus \(\gamma_X=\tfrac12(f_Y+f_Z-f_X)\), and \(\gamma\ge0\) is exactly the triangle inequalities (<code>qubit_rates</code>). For \(n=2\), among \(13{,}762\) random valid Pauli channels with \(\lambda&gt;0\), \(8{,}411\) were supermultiplicative but had a negative rate. \(\square\)</p>
+</div>
+<div class="theorem">
+<p><strong>Proposition 4 (Support and Kraus rank).</strong> <span id="prop-support"></span> If \(\Phi=e^{\mathcal L}\) with \(\gamma\ge0\), then \(\operatorname{supp}p\) is the subgroup of \(\mathbb F_2^{2n}\) generated by \(\{a:\gamma_a&gt;0\}\). The Kraus rank \(|\operatorname{supp}p|\) is therefore a power of two.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> A flip with \(0&lt;w&lt;1\) maps a nonnegative \(q\) to \((1-w)q+wq(\cdot+a)\), whose support is \(\operatorname{supp}q\cup(\operatorname{supp}q+a)\). In an exponent-two group, \(H\cup(H+a)\) is the subgroup generated by \(H\) and \(a\) (<code>extend</code>, <code>flips_support_subgroup</code>). Subgroups of \(\mathbb F_2^{2n}\) are \(\mathbb F_2\)-subspaces and have \(2^k\) elements (<code>support_card_pow_two</code>). \(\square\)</p>
+</div>
+<p>For \(n=1\), <a href="#prop-support">Proposition 4</a> says that Kraus rank \(3\) never occurs. For \(n\) qubits only \(2n+1\) of the \(4^n\) possible ranks occur. The subgroup test is not robust to noise, however; <a href="#prop-super">Proposition 3</a> is.</p>
+<div class="theorem">
+<p><strong>Remark 5 (General Lindbladians).</strong> <span id="rem-csm"></span> Propositions <a href="#prop-super">3</a> and <a href="#prop-support">4</a> concern PL generators, the class used in error mitigation. The class of channels \(e^{\mathcal L}\) with an <em>arbitrary</em> Lindbladian is larger, even among Pauli channels. Indeed, \(\rho\mapsto X\rho X=e^{\mathcal L}(\rho)\) for \(\mathcal L=-i[\tfrac\pi2X,\cdot\,]\), exactly, since \(e^{-i\frac\pi2X}=-iX\), although its eigenvalues \((1,1,-1,-1)\) give complex principal-branch PL rates. An equivalence between nonnegative PL rates and Markovianity for Pauli channels therefore has to exclude negative eigenvalues. All the hard instances below have strictly positive eigenvalues. We leave open whether they are also far from general Markovian channels.</p>
+</div>
+<h2 id="the-hard-instance">3. The hard instance</h2>
+<p>Fix \(c\neq0\) and parameters \(\theta\in(0,1)\), \(0&lt;\eta&lt;\varepsilon\le1\). The null channel \(\nu\) has \(\lambda_c=1-\theta\) and \(\lambda_b=(1-\theta)\eta\) for \(b\notin\{0,c\}\). For \(b^\ast\notin\{0,c\}\), the alternative \(\Phi_{b^\ast}\) equals \(\nu\) except that \(\lambda_{b^\ast}=(1-\theta)\eta+\theta\varepsilon\). Equivalently, \[\nu=(1-\theta)\mu+\theta\,\mathcal D,\qquad \Phi_{b^\ast}=(1-\theta)\mu+\theta\,\Lambda_{b^\ast},\] where \(\mathcal D\) is completely depolarizing, \(\Lambda_{b^\ast}\) has the single nontrivial eigenvalue \(\varepsilon\) at \(b^\ast\), and \(\mu\) applies no error with probability \(\eta\) and otherwise a uniformly random Pauli that commutes with \(P_c\).</p>
+<div class="theorem">
+<p><strong>Lemma 6.</strong> <span id="lem-inst"></span> <span class="upright">(i)</span> \(\nu\) is PL-Markov, with rates \(\gamma_a=\tfrac2N\bigl(A+B(1+\chi_c(a))\bigr)&gt;0\) where \(A=-\tfrac12\ln(1-\theta)\) and \(B=-\tfrac12\ln\eta\). <span class="upright">(ii)</span> If \(\Psi\in\mathcal M\) satisfies \(d_\infty(\Phi_{b^\ast},\Psi)\le\delta\), then \(\delta\ge g/(1+y+z)\). Here \(y=\lambda_{b^\ast}\), \(z=\lambda_c\), and \(g=yz-\lambda_{b^\ast+c}=\theta(1-\theta)(\varepsilon-\eta)&gt;0\). <span class="upright">(iii)</span> For \(\theta=\tfrac12\) and \(\eta=\varepsilon/2\), every \(\Phi_{b^\ast}\) is \(\varepsilon/18\)-far from \(\mathcal M\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> (i) Write \(f=-\tfrac12\ln\lambda\), so \(f_c=A\) and \(f_b=A+B\) otherwise. Then \(\hat f(a)=\sum_{b\neq0}f_b\chi_b(a)=-A-B(1+\chi_c(a))\) for \(a\neq0\) (<code>nu_fourier</code>), and <a href="#eq-eig">(1)</a> gives \(\gamma_a=-\tfrac2N\hat f(a)\ge0\) (<code>nu_rates_nonneg</code>). (ii) \(\Psi\) is supermultiplicative at the points \((b^\ast,c,b^\ast+c)\); apply <code>dist_lower</code>. The gap is <code>gap_identity</code> and its sign is <code>gap_pos</code>. (iii) With \(\theta=\frac12\) and \(\eta=\frac\varepsilon2\), the three eigenvalues at the triple are \(x=\lambda_{b^\ast+c}=\varepsilon/4\), \(y=\lambda_{b^\ast}=3\varepsilon/4\) and \(z=\lambda_c=1/2\); this is <code>hard_instance_far</code>. \(\square\)</p>
+</div>
+<p>Numerically, for \(n\le3\), the exact distance \(d_\infty(\Phi_{b^\ast},\mathcal M)\), computed by bisection over a linear program in log-eigenvalue space, exceeds the bound of <a href="#lem-inst">Lemma 6</a>(ii) by at most 3% (<a href="#tab-dist">Table 1</a>). The bound is therefore essentially tight.</p>
+<div class="tablebox">
+<div id="tab-dist">
+
+</div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">\(\varepsilon\)</th>
+<th style="text-align: center;">gap \(g\)</th>
+<th style="text-align: center;">bound \(g/(1+y+z)\)</th>
+<th style="text-align: center;">exact \(d_\infty\), \(n=1,2,3\)</th>
+<th style="text-align: center;">\(\min_a\gamma_a(\nu)\), \(n=1,2,3\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\(0.2\)</td>
+<td style="text-align: center;">\(0.025\)</td>
+<td style="text-align: center;">\(0.0152\)</td>
+<td style="text-align: center;">\(0.0153\)</td>
+<td style="text-align: center;">\(0.173,\ 0.043,\ 0.011\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(0.5\)</td>
+<td style="text-align: center;">\(0.0625\)</td>
+<td style="text-align: center;">\(0.0333\)</td>
+<td style="text-align: center;">\(0.0339\)</td>
+<td style="text-align: center;">same</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\(1.0\)</td>
+<td style="text-align: center;">\(0.125\)</td>
+<td style="text-align: center;">\(0.0556\)</td>
+<td style="text-align: center;">\(0.0570\)</td>
+<td style="text-align: center;">same</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 1.</strong> Hard instance with \(\theta=\tfrac12\) and \(\eta=\varepsilon/2\). The exact distance does not depend on \(n\) to four digits.</p>
+</div>
+<h2 id="testing-with-and-without-quantum-memory">4. Testing with and without quantum memory</h2>
+<div class="theorem">
+<p><strong>Theorem 7 (Entangled testing).</strong> <span id="thm-ent"></span> <span class="upright">(a)</span> Bell sampling with \(m=O((n+\log\frac1\delta)/\varepsilon^2)\) channel uses, followed by a linear program in \(N\) variables, gives an \((\varepsilon,n)\)-tester with failure probability \(\delta\). <span class="upright">(b)</span> Every \((\varepsilon,n)\)-tester, with any ancilla and any adaptivity, uses \(m\ge\Omega(n/\varepsilon^2)\) channel uses. Explicitly, testing the instance of <a href="#lem-inst">Lemma 6</a>(iii) at distance \(\varepsilon/18\) with \(m\le2\ln\frac{N-2}{8}/\varepsilon^2\) uses gives success probability at most \(5/8\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> (a) Apply \(\Phi\) to half of \(|\Phi^+\rangle^{\otimes n}\) and measure in the Bell basis. This yields i.i.d. samples \(a\sim p\). The empirical eigenvalues satisfy \(\max_b|\hat\lambda_b-\lambda_b|\le\varepsilon/3\) with probability \(1-\delta\) by Hoeffding’s inequality and a union bound over \(N\) characters. Accept iff some PL-Markov channel with finite rates \(\gamma\ge0\) has \(\mu_b\in[\hat\lambda_b-\varepsilon/2,\hat\lambda_b+\varepsilon/2]\) for all \(b\). Since \(\mu_b=\exp(-2\sum_a\gamma_a\langle a,b\rangle)\), each constraint is linear in \(\gamma\): the upper end gives \(2\sum_a\gamma_a\langle a,b\rangle\ge-\ln(\hat\lambda_b+\varepsilon/2)\) (vacuous if \(\hat\lambda_b+\varepsilon/2\ge1\)), and the lower end gives \(2\sum_a\gamma_a\langle a,b\rangle\le-\ln(\hat\lambda_b-\varepsilon/2)\) if \(\hat\lambda_b&gt;\varepsilon/2\) and nothing otherwise. So this is an LP feasibility problem with finite variables; boundary points of \(\mathcal M\), where some eigenvalue vanishes, never have to be represented. If \(\Phi\in\mathcal M\), pick a PL-Markov channel with finite rates within \(\varepsilon/6\) of \(\Phi\) (it exists because \(\mathcal M\) is the closure of such channels); it lies in the box, so the test accepts. If the test accepts, the accepted channel satisfies \(d_\infty(\Phi,\Psi)\le\varepsilon/3+\varepsilon/2&lt;\varepsilon\), so \(\Phi\) is not \(\varepsilon\)-far.</p>
+<p>(b) Each use of \(\Phi\) can be simulated exactly by drawing a fresh \(a\sim p\) and applying the unitary \(P_a\): since \(\Phi(\rho)=\sum_ap_aP_a\rho P_a\), applying \(P_{a_t}\) with \(a_t\) drawn independently of everything else reproduces the action of \(\Phi\) on any input, including the system half of a state entangled with an ancilla, at every round of an adaptive protocol. Conditional on \((a_1,\dots,a_m)\), the rest of the protocol (its unitaries, ancillas and measurements) does not depend on \(p\). Any protocol is thus a randomized function of \(m\) i.i.d. samples, and data processing reduces the problem to distinguishing \(p_\nu^{\otimes m}\) from \(\mathbb E_{b^\ast}p_{b^\ast}^{\otimes m}\). Here \(p_{b^\ast}-p_\nu=\frac{\theta\varepsilon}N\chi_{b^\ast}\), and \[1+\chi^2=\mathbb E_{b,b'}(1+K_{bb'})^m,\qquad K_{bb'}=\frac{(\theta\varepsilon)^2}{N^2}\sum_a\frac{\chi_{b+b'}(a)}{p_\nu(a)}.\] For \(a\ne0\), \(p_\nu(a)=\frac1N[1-(1-\theta)\eta+(1-\theta)(1-\eta)\chi_c(a)]\) depends only on \(\chi_c(a)\), and \(p_\nu\ge\theta/N\) everywhere. Hence \(K_{bb'}\le\theta\varepsilon^2\) if \(b'\in\{b,b+c\}\). Otherwise \(K_{bb'}=\frac{(\theta\varepsilon)^2}{N^2}\bigl(\tfrac1{p_\nu(0)}-\tfrac1{p_\nu(a_+)}\bigr)&lt;0\), where \(a_+\neq0\) has \(\chi_c(a_+)=1\), because \(p_\nu(0)-p_\nu(a_+)=(1-\theta)\eta&gt;0\); since also \(K_{bb'}&gt;-1\), then \((1+K_{bb'})^m\le1\). The spike \(b^\ast\) ranges over the \(N-2\) labels outside \(\{0,c\}\), and for fixed \(b\) exactly two of them, \(b'=b\) and \(b'=b+c\), fall in the first case. Therefore \[\chi^2=\mathbb E_{b,b'}\bigl[(1+K_{bb'})^m-1\bigr]\le\tfrac{2}{N-2}\bigl(e^{m\theta\varepsilon^2}-1\bigr)\le\tfrac{2}{N-2}e^{m\theta\varepsilon^2}.\] With \(\theta=\frac12\) this is at most \(\frac14\) in the stated range (<code>chi2_small</code>), and then \(\mathrm{TV}\le\frac12\sqrt{\chi^2}\le\frac14\) (<code>tv_from_chi2</code>). \(\square\)</p>
+</div>
+<p>The exact \(\chi^2\) thresholds (<a href="#fig-scaling">Figure 1</a>) grow linearly in \(n\), from \(7\) uses at \(n=1\) to \(67\) at \(n=5\), at an increment of about \(15\) per qubit for \(\varepsilon=\frac12\).</p>
+<div class="theorem">
+<p><strong>Theorem 8 (No quantum memory).</strong> <span id="thm-nomem"></span> Every ancilla-free \((\varepsilon/18,n)\)-tester, including adaptive and concatenating ones, makes \(\Omega(2^n/\varepsilon^2)\) measurements.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> Chen and Gong <span>[</span><a href="#ref-6">6</a>, Thm. 4 and its proof<span>]</span> bound the total variation distance between the transcripts under \(\mathcal D\) and under a uniformly random \(\Lambda_{b^\ast}\) by \(1/6\) unless \(T=\Omega(2^n/\varepsilon^2)\); their model allows adaptive, concatenating protocols without memory. Given such a protocol’s channel, simulate each use of \((1-\theta)\mu+\theta\,\cdot\) by applying the known channel \(\mu\) with probability \(1-\theta\) and the unknown channel otherwise. This needs no memory and does not increase \(T\). The unknown \(\mathcal D\) becomes \(\nu\in\mathcal M\), and the unknown \(\Lambda_{b^\ast}\) becomes \(\Phi_{b^\ast}\), which is \(\varepsilon/18\)-far from \(\mathcal M\) unless \(b^\ast=c\) (probability \(1/(N-1)\)). A tester would therefore achieve \(\mathrm{TV}\ge\frac13-\frac1{N-1}&gt;\frac16\) for \(n\ge2\) (<code>nomem_tv</code>). \(\square\)</p>
+</div>
+<div class="figurebox">
+<div id="fig-scaling">
+
+</div>
+<p><img src="../fig-1.webp" alt="Figure 1, described in its caption" decoding="async"></p>
+<p><strong>Figure 1.</strong> Channel uses needed on the hard instance with \(\varepsilon=\frac12\). Points: the smallest \(m\) with \(\chi^2\ge\frac14\), computed exactly. Dashed: the lower bound of <a href="#thm-ent">Theorem 7</a>(b). Solid: the \(2^n/\varepsilon^2\) scaling forced without memory (<a href="#thm-nomem">Theorem 8</a>; constants not shown).</p>
+</div>
+<p><strong>Simulation of the tester.</strong> <a href="#tab-sim">Table 2</a> reports the tester of <a href="#thm-ent">Theorem 7</a>(a) at \(\varepsilon=\frac12\), with acceptance box half-width \(d_\infty(\Phi_{b^\ast},\mathcal M)/2=0.0285\) (\(100\) trials per entry; <code>tester_sim.py</code>). At small \(m\) the empirical eigenvalues fluctuate by about \(1/\sqrt m\) (about \(0.2\) at \(m=25\)), far more than the box half-width, so decisions there are close to chance, as in the entry \(.64\) for \(n=1\), \(m=25\). It is reliable at \(m=400\) for \(n\le3\) and \(m=800\) for \(n=4\), well below the Hoeffding guarantee (about \(2\times10^4\) for \(n=4\)). At these small sizes, however, the threshold roughly doubles with each added qubit, so the simulations do not yet reveal the asymptotic \(O(n)\) behaviour proved in (a).</p>
+<div class="tablebox">
+<div id="tab-sim">
+
+</div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">\(m\)</th>
+<th style="text-align: center;">25</th>
+<th style="text-align: center;">50</th>
+<th style="text-align: center;">100</th>
+<th style="text-align: center;">200</th>
+<th style="text-align: center;">400</th>
+<th style="text-align: center;">800</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\(n=1\)</td>
+<td style="text-align: center;">.64/.79</td>
+<td style="text-align: center;">.88/.89</td>
+<td style="text-align: center;">.93/.97</td>
+<td style="text-align: center;">1.0/.99</td>
+<td style="text-align: center;">1.0/1.0</td>
+<td style="text-align: center;">1.0/1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(n=2\)</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.13/.97</td>
+<td style="text-align: center;">.55/.97</td>
+<td style="text-align: center;">.97/1.0</td>
+<td style="text-align: center;">1.0/1.0</td>
+<td style="text-align: center;">1.0/1.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\(n=3\)</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.41/1.0</td>
+<td style="text-align: center;">1.0/1.0</td>
+<td style="text-align: center;">1.0/1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(n=4\)</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.00/1.0</td>
+<td style="text-align: center;">.77/1.0</td>
+<td style="text-align: center;">1.0/1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 2.</strong> Fraction of correct decisions on \(\nu\) / on \(\Phi_{b^\ast}\) for the Bell-sampling tester (\(\varepsilon=\frac12\)). Each entry is simulated from \(100\) independent trials, with fresh samples and a fresh random \(b^\ast\) in each, and is rounded to two digits.</p>
+</div>
+<h2 id="how-much-quantum-memory-is-needed">5. How much quantum memory is needed?</h2>
+<div id="sec-kanc">
+
+</div>
+<p>Between the two extremes, suppose the experimenter has \(k&lt;n\) ancilla qubits. A protocol is <em>non-concatenating</em> if every measurement follows a single channel use, and <em>concatenating</em> if several uses, interleaved with arbitrary operations, may precede one measurement. Adaptivity is allowed throughout.</p>
+<div class="theorem">
+<p><strong>Lemma 9 (Per-round information).</strong> <span id="lem-round"></span> Let \(\rho\) be a state on \(S\otimes A\) with \(\dim A=2^k\), and let \(\{M_o\}\) be a POVM. Put \(q_0(o)=\operatorname{tr}[M_o(\tfrac{I}{2^n}\otimes\rho_A)]\), \(R_a=\operatorname{tr}_S[(P_a\otimes I)\rho]\) and \(\Delta_a(o)=2^{-n}\operatorname{tr}[M_o(P_a\otimes R_a)]\). Then \[\sum_{a\in\mathbb F_2^{2n}}\sum_o\frac{\Delta_a(o)^2}{q_0(o)}\le2^{n+k},\] with equality for Bell pairs on \(k\) system qubits and a stabilizer state on the rest.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> <em>Reductions.</em> Splitting effects into rank-one pieces can only increase the left side, since \(x^2/y\) is jointly convex and homogeneous. So take \(M=|\varphi\rangle\langle\varphi|\). Both \(\langle\varphi|P_a\otimes R_a|\varphi\rangle\) and \(\langle\varphi|I\otimes\rho_A|\varphi\rangle\) are linear in \(\rho\). If the bound \(\sum_a x_a(\psi)^2\le2^{n+k}y(\psi)^2\) holds for every pure \(\psi\), then by Minkowski’s inequality it holds for every mixture \(\rho=\sum_ip_i\psi_i\): \(\bigl(\sum_a(\sum_ip_ix_{a,i})^2\bigr)^{1/2}\le\sum_ip_i(\sum_ax_{a,i}^2)^{1/2}\le2^{(n+k)/2}\sum_ip_iy_i\). So take \(\rho=|\psi\rangle\langle\psi|\) as well.</p>
+<p><em>Matrix form.</em> Write \(\varphi,\psi\in\mathbb C^{2^n}\otimes\mathbb C^{2^k}\) as \(2^n\times2^k\) matrices \(\Phi,\Psi\) and put \(U=\Phi\Psi^\dagger\). Then \[\langle\varphi|P_a\otimes R_a|\varphi\rangle=\operatorname{tr}(P_aUP_aU^\dagger),\qquad\langle\varphi|I\otimes\rho_A|\varphi\rangle=\|U\|_F^2\] (<code>sandwich_partialR</code>, <code>sandwich_identity</code>). Since \(U\) has rank at most \(2^k\), Gram–Schmidt gives \(U=AB\) with \(BB^\dagger=I_{2^k}\).</p>
+<p><em>Core inequality.</em> For such \(U\), \(\sum_a|\operatorname{tr}(P_aUP_aU^\dagger)|^2\le2^n\cdot2^k\,\|U\|_F^4\) (<code>core_inequality</code>). Indeed, \(\operatorname{tr}(P_aUP_aU^\dagger)=\operatorname{tr}\bigl((A^\dagger P_aA)(BP_aB^\dagger)\bigr)\), and Cauchy–Schwarz bounds its square by \(\|A^\dagger P_aA\|_F^2\|BP_aB^\dagger\|_F^2\). With the projector \(\Pi=B^\dagger B\) and \(Q=I-\Pi\), we get \(\|BP_aB^\dagger\|_F^2=\operatorname{tr}\Pi-\|QP_a\Pi\|_F^2\le2^k\). The twirl identity \(\sum_aP_aWP_a=2^n\operatorname{tr}(W)I\) (<code>twirl</code>) gives \(\sum_a\|A^\dagger P_aA\|_F^2=2^n\|A\|_F^4=2^n\|U\|_F^4\). No matrix square roots are needed.</p>
+<p><em>Summing.</em> With \(M_o=c_o|\varphi_o\rangle\langle\varphi_o|\) the left side becomes \(\sum_o2^{-n}c_o\sum_a x_a^2/y\le\sum_o2^{-n}c_o\,2^{n+k}y=2^{k}\operatorname{tr}(I\otimes\rho_A)=2^{n+k}\).</p>
+<p>The whole lemma is machine-checked. <code>exists_orthonormal_factor</code> gives the Gram–Schmidt factorization, <code>lemma9_pure_free</code> the pure-state bound, <code>minkowski_mix</code> the mixture step, and <code>povm_sum</code> the summation over outcomes. They combine in <code>lemma9_explicit</code>, stated for \(\rho=\sum_ip_i|\psi_i\rangle\langle\psi_i|\) and rank-one effects \(M_o=c_o|\phi_o\rangle\langle\phi_o|\) with \(\sum_oM_o=I\); by the spectral theorem every state and POVM can be written this way. The equality case was confirmed numerically for \((n,k)\le(3,1)\); random states and POVMs stay below the bound (<code>kancilla_check.py</code>, <code>lemma9_matrix_check.py</code>). \(\square\)</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 10 (\(k\) ancillas).</strong> <span id="thm-kanc"></span> Let \(n\ge2\). <span class="upright">(a)</span> Every adaptive, non-concatenating \((\varepsilon/18,n)\)-tester with \(k\) ancilla qubits and \(\varepsilon\in[2^{-n},\frac12]\) uses more than \(\frac{4^n-1}{288\,\varepsilon^2\,2^{n+k}}=\Omega(2^{n-k}/\varepsilon^2)\) channel uses. <span class="upright">(b)</span> Non-adaptive, non-concatenating testing with \(k\) ancillas is possible with \(O(n2^{n-k}\varepsilon^{-2}\log\frac1\delta)\) uses. <span class="upright">(c)</span> Every concatenating \((\varepsilon/18,n)\)-tester with \(k\) ancillas makes \(\Omega(2^{(n-k)/3}/\varepsilon)\) channel queries, for \(\varepsilon\in(0,1]\). <span class="upright">(d)</span> With concatenation and \(O(\log n/\varepsilon^2)\) ancillas, \(\tilde O(n^2/\varepsilon^2)\) measurements suffice, provided the eigenvalue estimates of <span>[</span><a href="#ref-6">6</a><span>]</span> hold simultaneously for all \(b\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> (a) As in <a href="#thm-nomem">Theorem 8</a>, a tester yields a protocol of the same type distinguishing \(\mathcal D\) from a uniformly random \(\Lambda_{b^\ast}\) with \(\mathrm{TV}\ge\frac13-\frac1{N-1}\). Rounds that use the known channel \(\mu\) carry no information about \(b^\ast\). Under \(\Lambda_b\) the outcome law of a round is \(q_0(1+\varepsilon g_b)\) with \(g_b=\Delta_b/q_0\in[-1,1]\). If \(q_0(o)=0\), then \(M_o\) vanishes on the support of \(I\otimes\rho_A\), which contains the support and the range of \(P_b\otimes R_b\) (those of \(R_b\) lie in the support of \(\rho_A\)). So \(\Delta_b(o)=0\), the outcome has probability \(0\) under every hypothesis, and we set \(g_b(o)=0\). The likelihood ratio of a transcript is therefore \(L=\mathbb E_b\prod_t(1+\varepsilon g_b^{(t)}(o_t))\), and \(\mathrm{TV}=\mathbb E_0(1-L)_+\). By Jensen’s inequality (concavity of \(\ln\), for the average over \(b\)) and \(\ln(1+x)\ge x-2x^2\) for \(|x|\le\frac12\) (<code>log_one_add_lower</code>), applied to each \(x=\varepsilon g_b^{(t)}(o_t)\), which satisfies \(|x|\le\varepsilon\le\frac12\) because \(g_b\in[-1,1]\), \[\ln L\ge\varepsilon\sum_t\mathbb E_bg_b^{(t)}-2\varepsilon^2\sum_t\mathbb E_b(g_b^{(t)})^2.\] Since \(\sum_aP_a\otimes R_a=2^n\rho\), we have \(\sum_{b\ne0}\Delta_b(o)=\operatorname{tr}[M_o\rho]-q_0(o)\ge-q_0(o)\), so the first term is at least \(-\varepsilon T/(N-1)\). By <a href="#lem-round">Lemma 9</a>, applied round by round conditional on the history, the second term has \(\mathbb E_0\)-expectation at most \(A=2\varepsilon^2T2^{n+k}/(N-1)\). Markov’s inequality at threshold \(\sqrt A\) (<code>opt_threshold</code>) gives \(\mathrm{TV}\le2\sqrt A+\varepsilon T/(N-1)\). Suppose \(T\le\frac{N-1}{288\,\varepsilon^2\,2^{n+k}}\), the negation of the claim. Then \(2\sqrt A\le\frac16\) (<code>tv_small</code>, whose hypothesis is exactly this non-strict inequality), and \(\varepsilon T/(N-1)\le1/(288\,\varepsilon\,2^{n+k})\le\frac1{144}\) because \(\varepsilon\ge2^{-n}\). So \(\mathrm{TV}\le\frac16+\frac1{144}\), which is less than \(\frac13-\frac1{N-1}\) for \(n\ge2\) (<code>tv_contradiction</code>), a contradiction. Hence \(T\) exceeds the threshold strictly, as stated. (b) Algorithm 1 of <span>[</span><a href="#ref-4">4</a><span>]</span> estimates all eigenvalues to \(\pm\varepsilon/2\) with this many uses. Then run the LP of <a href="#thm-ent">Theorem 7</a>(a). (c) <em>Spike dilution.</em> The alternative of <a href="#lem-inst">Lemma 6</a>(iii) is \((1-\theta)\mu+\theta\Lambda^{(\varepsilon)}_{b^\ast}\), and a spike of size \(\varepsilon\) is a coin flip between depolarizing and a spike of size one: \[\Lambda^{(\varepsilon)}_{b^\ast}=(1-\varepsilon)\,\mathcal D+\varepsilon\,\Lambda^{(1)}_{b^\ast}.\] So a tester making \(T\) queries can be simulated by a protocol that, at each query, applies the known channels \(\mu\) or \(\mathcal D\) itself and calls a spike-one oracle only with probability \(\theta\varepsilon\). The simulation uses no extra memory, and \(\mu\) and \(\mathcal D\) are allowed operations between queries in the concatenating model. Cap the number of oracle calls at \(2\theta\varepsilon T\); by a Chernoff bound this changes the transcript law by at most \(e^{-\theta\varepsilon T/3}\). The spike-detection bound \(\mathrm{TV}\le O(T')\,(2^k/(2^n-1))^{1/3}\) of <span>[</span><a href="#ref-6">6</a>, Thm. 5<span>]</span> for \(T'\) adaptive, concatenated spike-one queries then gives \(\mathrm{TV}\le O(\theta\varepsilon T)(2^k/(2^n-1))^{1/3}+e^{-\theta\varepsilon T/3}\). A tester forces \(\mathrm{TV}\ge\frac13-\frac1{N-1}\), which requires \(\theta\varepsilon T=\Omega(2^{(n-k)/3})\); when \(\theta\varepsilon T=O(1)\), where the Chernoff term is not small, we use a coupling instead. If no spike-one call occurs, the simulated transcript has the same law under \(\nu=(1-\theta)\mu+\theta\mathcal D\) and under the alternative, since both then apply only \(\mu\) and \(\mathcal D\). So \(\mathrm{TV}\) is at most the probability of at least one spike-one call, which is at most \(\theta\varepsilon T\), and this is below \(\frac13-\frac1{N-1}\) unless \(\theta\varepsilon T=\Omega(1)\). With \(\theta=\frac12\) the instance is \(\varepsilon/18\)-far by <a href="#lem-inst">Lemma 6</a>(iii). (d) Combine the logarithmic-memory estimator of <span>[</span><a href="#ref-6">6</a><span>]</span> with the LP. \(\square\)</p>
+</div>
+<p>The scaling in (a) matches the learning lower bound of Kim and Oh <span>[</span><a href="#ref-8">8</a><span>]</span>, proved for adaptive, non-concatenated protocols. Our proof is a short self-contained version for testing with a one-sided spike, as the reduction requires. Together, (a)–(d) give a sharp picture. Without concatenation, every ancilla qubit halves the cost, and testing is polynomial only when \(n-k=O(\log n)\). With concatenation, measurement counts collapse to polynomial at \(O(\log n)\) ancillas, while query counts stay exponential for \(k&lt;n\) by (c), and they grow at least like \(1/\varepsilon\) as the spike shrinks. In every regime, <a href="#thm-lpn">Theorem 11</a> still forbids polynomial <em>time</em>.</p>
+<h2 id="an-lpn-barrier">6. An LPN barrier</h2>
+<p>In decision \(\mathrm{LPN}_{k,\tau}\) one is given samples \((a',y)\in\mathbb F_2^k\times\mathbb F_2\) and must decide whether they are uniform or satisfy \(y=a'\!\cdot s+e\) with a fixed secret \(s\) and noise \(e\sim\mathrm{Bern}(\tau)\). The problem is believed to be hard for quantum algorithms at constant \(\tau\). The best known algorithms take time \(2^{O(k/\log k)}\) <span>[</span><a href="#ref-13">13</a><span>]</span>, and LPN underlies many cryptographic constructions <span>[</span><a href="#ref-14">14</a><span>]</span>.</p>
+<div class="theorem">
+<p><strong>Theorem 11 (Computational barrier).</strong> <span id="thm-lpn"></span> Fix \(\tau\in(0,\frac12)\) and \(\beta=1-2\tau\). Suppose a quantum algorithm with arbitrary (entangled, adaptive) access tests \(n\)-qubit Pauli channels at distance \(\beta/18\) with \(m\) uses and running time \(T\). Then decision \(\mathrm{LPN}_{2n-1,\tau}\) can be solved with \(m\) samples, time \(T+O(mn)\), and advantage at least \(\frac13\). Here \(\mathrm{LPN}_{k,\tau}\) asks to distinguish samples \((a',a'\cdot s+e)\in\mathbb F_2^k\times\mathbb F_2\), with \(a'\) uniform, a fixed secret \(s\in\mathbb F_2^k\) and \(e\sim\mathrm{Bern}(\tau)\), from uniform samples in \(\mathbb F_2^k\times\mathbb F_2\). For \(k=2n-1\) a sample is a string in \(\mathbb F_2^{2n}\), the label space of \(n\)-qubit Paulis.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> Read a sample as \(a=(a',y)\in\mathbb F_2^{2n}\), and let \(\tilde s=(s,1)\). Then \(a\cdot\tilde s=e\) (<code>lpn_embedding</code>). Hence the LPN distribution, viewed as a Pauli error law with \(\langle a,b\rangle=a\cdot Jb\), has \(\lambda_{b^\ast}=\beta\) at \(b^\ast=J\tilde s\) and \(\lambda_b=0\) for all other \(b\neq0\); it is the channel \(\Lambda_{b^\ast}\) with \(\varepsilon=\beta\). Indeed \(\mathbb E(-1)^{a\cdot\tilde s}=\mathbb E(-1)^e=1-2\tau=\beta\), while for \(w=(w',w_{2n})\notin\{0,\tilde s\}\) one has \(a\cdot w=a'\cdot(w'+w_{2n}s)+w_{2n}e\) with \(w'+w_{2n}s\ne0\), which is uniform because \(a'\) is uniform and independent of \(e\); so \(\mathbb E(-1)^{a\cdot w}=0\). Uniform samples give \(\mathcal D\). Choose \(c=J(e_1,0)\), which never equals \(b^\ast\) because \(\tilde s\) has last coordinate \(1\). Each channel use of the tester is answered by applying \(P_a\), where \(a\) is the next LPN sample with probability \(\frac12\) and otherwise a fresh sample of \(\mu\) (sampled in time \(O(n)\)). By the proof of <a href="#thm-ent">Theorem 7</a>(b), this exactly simulates \(\nu\) (uniform case) or \(\Phi_{b^\ast}\) (LPN case). By <a href="#lem-inst">Lemma 6</a>, the first is in \(\mathcal M\) and the second is \(\beta/18\)-far, so the tester’s decision distinguishes the two cases with advantage at least \(\frac13\). \(\square\)</p>
+</div>
+<div class="theorem">
+<p><strong>Corollary 12 (Pseudo-non-Markovian noise).</strong> Under the quantum hardness of LPN, the family \(\{\Phi_{J(s,1)}\}_s\) consists of Pauli channels that are a constant distance from \(\mathcal M\) yet are computationally indistinguishable from the PL-Markov channel \(\nu\), even for experimenters with unlimited entanglement.</p>
+</div>
+<p><strong>Finding versus checking.</strong> The hardness concerns the <em>location</em> of a violation. If a triple \((b,c,b+c)\) is specified in advance, the three eigenvalues can be estimated with \(O(\varepsilon^{-2}\log\frac1\delta)\) uses even without an ancilla: prepare an eigenstate of \(P_b\), apply \(\Phi\), and measure \(P_b\). A violation \(\lambda_{b+c}&lt;\lambda_b\lambda_c-\varepsilon\) certifies non-Markovianity, by <a href="#lem-inst">Lemma 6</a>(ii). Learning pipelines that already estimate low-weight eigenvalues <span>[</span><a href="#ref-1">1</a><span>]</span> can therefore run this check at no extra cost over the triples they estimate. What no efficient procedure can do, under LPN, is certify that <em>no</em> violation exists anywhere. This also makes precise why fitting with negative rates, as in <span>[</span><a href="#ref-3">3</a><span>]</span>, can improve predictions without ever certifying a global Markovian description.</p>
+<h2 id="high-fidelity-noise-and-sparse-promises">7. High-fidelity noise and sparse promises</h2>
+<div id="sec-local">
+
+</div>
+<p>The channels in <a href="#thm-lpn">Theorem 11</a> are strongly noisy, since \(\nu\) depolarizes by a constant amount. Real gates are close to the identity, and practitioners fit <em>sparse</em> generators. We show that the barrier survives the first restriction and disappears under the second.</p>
+<div class="theorem">
+<p><strong>Theorem 13 (Barrier near the identity).</strong> <span id="thm-nearid"></span> Let \(\tau\in(0,\frac14]\) and \(\theta=4\tau\). Under the quantum hardness of decision \(\mathrm{LPN}_{2n-1,\tau}\), no polynomial-time quantum algorithm (with any access) distinguishes the global depolarizing channel \(\mathrm{Dep}_{1-\theta}\in\mathcal M\) from the family \[\Psi_{b^\ast}=(1-\theta)\,\mathrm{id}+\theta\,\Lambda^-_{b^\ast},\qquad \lambda_{b^\ast}(\Lambda^-_{b^\ast})=-(1-2\tau),\quad \lambda_b(\Lambda^-_{b^\ast})=0\quad(b\ne0,b^\ast).\] Every \(\Psi_{b^\ast}\) is \(\frac83\tau^2\)-far from \(\mathcal M\), and every channel involved lies within diamond distance \(8\tau\) of the identity. In particular, if LPN is hard at noise rate \(\tau=n^{-c}\) (as in the low-noise regime of <span>[</span><a href="#ref-12">12</a><span>]</span>), certifying PL-Markovianity at precision \(\Theta(n^{-2c})\) is intractable for gates of infidelity \(O(n^{-c})\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> Flip the label of each LPN sample, so that \(a\cdot\tilde s=e+1\) and the spike becomes \(-\beta\). Then answer each channel use with probability \(1-\theta\) by doing nothing, and otherwise by applying the Pauli of the next sample. Uniform samples give \((1-\theta)\mathrm{id}+\theta\mathcal D=\mathrm{Dep}_{1-\theta}\), which has PL rates \(-\ln(1-\theta)/N&gt;0\). LPN samples give \(\Psi_{b^\ast}\), with \(\lambda_{b^\ast}=1-2\theta+2\theta\tau\) and \(\lambda_{b^\ast+c}=\lambda_c=1-\theta\) for any \(c\notin\{0,b^\ast\}\). The supermultiplicativity gap is \((1-\theta)^2-\lambda_{b^\ast}=\theta(\theta-2\tau)=8\tau^2\) (<code>near_identity_gap</code>), and <code>dist_lower</code> gives distance at least \(\frac83\tau^2\) (<code>near_identity_far</code>). Finally \(\|\Psi_{b^\ast}-\mathrm{id}\|_\diamond\le2\theta=8\tau\), and \(\|\mathrm{Dep}_{1-\theta}-\mathrm{id}\|_\diamond=2\theta(1-4^{-n})\le8\tau\), since both are mixtures of \(\mathrm{id}\) (weight \(1-\theta\)) with another channel. A tester at distance \(\frac83\tau^2\) that accepts \(\mathrm{Dep}_{1-\theta}\) with probability at least \(\frac23\) and every \(\Psi_{b^\ast}\) with probability at most \(\frac13\) therefore distinguishes LPN samples from uniform ones with advantage at least \(\frac13\), using at most \(m\) samples and time \(T+O(mn)\), as in <a href="#thm-lpn">Theorem 11</a>. \(\square\)</p>
+</div>
+<p>More generally, the identity can be replaced by any efficiently samplable PL-Markov channel \(\mu\) with a <em>stabilizer</em> \(c\), meaning that all rates on Paulis anticommuting with \(P_c\) vanish, so \(\mu_{b+c}=\mu_b\). An example is local depolarizing noise on all qubits but one, which suffers only \(X\) errors. The null is then \(\mathrm{Dep}_{1-\theta}\circ\mu\in\mathcal M\), and the gap becomes \(\theta(\beta-(1-\theta)\mu_{b^\ast})\) (<code>local_gap</code>). For local \(\mu\) and the typically high-weight \(b^\ast\), \(\mu_{b^\ast}\) is exponentially small, so the gap is about \(\theta\beta\). <a href="#tab-local">Table 3</a> confirms the instances numerically.</p>
+<p><strong>Death by a thousand cuts.</strong> Where is the non-Markovianity of \(\Psi_{b^\ast}\)? By <a href="#eq-eig">(1)</a>, exactly the \(N/2-1\) nonidentity Paulis that commute with \(P_{b^\ast}\) acquire the negative rate \(N^{-1}\ln\bigl(\lambda_{b^\ast}/(1-\theta)^2\bigr)\) (<code>spike_fourier</code>), roughly \(-8\tau^2/((1-\theta)^2N)\), while all other rates stay positive (checked for \(n\le4\)). Each negative rate is exponentially small, yet together they produce a constant eigenvalue violation. No sparse or local fit can detect this. This is also why the next result needs its promise.</p>
+<div class="tablebox">
+<div id="tab-local">
+
+</div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">instance</th>
+<th style="text-align: center;">\(n\)</th>
+<th style="text-align: center;">parameter</th>
+<th style="text-align: center;">bound</th>
+<th style="text-align: center;">exact \(d_\infty\)</th>
+<th style="text-align: center;">null in \(\mathcal M\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">near identity, \(\tau=0.05\)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">\(\theta=0.2\)</td>
+<td style="text-align: center;">\(0.0067\)</td>
+<td style="text-align: center;">\(0.0077\)</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">near identity, \(\tau=0.1\)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">\(\theta=0.4\)</td>
+<td style="text-align: center;">\(0.0267\)</td>
+<td style="text-align: center;">\(0.0370\)</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">local base, \(p=0.05\)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">\(\theta=0.3,\ \tau=0.1\)</td>
+<td style="text-align: center;">\(0.0335\)</td>
+<td style="text-align: center;">\(0.0342\)</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">local base, \(p=0.15\)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">\(\theta=0.3,\ \tau=0.1\)</td>
+<td style="text-align: center;">\(0.0725\)</td>
+<td style="text-align: center;">\(0.0785\)</td>
+<td style="text-align: center;">yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 3.</strong> Instances of <a href="#thm-nearid">Theorem 13</a> and its local-base variant. Here \(\theta\) and \(\tau\) are the parameters of <a href="#thm-nearid">Theorem 13</a>, and in the local-base rows \(p\) is the noise strength of the base channel \(\mu\) of <a href="#thm-thresh">Theorem 19</a> (\(X\)-flips on qubit \(1\), depolarizing on the others). In every case the alternative is valid and not in \(\mathcal M\), and the exact distance exceeds the proved bound. Distances are computed by linear programming (no sampling) and rounded to three significant digits.</p>
+</div>
+<div class="theorem">
+<p><strong>Proposition 14 (Sparse promise: efficient certification).</strong> <span id="prop-sparse"></span> Let \(A\) be a known set of Paulis of weight at most \(w\), each qubit lying in the supports of at most \(d\) of them. Suppose \(\Phi=e^{\mathcal L}\) with \(\mathcal L=\sum_{a\in A}\gamma_a(\mathcal P_a-\mathrm{id})\) and real \(\gamma\) of either sign. Then \(\Phi\in\mathcal M\) iff \(\gamma\ge0\). Moreover, for each \(a_0\in A\) there is a region \(R(a_0)\) of at most \(dw^2\) qubits such that \[\gamma_{a_0}=4^{-|R(a_0)|}\sum_{x\ \mathrm{supported\ in}\ R(a_0)}\chi_x(a_0)\ln\lambda_x.\] Consequently, deciding \(\gamma\ge0\) versus \(\min_a\gamma_a\le-r\) takes \(O\bigl(|A|\,4^{dw^2}e^{4\Gamma}r^{-2}\log\frac{|A|4^{dw^2}}{\delta}\bigr)\) ancilla-free channel uses, where the <em>local rate mass</em> \(\Gamma\) bounds \(\sum_{a\in A:\,a\cap R(a_0)\ne\emptyset}|\gamma_a|\) for every \(a_0\in A\). This is polynomial in \(n\) for constant \(w,d,\Gamma\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> Since \(\lambda=e^{-2f}&gt;0\), the Walsh–Hadamard inversion <a href="#eq-eig">(1)</a> is unique (<code>rates_inversion</code>). So the full rate vector equals \(\gamma\) on \(A\) and \(0\) elsewhere, and <a href="#prop-flip">Proposition 2</a> gives the first claim. For \(x\) supported in \(R\), \(\langle a,x\rangle=\langle a|_R,x\rangle\) (<code>symp_restrict</code>). The marginal eigenvalues on \(R\) are therefore those of an \(|R|\)-qubit PL channel with rates \(\gamma^R_y=\sum_{a:\,a|_R=y}\gamma_a\), and inverting on \(R\) returns \(\gamma^R\). Take \(R\) to be the union of the supports of all \(a\in A\) meeting \(\operatorname{supp}a_0\). Then \(a|_R=a_0|_R\) forces \(a=a_0\) (<code>restrict_eq_imp_eq</code>), so \(\gamma^R_{a_0|_R}=\gamma_{a_0}\). Each \(\lambda_x\) is estimated without an ancilla by preparing an eigenstate of \(P_x\), applying \(\Phi\), and measuring \(P_x\). Since \(\lambda_x\ge e^{-2\Gamma}\), additive precision \(\frac r2e^{-2\Gamma}\) on the logarithms suffices, together with a union bound. \(\square\)</p>
+</div>
+<p>For a nearest-neighbour weight-\(\le2\) model on \(5\) qubits with \(51\) generators and rates of both signs, the local inversion recovers every tested rate to \(10^{-17}\) from regions of at most \(4\) qubits. <a href="#thm-nearid">Theorem 13</a> and <a href="#prop-sparse">Proposition 14</a> thus locate the boundary. A promise of sparsity in the generator makes certification local and cheap. A promise of mere closeness to local or noiseless channels does not, because a dense spray of exponentially small negative rates hides an LPN instance.</p>
+<p><strong>Concatenation near the identity.</strong> Closeness to the identity does help in one respect: it makes non-Markovianity small, and repetition amplifies it. Benchmarking experiments already repeat a layer up to about one over its infidelity times before measuring <span>[</span><a href="#ref-9">9</a>, <a href="#ref-11">11</a><span>]</span>. The next result shows that this is also the right way to test Markovianity.</p>
+<div class="theorem">
+<p><strong>Theorem 15 (Second order and amplification).</strong> <span id="thm-amp"></span> Let \(\Psi\) be a Pauli channel with error weight \(t=1-p_0\), so \(\|\Psi-\mathrm{id}\|_\diamond=2t\). <span class="upright">(a)</span> \(d_\infty(\Psi,\mathcal M)\le2t^2\). <span class="upright">(b)</span> Suppose all \(\lambda_b&gt;0\) and \(d_\infty(\Psi,\mathcal M)\ge\varepsilon\). For every integer \(m\ge1\), \[d_\infty(\Psi^m,\mathcal M)\ge\frac{x\,\lambda_{\min}^m}{1+x},\qquad x=m\ln(1+\varepsilon).\] <span class="upright">(c)</span> Let \(t\le\frac18\) and \(m=\lfloor1/(4t)\rfloor\); by (a) only \(\varepsilon\le2t^2\) is possible. Then \(d_\infty(\Psi^m,\mathcal M)\ge m\varepsilon/3\). Hence an ancilla-free, non-adaptive tester that applies \(\Psi\) \(m\) times before each measurement decides \(\Psi\in\mathcal M\) versus \(d_\infty(\Psi,\mathcal M)\ge\varepsilon\) with \(O(n2^nt^2\varepsilon^{-2}\log\frac1\delta)\) measurements and \(O(n2^nt\,\varepsilon^{-2}\log\frac1\delta)\) channel uses.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> (a) Let \(x_b=\sum_ap_a\langle a,b\rangle\in[0,t]\), so that \(\lambda_b=1-2x_b\). The PL channel with rates \(\gamma_a=p_a\ge0\) has eigenvalues \(e^{-2x_b}\) by <a href="#eq-eig">(1)</a>, and \(|1-2x-e^{-2x}|\le2x^2\) for \(x\ge0\) (<code>second_order</code>). (b) Write \(\lambda_b=e^{-\ell_b}\). By <a href="#eq-eig">(1)</a>, the log-eigenvalue vectors \(\nu=-\ln\mu\) of PL-Markov channels form a closed convex cone \(C\), and a channel in \(\mathcal M\) with positive eigenvalues has \(-\ln\mu\in C\), because \(C\) is closed. Since \(\mathcal M\) is compact, \(d_m=d_\infty(\Psi^m,\mathcal M)\) is attained by some \(\mu\in\mathcal M\). If \(d_m&lt;\lambda_{\min}^m\), then \(\mu_b\ge\lambda_b^m-d_m&gt;0\) for all \(b\), so \(-\ln\mu\) is finite and lies in \(C\). The case \(d_m\ge\lambda_{\min}^m\) is treated at the end. Since \(\Psi^m\) has log-eigenvalues \(m\ell\) and \(C\) is invariant under scaling, a Markov channel \(\mu\) that is \(d_m\)-close to \(\Psi^m\) yields the Markov point \(\nu=-\frac1m\ln\mu\) at log-distance at most \(d_m/(m(\lambda_{\min}^m-d_m))\) from \(\ell\). A log-distance \(D\) moves eigenvalues in \([0,1]\) by at most \(e^D-1\), so \(\ln(1+\varepsilon)\le d_m/(m(\lambda_{\min}^m-d_m))\) (<code>concat_amplify</code>), which rearranges to the claim. If \(d_m\ge\lambda_{\min}^m\), the claim holds trivially, since its right-hand side is less than \(\lambda_{\min}^m\). (c) Now \(\lambda_{\min}^m\ge(1-2t)^m\ge\frac12\), and by (a) \(m\varepsilon\le t/2\le\frac1{16}\), so (b) gives \(d_m\ge\frac8{17}\cdot\frac{63}{64}\,m\varepsilon\ge m\varepsilon/3\). Since \(\mathcal M\) is closed under composition, \(\Psi\in\mathcal M\) implies \(\Psi^m\in\mathcal M\). Run <a href="#thm-kanc">Theorem 10</a>(b) with \(k=0\) on \(\Psi^m\) at precision \(m\varepsilon/3\). \(\square\)</p>
+</div>
+<p>Concatenation thus saves a factor \(1/t\) in channel uses and \(1/t^2\) in measurements: for gates of infidelity \(10^{-3}\), about a thousand-fold in uses. This does not contradict <a href="#thm-nomem">Theorem 8</a>, whose instances are a constant distance from the identity. Part (a) is tight up to a constant: the instances of <a href="#thm-nearid">Theorem 13</a> have \(t\le\theta\) and distance at least \(\frac83\tau^2=\theta^2/6\). On random channels with \(n\le2\) and \(t\le0.15\), the exact distances stay below \(0.19\cdot2t^2\), and (b) holds with a margin of at most \(6\%\), so it is nearly tight (<code>amplify_check.py</code>). The same scaling holds locally: \(\gamma^R(\Psi^m)=m\,\gamma^R(\Psi)\), so the cost in <a href="#prop-sparse">Proposition 14</a> at fixed \(\Gamma\) improves in the same way. None of this touches the LPN barrier, since \(\Psi_{b^\ast}^m\) is again a planted-parity channel.</p>
+<p>Checking a <em>known</em> triple also gets cheaper near the identity, and here the answer is tight. Let \(I_b(a)=\langle a,b\rangle\) indicate that the error \(P_a\) anticommutes with \(P_b\), and write \(x_b=\Pr_{a\sim p}[I_b=1]\).</p>
+<div class="theorem">
+<p><strong>Proposition 16 (Known triples near the identity).</strong> <span id="prop-triple"></span> <span class="upright">(a)</span> \(\lambda_b\lambda_c\le\lambda_{b+c}\) if and only if \(\Pr[I_b=I_c=1]\ge x_bx_c\). Supermultiplicativity is positive correlation of anticommutation events. <span class="upright">(b)</span> If \(t=1-p_0\le\frac1{16}\), deciding \(\lambda_{b+c}\ge\lambda_b\lambda_c\) versus \(\lambda_{b+c}\le\lambda_b\lambda_c-\varepsilon\) for a known pair \((b,c)\) takes \(O(t^2\varepsilon^{-2}\log\frac1\delta)\) channel uses. Only \(\varepsilon\le4t^2\) is possible: by (a), every violation equals \(4(x_bx_c-\Pr[I_b=I_c=1])\le4x_bx_c\le4t^2\). If \(P_b,P_c\) commute, this needs no ancilla. Otherwise it needs one ancilla qubit. <span class="upright">(c)</span> This is optimal for every strategy, with any memory, adaptivity or concatenation. For every \(s\in(0,\frac1{10}]\) and \(\varepsilon\in(0,\frac12s^2]\), there is a single-qubit pair of channels with \(t\le2.2s\), one in \(\mathcal M\) and one \(\varepsilon\)-far from \(\mathcal M\) and differing only in how they treat the known triple \((Y,Z,X)\), that cannot be distinguished with success probability \(\frac23\) using fewer than \(0.018\,t^2/\varepsilon^2\) uses.</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> (a) Since \(\langle a,b+c\rangle=\langle a,b\rangle+\langle a,c\rangle\) mod \(2\), \(x_{b+c}=x_b+x_c-2\Pr[I_b=I_c=1]\), and \(\lambda_b=1-2x_b\). Expanding gives the claim (<code>corr_form</code>). (b) If \(P_b,P_c\) commute, prepare a joint eigenstate, apply \(\Phi\) and measure both: the outcome flips record \((I_b,I_c)\). Otherwise a Clifford \(C\) maps \(P_b,P_c\) to \(X_1,Z_1\). Sandwich \(\Phi\) between \(C^\dagger\) and \(C\), with qubit \(1\) maximally entangled with one ancilla qubit, and measure that pair in the Bell basis. Each use then gives one sample of \((I_b,I_c)\). With \(\pi=\Pr[I_b=I_c=1]\), the statistic \(\hat f=\hat\pi-\hat x_b\hat x_c\) estimates \(f=\pi-x_bx_c\), and the violation is \(\lambda_b\lambda_c-\lambda_{b+c}=-4f\). Near the decision boundary \(\pi\le4t^2\), so Bernstein’s inequality bounds the error of \(\hat\pi\) by \(O(\sqrt{t^2L/m}+L/m)\), with \(L=\ln\frac6\delta\). The error of \(\hat x_b\hat x_c\) is \(O(t\sqrt{tL/m}+L/m)\). Both are below \(\varepsilon/32\) once \(m=C(t^2/\varepsilon^2+1/\varepsilon)L\), and \(1/\varepsilon\le4t^2/\varepsilon^2\) because \(\varepsilon\le4x_bx_c\le4t^2\). If \(\pi&gt;4t^2\), then \(f\ge3t^2\) and the same \(m\) keeps \(\hat f&gt;0\). (c) Take \(p_Y=p_Z=s\) and \(p_X=u^\ast\pm\eta\), where \(u^\ast\in[s^2,1.5s^2]\) solves \(u=(u+s)^2\), the boundary in (a) for the triple \((Y,Z,X)\). The other two triples hold with margin, so the \(+\) channel is in \(\mathcal M\). For the \(-\) channel, \(f=-\eta(1-2s-2u^\ast)-\eta^2\le-0.77\eta\), so the gap is \(g\ge3.08\eta\), and <a href="#lem-inst">Lemma 6</a>(ii) gives distance at least \(\eta\). Any protocol is a randomized function of \(m\) i.i.d. errors (<a href="#thm-ent">Theorem 7</a>(b)), and \(\chi^2(p_-\|p_+)=4\eta^2/(u^\ast+\eta)+4\eta^2/p_0\le4.1\,\eta^2/s^2\). Success \(\frac23\) forces \((1+\chi^2)^m\ge\frac{13}9\), so \(m\ge0.089\,s^2/\eta^2\ge0.018\,t^2/\eta^2\). Set \(\varepsilon=\eta\). \(\square\)</p>
+</div>
+<p>Without an ancilla, an anticommuting pair cannot be measured jointly. Estimating the three eigenvalues separately, with \(\Theta(1/t)\) repetitions as in <a href="#thm-amp">Theorem 15</a>, costs \(O(t\varepsilon^{-2}\log\frac1\delta)\) uses. A single ancilla qubit therefore saves a factor \(1/t\) at a known triple. The \(n\)-qubit question is still open: <a href="#thm-ent">Theorem 7</a>(a) costs \(O(nt/\varepsilon^2)\) uses near the identity (by Bernstein, since every \(x_b\le t\)), against the lower bound \(\Omega(t^2/\varepsilon^2)\) of (c). On the instance of (c) with \(s=0.05\) and \(\eta=1.4\cdot10^{-3}\), the correlation test is right in \(97\%\) (null) and \(99\%\) (alternative) of trials with \(8000\) uses. A plain eigenvalue test needs about \(t/\eta^2\approx5\cdot10^4\) (<code>nearid_lower.py</code>).</p>
+<p><strong>Case study: a twirled cross-resonance gate.</strong> How large are violations for realistic noise? We model a \(ZX(\pi/2)=e^{-i\frac\pi4Z\otimes X}\) cross-resonance pulse of unit duration. It is subject to amplitude damping (rate \(\Gamma_1\)) and dephasing (\(\Gamma_\phi\)) on both qubits, a static crosstalk term \(\frac\zeta2Z\otimes Z\), and an amplitude error that scales the drive by \(1+\alpha\). We then Pauli-twirl the error channel exactly (<a href="#tab-cr">Table 4</a>; <code>twirl_case.py</code>). Three things stand out. (i) Every model with physical noise is non-Markovian after twirling, as expected from <span>[</span><a href="#ref-2">2</a><span>]</span>, and the violations are second order, \(v=\Theta(t^2)\), as <a href="#thm-amp">Theorem 15</a>(a) requires. (ii) Coherent errors give the largest violations. If the error unitary is \(\cos\vartheta\,I-i\sin\vartheta\,(n_AP_A+n_BP_B)\) with anticommuting \(P_A,P_B\), twirling gives \(p_A=n_A^2\sin^2\vartheta\), \(p_B=n_B^2\sin^2\vartheta\) and \(p_{A+B}=0\). The product error never occurs, although a Markovian channel would produce it with probability about \(p_Ap_B\). By <a href="#prop-triple">Proposition 16</a>(a), any \(b,c\) with \(I_b=(1,0,1)\) and \(I_c=(0,1,1)\) on \((A,B,A+B)\) give a violation \(4p_Ap_B\), up to \(t^2\). Crosstalk during the drive produces exactly this, and the drive dynamics slightly fill in the product error, which leaves \(v=0.67\,t^2\). (iii) With dephasing added, some rates are negative, but <em>no</em> triple is violated. This is a physical instance of the gap between supermultiplicativity and \(\mathcal M\) for \(n=2\) (<a href="#prop-super">Proposition 3</a>). The local witness bound of <a href="#lem-cert">Lemma 17</a>(i), stated in <a href="#sec-robust">Section 8</a>, applied on both qubits still certifies distance at least \(6\cdot10^{-8}\).</p>
+<div class="tablebox">
+<div id="tab-cr">
+
+</div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">model</th>
+<th style="text-align: center;">\(\Gamma_1\)</th>
+<th style="text-align: center;">\(\Gamma_\phi\)</th>
+<th style="text-align: center;">\(\zeta\)</th>
+<th style="text-align: center;">\(\alpha\)</th>
+<th style="text-align: center;">\(t\)</th>
+<th style="text-align: center;">\(\min_a\gamma_a\)</th>
+<th style="text-align: center;">best triple, \(v/t^2\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">\(T_1\) only</td>
+<td style="text-align: center;">\(10^{-3}\)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(1.0\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(-3.8\cdot10^{-8}\)</td>
+<td style="text-align: center;">\((XI,YX,ZX)\), \(0.025\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">\(T_1\) + dephasing</td>
+<td style="text-align: center;">\(10^{-3}\)</td>
+<td style="text-align: center;">\(10^{-3}\)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(2.0\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(-6.3\cdot10^{-8}\)</td>
+<td style="text-align: center;">none</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">\(T_1\) + crosstalk</td>
+<td style="text-align: center;">\(10^{-3}\)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(0.03\)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(1.2\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(-5.8\cdot10^{-8}\)</td>
+<td style="text-align: center;">\((IX,ZI,ZX)\), \(0.166\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">coherent crosstalk</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(0.1\)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(2.0\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(-6.9\cdot10^{-7}\)</td>
+<td style="text-align: center;">\((XI,IZ,XZ)\), \(0.674\)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">coherent crosstalk</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(0.2\)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">\(8.1\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(-1.1\cdot10^{-5}\)</td>
+<td style="text-align: center;">\((XX,IY,XZ)\), \(0.674\)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mixed</td>
+<td style="text-align: center;">\(5\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(3\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(0.05\)</td>
+<td style="text-align: center;">\(0.02\)</td>
+<td style="text-align: center;">\(8.7\cdot10^{-3}\)</td>
+<td style="text-align: center;">\(-2.6\cdot10^{-7}\)</td>
+<td style="text-align: center;">\((IX,ZI,ZX)\), \(0.042\)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 4.</strong> Exactly twirled error channels of a noisy \(ZX(\pi/2)\) pulse. Rates are per gate duration, the first letter is the control qubit, and \(v=\max(\lambda_b\lambda_c-\lambda_{b+c})\) over all triples.</p>
+</div>
+<p><em>A SPAM-robust experiment.</em> In the mixed model, the violated triple has \(P_b=IX\) and \(P_c=ZI\). Both commute with the gate itself, so no inversion is needed. Prepare \(|0\rangle|{+}\rangle\), apply the twirled gate \(m\) times, and measure \(Z\otimes X\). Each shot gives the pair \((s_b,s_c)\), with \(\mathbb E s_b=A_b\lambda_b^m\), \(\mathbb E s_c=A_c\lambda_c^m\) and \(\mathbb E s_bs_c=A_{bc}\lambda_{b+c}^m\), where the \(A\)’s collect state-preparation and readout errors. The statistic \(w_m=\ln\hat S_b+\ln\hat S_c-\ln\hat S_{bc}\) equals \(m(\ell_{b+c}-\ell_b-\ell_c)\) plus a constant, so the difference of two depths removes SPAM, and a positive slope certifies a violation. Because \(s_b,s_c\) and \(s_bs_c\) come from the same shots, their fluctuations largely cancel. The delta method gives \(\operatorname{Var}w_m\approx(\mu_b^{-2}-1)(\mu_c^{-2}-1)/N_{\mathrm s}\) for \(N_{\mathrm s}\) shots, with \(\mu=A\lambda^m\), which is quadratic rather than linear in the small quantities \(1-\mu\). With \(1\%\) SPAM error per qubit and depths \((1,28)\), a \(3\sigma\) detection of \(v=3.2\cdot10^{-6}\) takes \(4.6\cdot10^8\) shots. Estimating the three decays in separate experiments needs \(7.9\cdot10^9\) shots at its optimal depth \((1,88)\), which is \(17\times\) more shots and \(52\times\) more gate applications. Monte Carlo runs reproduce both numbers (<code>spam_corr.py</code>).</p>
+<p>We also simulated the full circuit, without the Pauli-channel abstraction: the noisy pulse superoperator, a fresh random Pauli frame and its Clifford correction for every pulse in every shot, and independent SPAM flips. We used a stronger-crosstalk model (\(\Gamma_1=3\cdot10^{-3}\), \(\zeta=0.2\), \(t=1.1\cdot10^{-2}\), \(v=3.1\cdot10^{-5}\) on the same triple). Infinite-shot averages reproduce the twirled channel exactly. At depths \((1,20)\), the delta method predicts a \(3\sigma\) detection with \(10^7\) shots. Sixteen independent runs of \(2\cdot10^7\) shots gave estimates of \((0.96\pm0.07)\) times the true \(\ell_{b+c}-\ell_b-\ell_c\), with spread \(0.29\) against the predicted \(0.24\) (<code>circuit_sim.py</code>). That is minutes of data on current hardware. The design relies on \(P_b\) and \(P_c\) being invariant under the gate: their eigenvalues are then individually learnable without SPAM. For other Paulis, only products over gate orbits are learnable <span>[</span><a href="#ref-10">10</a><span>]</span>, and a triple test must be phrased in those products. A Qiskit implementation for ECR, CX and CZ gates is included (<code>triple_test.py</code>). For ECR the triple is \((IX,ZI,ZX)\), with \(ZI,ZX\) flipped in sign, so even depths are used. On Aer with the coherent error \(e^{-i0.15(ZZ+XI)/\sqrt2}\) after each ECR and \(1\%\) readout error, it returns \((4.8\pm0.7)\cdot10^{-4}\) against the predicted \(4q^2=5.0\cdot10^{-4}\). A Markovian control with independent \(ZZ\) and \(XI\) flips of the same strength returns \((0.9\pm0.8)\cdot10^{-4}\), consistent with \(0\).</p>
+<h2 id="approximate-sparsity-a-threshold">8. Approximate sparsity: a threshold</h2>
+<div id="sec-robust">
+
+</div>
+<p><a href="#prop-sparse">Proposition 14</a> assumes the noise is <em>exactly</em> sparse. Fitted models never are: they come with a residual \(\delta\). How small must the residual be?</p>
+<div class="theorem">
+<p><strong>Lemma 17 (Two certificates).</strong> <span id="lem-cert"></span> <span class="upright">(i) Local witness.</span> For any Pauli channel \(\Phi\) and region \(R\), let \(\gamma^R(\Phi)\) be the rates from inverting the eigenvalues supported in \(R\), and \(\lambda^R_{\min}\) their minimum. If \(\gamma^R_x(\Phi)\le-r\) for some \(x\), then \(d_\infty(\Phi,\mathcal M)\ge r\lambda^R_{\min}/(1+r)\). If instead \(\Phi\in\mathcal M\), then \(\gamma^R(\Phi)\ge0\) for every \(R\). <span class="upright">(ii) Negative mass.</span> If \(\Psi=e^{\mathcal L}\) is a pseudo-Lindblad channel with rates \(\gamma\), then \(d_\infty(\Psi,\mathcal M)\le2\sum_a\gamma_a^-\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> (i) Marginals of PL-Markov channels are PL-Markov, with rates \(\sum_{a|_R=y}\gamma_a\ge0\) (by <code>symp_restrict</code>); this gives the second claim. Now let \(\mu\in\mathcal M\) with \(d_\infty(\Phi,\mu)\le d\). Each local rate is an average of \(\pm\ln\lambda_x\), and \(|\ln\mu_x-\ln\lambda_x|\le d/(\lambda^R_{\min}-d)\) (<code>log_sub_le</code>). Since \(\gamma^R_x(\mu)\ge0\), this forces \(r(\lambda^R_{\min}-d)\le d\), i.e. \(d\ge r\lambda^R_{\min}/(1+r)\) (<code>witness_dist</code>). (ii) Dropping the negative rates gives \(\Psi'\in\mathcal M\) with \(f'_b-f_b=\sum_{a:\langle a,b\rangle=1}\gamma_a^-\) and \(0\le f\le f'\). Since \(e^{-2x}\) is \(2\)-Lipschitz on \([0,\infty)\) (<code>exp_neg_two_lip</code>), the claim follows. \(\square\)</p>
+</div>
+<p>A rejection based on (i) is therefore a <em>promise-free certificate</em> of non-Markovianity with a quantitative distance. For random nearest-neighbour models on \(3\) qubits with some negative rates, both bounds held in all \(75\) trials. The witness reached a median of \(32\%\) of the exact distance; the negative-mass bound was looser, by a median factor of about \(8\).</p>
+<div class="theorem">
+<p><strong>Theorem 18 (Robust certification).</strong> <span id="thm-robust"></span> Let \(A,w,d\) be as in <a href="#prop-sparse">Proposition 14</a>, and suppose \(d_\infty(\Phi,\Psi)\le\delta\) for some pseudo-Lindblad \(\Psi\) supported on \(A\) with local rate mass at most \(\Gamma\), that is, \[\textstyle\sum_{a\in A:\,a\cap R(a_0)\ne\emptyset}|\gamma_a(\Psi)|\le\Gamma\qquad\text{for every }a_0\in A,\] with \(R(a_0)\) as in <a href="#prop-sparse">Proposition 14</a>. If \(\delta\le\varepsilon e^{-2\Gamma}/(16|A|)\), then \(\mathcal M\) versus \(\varepsilon\)-far can be tested without ancilla using \(\mathrm{poly}(n,1/\varepsilon)\) channel uses, for constant \(w,d,\Gamma\). Channels in \(\mathcal M\) are rejected only with the estimation failure probability, and each rejection carries the certificate of <a href="#lem-cert">Lemma 17</a>(i).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> If \(\Phi\) is \(\varepsilon\)-far, then \(\Psi\) is \((\varepsilon-\delta)\)-far. By <a href="#lem-cert">Lemma 17</a>(ii), some \(a_0\in A\) has \(\gamma_{a_0}(\Psi)\le-(\varepsilon-\delta)/(2|A|)\), and local inversion returns it exactly (<a href="#prop-sparse">Proposition 14</a>). For \(x\) supported in \(R(a_0)\), only rates with \(a\cap R(a_0)\ne\emptyset\) enter \(\lambda_x(\Psi)=\exp(-2\sum_a\gamma_a(\Psi)\langle a,x\rangle)\), so \(\lambda_x(\Psi)\ge e^{-2\Gamma}\), so the local rates of \(\Phi\) and \(\Psi\) differ by at most \(\delta/(e^{-2\Gamma}-\delta)\le2\delta e^{2\Gamma}\). Hence \(\gamma^R_{a_0}(\Phi)\le-\varepsilon/(3|A|)\). If \(\Phi\in\mathcal M\), all local rates of \(\Phi\) are nonnegative. Since \(\lambda_x(\Phi)\ge e^{-2\Gamma}/2\) on each region in both cases, estimate every local rate to \(\pm\varepsilon/(8|A|)\) (additive eigenvalue precision \(\varepsilon e^{-2\Gamma}/(16|A|)\)), and reject iff some estimate is below \(-\varepsilon/(6|A|)\). \(\square\)</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 19 (Barrier at residual \(\delta=O(\varepsilon)\)).</strong> <span id="thm-thresh"></span> Let \(p\in(0,\frac12]\), and let \(\mu\) apply \(X\)-flips with probability \(p\) on qubit \(1\) and depolarizing noise with probability \(p\) on every other qubit (eigenvalue \(1-\frac43p\in[\frac13,1)\) on each nontrivial single-qubit Pauli). This is a sparse PL-Markov channel with \(|A|=3n-2\) single-qubit generators and stabilizer \(c=X_1\). Fix \(\tau\in(0,\frac12)\), \(\beta=1-2\tau\), \(\theta\in(0,1]\). Under the quantum hardness of \(\mathrm{LPN}_{2n-1,\tau}\), for \(n\ge n_0(p,\beta)\), no polynomial-time algorithm distinguishes \(\nu=\mathrm{Dep}_{1-\theta}\circ\mu\in\mathcal M\) from alternatives \(\Phi_{b^\ast}\) that are \(\varepsilon\)-far from \(\mathcal M\) with \(\varepsilon\ge\theta\beta/6\). Both are within \(d_\infty\)-distance \(\delta=2\theta\) of \(\mu\), so \(\delta\le12\varepsilon/\beta\).</p>
+</div>
+<div class="proofbox">
+<p><em>Proof.</em> This is the local-base variant of <a href="#thm-nearid">Theorem 13</a> with the spike \(-\theta\beta\). The gap is \(\theta(\beta-(1-\theta)\mu_{b^\ast})\) (<code>local_gap</code>). For \(\mathrm{wt}(b^\ast)\ge n/2\), we have \(\mu_{b^\ast}\le(1-\tfrac43p)^{n/2-1}\le\beta/2\) once \(n\ge n_0\), so \(\varepsilon\ge\theta\beta/6\) by <a href="#lem-inst">Lemma 6</a>(ii), and \(\delta\le12\varepsilon/\beta\) (<code>barrier_ratio</code>). The secret \(b^\ast\) is uniform on a coset of a hyperplane, so \(\Pr[\mathrm{wt}(b^\ast)&lt;n/2]\le2e^{-n/8}\) by Hoeffding’s inequality. The tester’s guarantee applies to \(\Phi_{b^\ast}\) only when it is \(\varepsilon\)-far, so on the low-weight event its answer is arbitrary. The reduction of <a href="#thm-lpn">Theorem 11</a> therefore has advantage at least \(\frac13-2e^{-n/8}\). Finally, \(|\lambda_b(\nu)-\mu_b|\le\theta\) and \(|\lambda_b(\Phi_{b^\ast})-\mu_b|\le\theta(\mu_b+\beta)\le2\theta\). \(\square\)</p>
+</div>
+<div class="tablebox">
+<div id="tab-thresh">
+
+</div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">\(n\)</th>
+<th style="text-align: center;">\(p\)</th>
+<th style="text-align: center;">\(\mu_{b^\ast}\)</th>
+<th style="text-align: center;">\(\delta\)</th>
+<th style="text-align: center;">exact \(\varepsilon\)</th>
+<th style="text-align: center;">\(\delta/\varepsilon\)</th>
+<th style="text-align: center;">bound \(12/\beta\)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.693</td>
+<td style="text-align: center;">0.299</td>
+<td style="text-align: center;">0.0212</td>
+<td style="text-align: center;">14.1</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.601</td>
+<td style="text-align: center;">0.280</td>
+<td style="text-align: center;">0.0289</td>
+<td style="text-align: center;">9.7</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.521</td>
+<td style="text-align: center;">0.264</td>
+<td style="text-align: center;">0.0362</td>
+<td style="text-align: center;">7.3</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.237</td>
+<td style="text-align: center;">0.207</td>
+<td style="text-align: center;">0.0714</td>
+<td style="text-align: center;">2.9</td>
+<td style="text-align: center;">15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 5.</strong> Instances of <a href="#thm-thresh">Theorem 19</a> (\(\tau=0.1\), \(\theta=0.2\), \(b^\ast\) of maximal weight). As \(\mu_{b^\ast}\to0\), \(\delta/\varepsilon\) approaches \(6/\beta=7.5\); it already falls below that at \(p=0.2\), because the exact distance exceeds the \(g/3\) bound.</p>
+</div>
+<p><strong>Is the factor \(n\) real? Numerical evidence.</strong> We tested whether positivity of the error distribution makes local hiding expensive. Take \(\Psi\) a product of single-qubit pseudo-Lindblad channels with rates \((q,q,-s)\), \(q=0.02\), \(s\) at \(80\%\) of the largest value that keeps \(\Psi\) valid. Its local rates are only \(-s\), but its violation at \((X^n,Y^n,Z^n)\) accumulates over qubits. A linear program finds the valid \(\Phi\) closest to \(\Psi\) in \(d_\infty\) whose single-qubit marginals are exactly Markovian. In every case the optimum costs only the forced local change: positivity never added anything (<code>hiding_fast.py</code>). The certified distance of \(\Phi\) from \(\mathcal M\), however, grows with \(n\), and \[\delta/\varepsilon=0.80,\ 0.56,\ 0.44,\ 0.38\qquad(n=2,3,4,5),\] roughly \(1.8/n\). So single-qubit hiding is cheap, and the factor \(n\) in <a href="#thm-robust">Theorem 18</a> is necessary for testers that inspect only single-qubit marginals, which is what <a href="#thm-robust">Theorem 18</a>’s tester does for product models. Requiring all <em>two</em>-qubit marginals to be Markov while keeping \(\Psi\)’s eigenvalues at the triple is infeasible for \(n\le5\). Yet valid channels with Markov two-qubit marginals can still carry triple violations up to \(6\times\) larger than \(\Psi\)’s (<code>rigidity.py</code>). Positivity alone therefore does not prevent global violations from coexisting with locally Markovian marginals. Whether a tester using high-weight witnesses can reach \(\delta=\Theta(\varepsilon)\) remains open. Our experiments are limited to \(n\le5\); a six-qubit run did not finish.</p>
+<p>So with a sparse model of \(|A|=\Theta(n)\) local terms, certification is efficient when the residual satisfies \(\delta/\varepsilon\lesssim1/n\), and LPN-hard when \(\delta/\varepsilon\gtrsim1\) (<a href="#tab-thresh">Table 5</a>). The practical reading: a fitted sparse PL model with nonnegative rates certifies Markovianity at precision \(\varepsilon\) only if its fit residual is a factor of about \(n\) below \(\varepsilon\). A residual comparable to \(\varepsilon\) leaves room for non-Markovianity that is hidden cryptographically. Closing the factor-\(n\) gap is open. In the analysis, the loss comes from <a href="#lem-cert">Lemma 17</a>(ii), which spreads negative mass over all of \(A\). The experiments above suggest the loss is genuine for testers that inspect only \(O(1)\)-qubit marginals, so any improvement must use high-weight witnesses.</p>
+<h2 id="discussion">9. Discussion</h2>
+<p>Certifying Markovianity of Pauli noise shows three regimes cleanly: \(2^{\Theta(n)}\) uses without memory, \(\Theta(n)\) uses with entanglement, and, under LPN, superpolynomial time even with entanglement. The obstruction is cryptographic rather than information-theoretic. A Markovian null hypothesis can hide a planted noisy parity.</p>
+<p>Open questions:</p>
+<ul>
+<li><p>whether the separations extend to the general (non-PL) Lindbladian class of <a href="#rem-csm">Remark 5</a>;</p></li>
+<li><p>closing the gap between \(2^{(n-k)/3}\) and \(2^{n-k}\) for concatenating protocols, and the query cost of logarithmic-memory testers;</p></li>
+<li><p>whether the \(1/t\) saving of <a href="#thm-amp">Theorem 15</a>(c) is optimal for concatenating ancilla-free testers near the identity, and whether entangled testing near the identity costs \(\tilde\Theta(t^2/\varepsilon^2)\) uses, as it does at a known triple (<a href="#prop-triple">Proposition 16</a>);</p></li>
+<li><p>closing the factor-\(n\) gap in the residual threshold between Theorems <a href="#thm-robust">18</a> and <a href="#thm-thresh">19</a>;</p></li>
+<li><p>photonic demonstrations of <a href="#thm-ent">Theorem 7</a> with polarization qubits.</p></li>
+</ul>
+<p>The last of these needs complete Bell measurements, which linear optics provides only with hyperentanglement or ancillary resources.</p>
+<p><strong>Formal verification.</strong> The Lean 4/Mathlib files <code>PLMarkov/Basic.lean</code>, <code>Ancilla.lean</code>, <code>Local.lean</code>, <code>Fourier.lean</code>, <code>Symplectic.lean</code>, <code>Bounds.lean</code>, <code>Twirl.lean</code>, <code>Lemma9.lean</code>, <code>Reduction.lean</code>, <code>Factor.lean</code>, <code>Lemma9Full.lean</code> and <code>Amplify.lean</code> contain no <code>sorry</code>. Their theorems depend only on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. They machine-check <code>flip_weight</code>, <code>flip_semigroup</code> (<a href="#prop-flip">Proposition 2</a>); <code>rateFn_subadd</code>, <code>eig_supermult</code>, <code>qubit_rates</code> (<a href="#prop-super">Proposition 3</a>); <code>extend</code>, <code>flipStep_ne_zero</code>, <code>flips_support_subgroup</code>, <code>card_subgroup_pow_two</code>, <code>support_card_pow_two</code> (<a href="#prop-support">Proposition 4</a>); <code>dist_lower</code>, <code>gap_identity</code>, <code>gap_pos</code>, <code>hard_instance_far</code> (<a href="#lem-inst">Lemma 6</a>(ii,iii)); <code>lpn_embedding</code> (<a href="#thm-lpn">Theorem 11</a>); in <code>PLMarkov/Local.lean</code>, <code>near_identity_gap</code>, <code>near_identity_far</code>, <code>local_gap</code>, <code>symp_restrict</code>, <code>restrict_eq_imp_eq</code> (<a href="#sec-local">Section 7</a>), <code>witness_dist</code>, <code>log_sub_le</code>, <code>exp_neg_two_lip</code>, <code>barrier_ratio</code> (<a href="#sec-robust">Section 8</a>); and, in <code>PLMarkov/Ancilla.lean</code>, <code>log_one_add_lower</code>, <code>opt_threshold</code>, <code>tv_small</code>, <code>tv_contradiction</code> and <code>pauli_twirl_qubit</code> (<a href="#lem-round">Lemma 9</a> and <a href="#thm-kanc">Theorem 10</a>); in <code>Fourier.lean</code> and <code>Symplectic.lean</code>, <code>char_sum_zero</code>, <code>char_orth</code>, <code>rates_inversion</code>, <code>symp_nondeg</code>, <code>rates_inversion_qubits</code>, <code>nu_fourier</code>, <code>nu_rates_nonneg</code>, <code>spike_fourier</code> (Propositions <a href="#prop-flip">2</a> and <a href="#prop-sparse">14</a>, <a href="#lem-inst">Lemma 6</a>, and <a href="#thm-nearid">Theorem 13</a>), valid for all \(n\); and in <code>Bounds.lean</code>, <code>chi2_small</code>, <code>tv_from_chi2</code>, <code>nomem_tv</code> (Theorems <a href="#thm-ent">7</a> and <a href="#thm-nomem">8</a>); and in <code>Amplify.lean</code>, <code>second_order_scalar</code>, <code>second_order</code>, <code>abs_log_sub_le</code>, <code>concat_amplify</code> (<a href="#thm-amp">Theorem 15</a>(a,b)) and <code>corr_form</code> (<a href="#prop-triple">Proposition 16</a>(a)). <a href="#lem-round">Lemma 9</a> is machine-checked in full, for explicitly decomposed states and rank-one POVMs (<code>Twirl.lean</code>, <code>Lemma9.lean</code>, <code>Reduction.lean</code>, <code>Factor.lean</code>, <code>Lemma9Full.lean</code>; main theorem <code>lemma9_explicit</code>). Two things are not formalized. The probabilistic arguments (Hoeffding, \(\chi^2\), Le Cam, Jensen, Markov) are standard. The lower bounds imported from <span>[</span><a href="#ref-6">6</a><span>]</span> are cited, not reproved. Only the closing inequalities of the probabilistic arguments are machine-checked.</p>
+<p><strong>Code and data availability.</strong> The supplementary archive <code>markovian_pauli_noise_project.zip</code> is deposited on Zenodo together with this paper (<a href="https://doi.org/10.5281/zenodo.25162914">doi:10.5281/zenodo.25162914</a>). It contains the LaTeX source; the Lean 4 project <code>PLMarkov</code>, with build instructions and a map from files to theorems; every script cited in the text, with its stored output, including the near-identity checks (<code>amplify_check.py</code>, <code>nearid_lower.py</code>), the cross-resonance case study (<code>twirl_case.py</code>, <code>spam_corr.py</code>, <code>circuit_sim.py</code>), the tester and hiding simulations (<code>tester_sim.py</code>, <code>kancilla_check.py</code>, <code>hiding_fast.py</code>, <code>rigidity.py</code>) and <code>lemma9_matrix_check.py</code>; and the Qiskit kit <code>triple_test.py</code> with its Aer validation. Every script that uses randomness has a fixed seed. The same files are included as ancillary files of the arXiv version. This paper is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); the code and data are released under the MIT License.</p>
+<p><strong>Acknowledgments.</strong> The analysis, numerics and Lean formalization were developed with the assistance of Claude (Anthropic), an AI system. The author has reviewed the manuscript, checked the references, and compiled the Lean formalization, confirming that it builds and contains no <code>sorry</code>. The proofs have not yet been independently vetted by a human expert. The statements listed under “Formal verification” are machine-checked; the remaining arguments, including the probabilistic steps and the results imported from the literature, have been checked only by the author and the AI system. The author takes responsibility for the content.</p>
+<h2 id="references">References</h2>
+<ol>
+<li><div id="ref-1">
+
+</div>
+<p>E. van den Berg, Z. K. Minev, A. Kandala, K. Temme, Probabilistic error cancellation with sparse Pauli–Lindblad models on noisy quantum processors, <em>Nat. Phys.</em> <strong>19</strong>, 1116–1121 (2023).</p></li>
+<li><div id="ref-2">
+
+</div>
+<p>J. Kattemölle, B. Gulácsi, G. Burkard, Non-Markovianity induced by Pauli twirling, <em>npj Quantum Inf.</em> <strong>12</strong>, 138 (2026); arXiv:2602.08464.</p></li>
+<li><div id="ref-3">
+
+</div>
+<p>A. Seif, M. Malekakhlagh, S. Majumder, L. C. G. Govia, Single snapshot non-Markovianity of Pauli channels, arXiv:2602.13145 (2026).</p></li>
+<li><div id="ref-4">
+
+</div>
+<p>S. Chen, S. Zhou, A. Seif, L. Jiang, Quantum advantages for Pauli channel estimation, <em>Phys. Rev. A</em> <strong>105</strong>, 032435 (2022).</p></li>
+<li><div id="ref-5">
+
+</div>
+<p>S. Chen, J. Cotler, H.-Y. Huang, J. Li, Exponential separations between learning with and without quantum memory, in <em>2021 IEEE 62nd Annual Symposium on Foundations of Computer Science (FOCS)</em> (IEEE, 2022).</p></li>
+<li><div id="ref-6">
+
+</div>
+<p>S. Chen, W. Gong, Efficient Pauli channel estimation with logarithmic quantum memory, arXiv:2309.14326 (2023).</p></li>
+<li><div id="ref-7">
+
+</div>
+<p>S. Chen, C. Oh, S. Zhou, H.-Y. Huang, L. Jiang, Tight bounds on Pauli channel learning without entanglement, <em>Phys. Rev. Lett.</em> <strong>132</strong>, 180805 (2024); arXiv:2309.13461.</p></li>
+<li><div id="ref-8">
+
+</div>
+<p>M. Kim, C. Oh, On the fundamental resource for exponential advantage in quantum channel learning, <em>Nat. Commun.</em> <strong>17</strong>, 1822 (2026); arXiv:2507.11089.</p></li>
+<li><div id="ref-9">
+
+</div>
+<p>S. T. Flammia, J. J. Wallman, Efficient estimation of Pauli channels, <em>ACM Trans. Quantum Comput.</em> <strong>1</strong>, 1–32 (2020).</p></li>
+<li><div id="ref-10">
+
+</div>
+<p>S. Chen, Y. Liu, M. Otten, A. Seif, B. Fefferman, L. Jiang, The learnability of Pauli noise, <em>Nat. Commun.</em> <strong>14</strong>, 52 (2023).</p></li>
+<li><div id="ref-11">
+
+</div>
+<p>A. Erhard, J. J. Wallman, L. Postler, M. Meth, R. Stricker, E. A. Martinez, P. Schindler, T. Monz, J. Emerson, R. Blatt, Characterizing large-scale quantum computers via cycle benchmarking, <em>Nat. Commun.</em> <strong>10</strong>, 5347 (2019).</p></li>
+<li><div id="ref-12">
+
+</div>
+<p>M. Alekhnovich, More on average case vs approximation complexity, <em>Comput. Complex.</em> <strong>20</strong>, 755–786 (2011), doi:10.1007/s00037-011-0029-x; conference version in <em>FOCS</em> (2003).</p></li>
+<li><div id="ref-13">
+
+</div>
+<p>A. Blum, A. Kalai, H. Wasserman, Noise-tolerant learning, the parity problem, and the statistical query model, <em>J. ACM</em> <strong>50</strong>, 506–519 (2003).</p></li>
+<li><div id="ref-14">
+
+</div>
+<p>K. Pietrzak, Cryptography from learning parity with noise, in <em>SOFSEM 2012: Theory and Practice of Computer Science</em>, LNCS <strong>7147</strong> (Springer, 2012), pp. 99–114, doi:10.1007/978-3-642-27660-6_9.</p></li>
+</ol>
