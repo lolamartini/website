@@ -1,4 +1,4 @@
-// A populated board as 3D geometry, built from the same land patterns that drive manufacturing. Millimetres in, metres out.
+// A populated board as 3D geometry, built from the same land patterns that drive manufacturing. Millimeters in, meters out.
 import { Mesh, M4, earcut } from '../core/gl.js'; import { part, footprint, boardPads } from '../core/model.js'; import { outline } from '../eda/geom.js'; import { finish } from '../eda/paint.js';
 const TIN = ['#c9ccd0', 0.95, 0.35], BLK = ['#17181b', 0, 0.55], GOLD = ['#e6bd66', 1, 0.3];
 export function partMesh(m, c) {

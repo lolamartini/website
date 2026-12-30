@@ -1,4 +1,4 @@
-// A workshop to look at through a headset: a bench, a window, an eye chart and your own board floating above the bench. Metres, eye at the origin, looking down -z.
+// A workshop to look at through a headset: a bench, a window, an eye chart, and your own board floating above the bench. Meters, eye at the origin, looking down -z.
 import { Mesh, M4 } from '../core/gl.js';
 export function room() {
   const w = new Mesh(), f_ = new Mesh(), F = -1.25; let m = w; m.mat('#b08a5e', 0, 0.7); for (let i = -14; i < 14; i++) { const q = 200 + ((i * 7919) % 23); m.mat(`#${(150 + (i * 37 & 15)).toString(16)}${(112 + (i * 53 & 15)).toString(16)}${(74 + (i * 29 & 15)).toString(16)}`, 0, 0.65).box(i * 0.22 + 0.11, F - 0.02, -0.4, 0.216, 0.02, 6.2); }

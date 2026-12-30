@@ -31,7 +31,7 @@ function ink(g, b, D, list, C) {
   g.strokeStyle = C.blue; g.lineWidth = 0.11; g.lineCap = g.lineJoin = 'round'; for (const w of D.wires) { g.beginPath(); w.pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } g.fillStyle = C.blue; for (const [x, y] of D.dots) { g.beginPath(); g.arc(x, y, 0.2, 0, 7); g.fill(); }
   for (const c of list) drawSymbol(g, c, C); for (const q of D.power) drawPower(g, q, C); for (const q of D.flags) drawFlag(g, q, C);
 }
-/** Sheets as { title, svg, k } with k the size of one grid step in millimetres. */
+/** Sheets as { title, svg, k } with k the size of one grid step in millimeters. */
 export function schematicSheets(b, project = '', date = new Date()) {
   const used = new Map(); for (const c of b.comps) { const k = c.block || '·'; if (!used.has(k)) used.set(k, []); used.get(k).push(c); } const order = [...b.blocks.filter(k => used.has(k.id)), ...[...used.keys()].filter(k => !b.blocks.some(q => q.id === k)).map(id => ({ id, title: 'Other parts' }))];
   if (!order.length) return []; const pages = new Map(); order.forEach((k, i) => { for (const c of used.get(k.id)) for (const n of Object.values(c.nets || {})) if (n) { if (!pages.has(n)) pages.set(n, new Set()); pages.get(n).add(i + 2); } });

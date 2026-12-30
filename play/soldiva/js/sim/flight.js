@@ -1,4 +1,4 @@
-// Rigid-body flight: 500 Hz dynamics with motor lag, battery sag, gusts, heat and a cascaded controller. y is up, x is forward.
+// Rigid-body flight: 500 Hz dynamics with motor lag, battery sag, gusts, heat, and a cascaded controller. y is up, x is forward.
 import { airspeedFactor, buildVehicle, G0 } from './vehicle.js';
 export const MISSIONS = {
   survey: { name: 'Map a field', make: o => { const p = [], W = o.size || 120, h = o.alt || 40, s = Math.max(3, o.row || 24); let z = -W / 2, d = 1; while (z <= W / 2 + 1) { p.push([d > 0 ? -W / 2 : W / 2, h, z], [d > 0 ? W / 2 : -W / 2, h, z]); z += s; d = -d; } return p; } },

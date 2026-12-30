@@ -1,7 +1,7 @@
-// The frame of the AR glasses: oversized soft-square glasses drawn around the real boards, displays, waveguides and cell.
-// Millimetres. The origin is midway between the pupils, x to the wearer's right, y forwards, z up. Every shape is a straight prism, so the 3D view, the fit check and the CAD file share it.
+// The frame of the AR glasses: oversized soft-square glasses drawn around the real boards, displays, waveguides, and cell.
+// Millimeters. The origin is midway between the pupils, x to the wearer's right, y forward, z up. Every shape is a straight prism, so the 3D view, the fit check, and the CAD file share it.
 const rot = Math.PI / 180, FWD = [0, 1, 0], BACK = [-1, 0, 0]; // BACK as the first axis keeps z upright on parts drawn from the front
-/** name, main colour, second colour of the pattern, metal, how much pattern, lens colour */
+/** name, main color, second color of the pattern, metal, how much pattern, lens color */
 export const LOOKS = { tortoise: ['Tortoiseshell', '#6e3d16', '#150a06', '#d9b27c', 1, '#1f130c'], honey: ['Honey', '#d39a4e', '#6b3512', '#e3c283', 0.8, '#2b1a0e'], black: ['Black', '#141216', '#141216', '#d9b27c', 0, '#101014'], blush: ['Blush crystal', '#e9a9b0', '#d98f98', '#e2a184', 0.35, '#3a1f24'], lilac: ['Lilac crystal', '#b79be6', '#8f72c4', '#e6bd66', 0.35, '#251b36'] };
 export const lookOf = c => LOOKS[c.look] || LOOKS.tortoise;
 /** Lens tints: the share of outdoor light that gets through, and what it is for. */
@@ -9,10 +9,10 @@ export const TINTS = [[1, 'Clear', 'Indoors and at night'], [0.5, 'Light tint', 
 /** A closed smooth curve through the given points. */
 export function curve(P, n = 7) { const out = [], N = P.length; for (let i = 0; i < N; i++) { const [a, b, c, d] = [-1, 0, 1, 2].map(k => P[(i + k + N) % N]); for (let j = 0; j < n; j++) { const t = j / n; out.push([0, 1].map(k => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t))); } } return out; }
 export const areaOf = p => p.reduce((a, q, i) => { const r = p[(i + 1) % p.length]; return a + q[0] * r[1] - r[0] * q[1]; }, 0) / 2;
-/** Move an outline inwards by d (outwards when negative). For gentle curves only. */
+/** Move an outline inward by d (outward when negative). For gentle curves only. */
 export function inset(p, d) { const s = Math.sign(areaOf(p)), N = p.length; return p.map((q, i) => { const a = p[(i + N - 1) % N], b = p[(i + 1) % N], u = [q[0] - a[0], q[1] - a[1]], v = [b[0] - q[0], b[1] - q[1]], lu = Math.hypot(...u) || 1, lv = Math.hypot(...v) || 1, n1 = [-u[1] / lu, u[0] / lu], n2 = [-v[1] / lv, v[0] / lv], m = [n1[0] + n2[0], n1[1] + n2[1]], k = Math.max(0.5, (m[0] * m[0] + m[1] * m[1]) / 2); return [q[0] + s * m[0] / k * d, q[1] + s * m[1] / k * d]; }); }
 const box = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], path = pts => ({ path: (areaOf(pts) < 0 ? [...pts].reverse() : pts).map(p => ({ p })) }), mirror = p => p.map(([x, y]) => [-x, y]).reverse();
-/** Sizes shared by the frame, the cable and the CAD layout. */
+/** Sizes shared by the frame, the cable, and the CAD layout. */
 export function dims(c, l) {
   const y0 = c.relief, X = c.ipd / 2 + l.D / 2 + 14, len = c.custom?.track || l.trk, r = (c.custom?.od || 5) / 2 + 0.6, px = c.ipd / 2 + l.D / 2 + 7 - r - 1, pz = l.D / 2 - r - 1, a = 5 * rot, hinge = y0 - 10, n = c.wh > 0 ? c.wh / 0.00045 / (6 * 14) : 0;
   const side = s => { const x = [-s * Math.sin(a), Math.cos(a), 0], z = [Math.cos(a), s * Math.sin(a), 0], o = [s * X, hinge, 0]; return { o, x, z, at: (u, v, w) => [0, 1, 2].map(k => o[k] + x[k] * u + z[k] * w + (k === 2 ? v : 0)) }; };

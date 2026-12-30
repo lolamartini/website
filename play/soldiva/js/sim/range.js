@@ -10,6 +10,6 @@ export function reach(e, wind = 0) {
 }
 /** Typical figures for hobby links. Sensitivity is for the usual long-range setting of each. Local law may allow less power. */
 export const LINKS = { elrs24: { name: 'Control, 2.4 GHz LoRa, 100 mW', mhz: 2440, dbm: 20, sens: -105, gain: 2 }, elrs900: { name: 'Control, 900 MHz LoRa, 100 mW', mhz: 915, dbm: 20, sens: -112, gain: 1.5 }, tele: { name: 'Telemetry, 900 MHz, 100 mW', mhz: 915, dbm: 20, sens: -103, gain: 2 }, video: { name: 'Digital video, 5.8 GHz, 500 mW', mhz: 5800, dbm: 27, sens: -92, gain: 2 }, wifi: { name: 'Wi-Fi video, 2.4 GHz, 100 mW', mhz: 2440, dbm: 20, sens: -88, gain: 2 } };
-/** Received power over flat ground: the direct ray plus one reflection, using the envelope beyond the last null. Metres in, dBm out. */
+/** Received power over flat ground: the direct ray plus one reflection, using the envelope beyond the last null. Meters in, dBm out. */
 export function received(l, d, h1 = 1.5, h2 = 40) { const lam = 299.79 / l.mhz, fspl = 20 * Math.log10(4 * Math.PI * d / lam), ground = 40 * Math.log10(d) - 20 * Math.log10(h1 * h2); return l.dbm + 2 * l.gain - Math.max(fspl, ground); }
 export function linkRange(l, alt = 40, fade = 12, body = 3) { const need = l.sens + fade + body; let a = 1, b = 3.6e3 * (Math.sqrt(1.5) + Math.sqrt(alt)) * 1.15; if (received(l, b, 1.5, alt) > need) return { d: b, by: 'horizon' }; for (let i = 0; i < 40; i++) { const c = Math.sqrt(a * b); received(l, c, 1.5, alt) > need ? a = c : b = c; } return { d: a, by: 'signal' }; }

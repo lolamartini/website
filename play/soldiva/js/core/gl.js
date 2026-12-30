@@ -1,4 +1,4 @@
-// Small WebGL2 renderer: merged vertex-coloured meshes, metal/roughness shading, soft shadows, studio reflections, heat overlay.
+// Small WebGL2 renderer: merged vertex-colored meshes, metal/roughness shading, soft shadows, studio reflections, heat overlay.
 export const M4 = {
   id: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
   mul: (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; },
@@ -21,7 +21,7 @@ export class Mesh {
   push(m) { this.st.push(this.m); this.m = M4.mul(this.m, m); return this; } pop() { this.m = this.st.pop(); return this; }
   vert(p, n, uv = [0, 0]) { const m = this.m, q = M4.pt(m, p), a = [m[0] * n[0] + m[4] * n[1] + m[8] * n[2], m[1] * n[0] + m[5] * n[1] + m[9] * n[2], m[2] * n[0] + m[6] * n[1] + m[10] * n[2]], l = Math.hypot(...a) || 1; this.v.push(q[0], q[1], q[2], a[0] / l, a[1] / l, a[2] / l, ...this.c, uv[0], uv[1]); return this.v.length / 13 - 1; }
   quad(a, b, c, d, n) { n ||= nrm(crs(sub(b, a), sub(d, a))); const i = [this.vert(a, n), this.vert(b, n), this.vert(c, n), this.vert(d, n)]; this.i.push(i[0], i[1], i[2], i[0], i[2], i[3]); return this; }
-  box(x, y, z, w, h, d, bev = 0) { // centred in x,z; y is the base
+  box(x, y, z, w, h, d, bev = 0) { // centered in x,z; y is the base
     const X = w / 2, Z = d / 2, Y = y + h, b = Math.min(bev, w / 3, d / 3, h / 2); const P = (sx, yy, sz, i) => [x + sx * (X - i), yy, z + sz * (Z - i)];
     this.quad(P(-1, Y, 1, b), P(1, Y, 1, b), P(1, Y, -1, b), P(-1, Y, -1, b), [0, 1, 0]).quad(P(-1, y, -1, 0), P(1, y, -1, 0), P(1, y, 1, 0), P(-1, y, 1, 0), [0, -1, 0]); const s = Y - b;
     for (const [a, c] of [[[-1, 1], [1, 1]], [[1, 1], [1, -1]], [[1, -1], [-1, -1]], [[-1, -1], [-1, 1]]]) { this.quad(P(a[0], y, a[1], 0), P(c[0], y, c[1], 0), P(c[0], s, c[1], 0), P(a[0], s, a[1], 0)); if (b) this.quad(P(a[0], s, a[1], 0), P(c[0], s, c[1], 0), P(c[0], Y, c[1], b), P(a[0], Y, a[1], b)); } return this;
@@ -83,7 +83,7 @@ export class Renderer {
     const seq = [...items.filter(i => (i.alpha ?? 1) >= 1), ...items.filter(i => (i.alpha ?? 1) < 1)]; for (const it of seq) { const a = it.alpha ?? 1; g.depthMask(a >= 1); g.blendFuncSeparate(g.SRC_ALPHA, it.add ? g.ONE : g.ONE_MINUS_SRC_ALPHA, g.ONE, g.ONE_MINUS_SRC_ALPHA); g.uniformMatrix4fv(u.md, false, it.m || M4.id()); g.uniform3fv(u.tint, it.tint || [1, 1, 1]); g.uniform1f(u.alpha, a); g.uniform1f(u.rim, it.rim || 0); g.uniform1f(u.glow, it.glow || 0); g.uniform1f(u.lum, it.lum || 0); g.uniform1f(u.pat, it.pat || 0); g.uniform3fv(u.pat2, it.pat2 || [0, 0, 0]); g.uniform3fv(u.patO, it.patO || [0, 0, 0]); g.uniform1f(u.useTex, it.tex ? 1 : 0); g.uniform1f(u.useHeat, o.heat && !it.noHeat ? 1 : 0); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, it.tex || this.white); g.activeTexture(g.TEXTURE2); g.bindTexture(g.TEXTURE_2D, it.mtex || this.white); g.bindVertexArray(it.buf.vao); g.drawElements(g.TRIANGLES, it.buf.n, g.UNSIGNED_INT, 0); } g.depthMask(true); g.bindVertexArray(null);
   }
 }
-/** Orbit camera with inertia-free mouse, wheel and touch control. */
+/** Orbit camera with inertia-free mouse, wheel, and touch control. */
 export class Orbit {
   constructor(cv, o = {}) {
     Object.assign(this, { at: [0, 0, 0], dist: 1, yaw: 0.7, pitch: 0.5, fov: 0.6, min: 0.01, max: 100, cv, dirty: true }, o); const pts = new Map(); let moved = 0, gap = 0; const slide = (dx, dy) => { const k = this.dist * this.fov / cv.clientHeight, v = this.view(), r = [v[0], v[4], v[8]], u = [v[1], v[5], v[9]]; this.at = this.at.map((c, i) => c - r[i] * dx * k + u[i] * dy * k); };
@@ -94,7 +94,7 @@ export class Orbit {
   }
   get eye() { const c = Math.cos(this.pitch); return [this.at[0] + this.dist * c * Math.sin(this.yaw), this.at[1] + this.dist * Math.sin(this.pitch), this.at[2] + this.dist * c * Math.cos(this.yaw)]; }
   view() { return M4.look(this.eye, this.at); }
-  /** In a narrow window the view opens upwards, so what fits across a wide one still fits. */
+  /** In a narrow window the view opens upward, so what fits across a wide one still fits. */
   cam(aspect) { const fov = aspect < 1.25 ? 2 * Math.atan(Math.tan(this.fov / 2) * 1.25 / aspect) : this.fov; return { eye: this.eye, at: this.at, view: this.view(), proj: M4.persp(fov, aspect, this.dist * 0.02, this.dist * 60) }; }
   ray(e, aspect) { const r = this.cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2, c = this.cam(aspect), i = M4.inv(M4.mul(c.proj, c.view)), a = M4.pt(i, [x, y, -1]), b = M4.pt(i, [x, y, 1]); return { o: a.slice(0, 3), d: nrm(sub(b, a)) }; }
   project(p, aspect) { const c = this.cam(aspect), q = M4.pt(M4.mul(c.proj, c.view), p); return q[3] < 0 ? null : [(q[0] * 0.5 + 0.5) * this.cv.clientWidth, (0.5 - q[1] * 0.5) * this.cv.clientHeight, q[3]]; }

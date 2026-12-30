@@ -1,4 +1,4 @@
-// Board heat: copper-aware in-plane conduction, convection and radiation from both faces, component heat under its own footprint.
+// Board heat: copper-aware in-plane conduction, convection, and radiation from both faces, component heat under its own footprint.
 import { copperGrid, cuThickness, cg } from './copper.js';
 import { courtyard, part } from '../core/model.js';
 const KCU = 390, KFR = 0.8, CCU = 3.45e6, CFR = 1.85e6 * 1.0;

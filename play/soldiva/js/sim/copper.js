@@ -1,4 +1,4 @@
-// Direct-current flow through the real copper of a net: pours, tracks and vias on every layer, solved by conjugate gradients.
+// Direct-current flow through the real copper of a net: pours, tracks, and vias on every layer, solved by conjugate gradients.
 import { boardPads, cuLayers, DEFAULT_RULES } from '../core/model.js';
 import { padShape, ptShape, bbox, trackShape, viaShape } from '../eda/geom.js';
 const RHO = 1.72e-5, ALPHA = 0.00393; // ohm·mm at 20 °C

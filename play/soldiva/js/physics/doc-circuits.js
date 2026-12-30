@@ -39,7 +39,7 @@ After one time constant $\tau = RC$ it has covered 63% of the way, after three 9
 
 ### Where the app uses it
 
-The schematic’s explanations, the battery gauge bench and the LED currents in the power tree all use these formulas with your part values.`,
+The schematic’s explanations, the battery gauge bench, and the LED currents in the power tree all use these formulas with your part values.`,
 
 circuits: r`
 Each part is a rule that links its current to its voltage. The simulator uses the following rules.
@@ -62,7 +62,7 @@ This peaks at $V_{DS} = V_{GS} - V_{th}$. Beyond that the channel pinches off an
 
 $$ I_D = \frac{k_p}{2} (V_{GS} - V_{th})^2 (1 + \lambda V_{DS}) $$
 
-For small $V_{DS}$ the first formula is a resistor, $R_{DS} = 1 / (k_p (V_{GS} - V_{th}))$. The app runs that backwards: it takes the on-resistance at 10 V from the datasheet and gets $k_p$ from it. The three capacitances between gate, drain and source also come from the datasheet, as fixed values. A real MOSFET’s capacitances shrink as its voltage rises, so real edges have a different shape near the ends.
+For small $V_{DS}$ the first formula is a resistor, $R_{DS} = 1 / (k_p (V_{GS} - V_{th}))$. The app runs that backwards: it takes the on-resistance at 10 V from the datasheet and gets $k_p$ from it. The three capacitances between gate, drain, and source also come from the datasheet, as fixed values. A real MOSFET’s capacitances shrink as its voltage rises, so real edges have a different shape near the ends.
 
 ### Bipolar transistor
 
@@ -115,7 +115,7 @@ The circuit is first settled and every part replaced by its tangent there. Then 
 
 ### Other large systems
 
-Copper and heat give up to hundreds of thousands of equations with a symmetric positive matrix. Those are solved by conjugate gradients, which walks towards the lowest point of $\frac{1}{2} x^T A x - b^T x$ without ever retracing a direction. Its lowest point is the solution.`,
+Copper and heat give up to hundreds of thousands of equations with a symmetric positive matrix. Those are solved by conjugate gradients, which walks toward the lowest point of $\frac{1}{2} x^T A x - b^T x$ without ever retracing a direction. Its lowest point is the solution.`,
 
 ringing: r`
 Plug a charged battery into a board and the voltage can swing to nearly twice the battery’s. The lead is an inductor, the ceramic capacitors have almost no resistance, and energy sloshes between them.
@@ -144,8 +144,8 @@ The natural resistance of the circuit is $Z = \sqrt{L/C}$. A resistance of about
 
 ### Numbers used
 
-- Battery leads: 0.42 µH per metre for each of the two wires. A round-wire estimate gives 0.4 to 0.6 µH, depending on spacing.
-- USB cable: 0.55 µH and 0.14 Ω per metre, plus 0.05 Ω of contacts.
+- Battery leads: 0.42 µH per meter for each of the two wires. A round-wire estimate gives 0.4 to 0.6 µH, depending on spacing.
+- USB cable: 0.55 µH and 0.14 Ω per meter, plus 0.05 Ω of contacts.
 - The battery’s own resistance comes from the [[battery|battery model]], and capacitors shrink with voltage as in [[circuits|how each part behaves]]. Shrinking makes the spike higher, so leaving it out would be too hopeful.`,
 
 power: r`
@@ -211,7 +211,7 @@ Each $1/s$ delays by 90°, so two of them use up the whole 180°. The resistor g
 
 ### What the app does
 
-It does not use the short formula. It builds the averaged converter as a circuit, with the capacitors reduced by voltage, a small test signal injected into the feedback path and the ratio of the two sides measured at each frequency. This is how a network analyser does it.
+It does not use the short formula. It builds the averaged converter as a circuit, with the capacitors reduced by voltage, a small test signal injected into the feedback path and the ratio of the two sides measured at each frequency. This is how a network analyzer does it.
 
 **Left out:** averaging hides everything near the switching frequency, such as the sampling delay and subharmonic oscillation above 50% duty. Trust it up to about an eighth of the switching frequency, which is why the app flags a crossover above that.`,
 

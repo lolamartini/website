@@ -1,4 +1,4 @@
-// Land patterns, in millimetres, y pointing down, pin 1 top-left, numbered counter-clockwise from above.
+// Land patterns, in millimeters, y pointing down, pin 1 top-left, numbered counter-clockwise from above.
 // pad: {n, x, y, w, h, s:'rect'|'round'|'rr', d:[dw,dh] for plated holes, np:true for unplated, rot}
 const cache = new Map();
 const P = (n, x, y, w, h, s = 'rr', extra) => ({ n: String(n), x, y, w, h, s, ...extra });
@@ -43,7 +43,7 @@ const GEN = {
     const pads = []; for (let i = 0; i < 4; i++) pads.push(P(i + 1, -1.1625, -0.75 + i * 0.5, 0.625, 0.35)); for (let i = 0; i < 3; i++) pads.push(P(5 + i, -0.5 + i * 0.5, 0.9125, 0.35, 0.625));
     for (let i = 0; i < 4; i++) pads.push(P(8 + i, 1.1625, 0.75 - i * 0.5, 0.625, 0.35)); for (let i = 0; i < 3; i++) pads.push(P(12 + i, 0.5 - i * 0.5, -0.9125, 0.35, 0.625));
     return { pads, body: { kind: 'lga', l: 3.0, w: 2.5, h: 0.91 }, cy: [3.5, 3.0], pin1: true }; },
-  LGA10: () => ({ // BMP388, 2.0 x 2.0 mm. Pin 1 is on the top row, right of centre (Bosch drawing).
+  LGA10: () => ({ // BMP388, 2.0 x 2.0 mm. Pin 1 is on the top row, right of center (Bosch drawing).
     pads: [P(1, 0.25, -0.7625, 0.25, 0.275), P(2, -0.25, -0.7625, 0.25, 0.275), P(3, -0.7625, -0.5, 0.275, 0.25), P(4, -0.7625, 0, 0.275, 0.25), P(5, -0.7625, 0.5, 0.275, 0.25), P(6, -0.25, 0.7625, 0.25, 0.275), P(7, 0.25, 0.7625, 0.25, 0.275), P(8, 0.7625, 0.5, 0.275, 0.25), P(9, 0.7625, 0, 0.275, 0.25), P(10, 0.7625, -0.5, 0.275, 0.25)],
     body: { kind: 'baro', l: 2, w: 2, h: 0.75 }, cy: [2.5, 2.5], pin1: true }),
   PDFN56: () => { // TI Q5B recommended land
@@ -52,7 +52,7 @@ const GEN = {
     const f = quad(16, 0.5, 2.8, 0.24, 0.6, 3, 1); f.pads.push(P(17, 0, 0, 1.68, 1.68, 'rr')); f.body.kind = 'lga'; f.cy = [3.7, 3.7]; return f; },
   USON6: () => { // TI DNP0006A, 2 x 2 mm light sensor with a clear lid (drawing 4221434/C)
     const f = dual(6, 0.65, 1.9, 0.25, 0.5, 2, 2, 0.65, 'baro'); f.pads.push(P(7, 0, 0, 0.65, 1.35)); f.cy = [2.7, 2.5]; return f; },
-  ESPMINI: () => { // Espressif ESP32-S3-MINI-1, 15.4 x 20.5 mm (datasheet v1.7, figure 11-1). The antenna end, towards the top, hangs over the board edge.
+  ESPMINI: () => { // Espressif ESP32-S3-MINI-1, 15.4 x 20.5 mm (datasheet v1.7, figure 11-1). The antenna end, toward the top, hangs over the board edge.
     const pads = [], o = i => -5.95 + i * 0.85; for (let i = 0; i < 15; i++) pads.push(P(i + 1, -7, o(i), 0.8, 0.4)); for (let i = 0; i < 15; i++) pads.push(P(16 + i, o(i), 7, 0.4, 0.8)); for (let i = 0; i < 15; i++) pads.push(P(31 + i, 7, -o(i), 0.8, 0.4)); for (let i = 0; i < 15; i++) pads.push(P(46 + i, -o(i), -7, 0.4, 0.8));
     for (const x of [-1.65, 0, 1.65]) for (const y of [-1.65, 0, 1.65]) pads.push(P(61, x, y, 1.2, 1.2)); [[-7, -7], [-7, 7], [7, 7], [7, -7]].forEach(([x, y], i) => pads.push(P(62 + i, x, y, 0.8, 0.8)));
     return { pads, body: { kind: 'module', l: 15.4, w: 20.5, h: 2.4, oy: -2.55 }, cy: [15.8, 20.9], pin1: true }; },

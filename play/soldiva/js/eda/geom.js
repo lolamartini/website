@@ -1,4 +1,4 @@
-// Every copper shape is a convex core (point, segment or polygon) swept by a radius, so one distance routine serves all.
+// Every copper shape is a convex core (point, segment, or polygon) swept by a radius, so one distance routine serves all.
 export function ptSeg(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy; let t = l > 0 ? ((px - ax) * dx + (py - ay) * dy) / l : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; return Math.hypot(px - ax - t * dx, py - ay - t * dy); }
 const cross = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
 export function segSeg(a, b, c, d) {
@@ -27,7 +27,7 @@ export function padShape(p) {
 }
 export const trackShape = t => ({ c: [[t.x1, t.y1], [t.x2, t.y2]], r: t.w / 2 });
 export const viaShape = v => ({ c: [[v.x, v.y]], r: v.d / 2 });
-/** Board outline as a polygon: rounded rectangle centred on the origin, or a supplied polygon. */
+/** Board outline as a polygon: rounded rectangle centered on the origin, or a supplied polygon. */
 export function outline(b, inset = 0) {
   if (b.poly) return b.poly; const w = b.w / 2 - inset, h = b.h / 2 - inset, r = Math.max(0.01, (b.r || 0) - inset), o = [];
   for (const [cx, cy, a0] of [[w - r, -h + r, -90], [w - r, h - r, 0], [-w + r, h - r, 90], [-w + r, -h + r, 180]]) for (let i = 0; i <= 8; i++) { const a = (a0 + i * 11.25) * Math.PI / 180; o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return o;

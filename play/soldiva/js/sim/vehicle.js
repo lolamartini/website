@@ -1,4 +1,4 @@
-// Vehicle physics shared by sizing, the live scoreboard and the flight simulator.
+// Vehicle physics shared by sizing, the live scoreboard, and the flight simulator.
 export const G0 = 9.80665, RHO0 = 1.225;
 /** Static propeller coefficients from geometry fitted to 28 propellers measured by the University of Illinois (physics/data.js). A real one is typically within 13% in thrust and 20% in power. */
 export function prop(dIn, pIn, blades = 2) { const D = dIn * 0.0254, pd = pIn / dIn, k = blades / 2, Ct = (0.072 + 0.08 * pd) * k ** 0.75, Cp = (0.002 + 0.09 * pd) * k ** 1.05; return { dIn, pIn, blades, D, Ct, Cp, mass: 0.00042 * dIn ** 2.05 * k ** 0.8 * 0.36, J: 0 }; }
@@ -24,7 +24,7 @@ export function topSpeed(q, full) {
 }
 /** Highest thrust per motor once the battery sags under all of them together. */
 export function peak(q, soc = 0.6) { let a = 0, b = maxThrust(q.M, q.P, q.B.ocv(soc), q.esc, q.rho), out = null; const at = T => { let V = q.B.ocv(soc), d; for (let i = 0; i < 12; i++) { d = driveFor(T, q.M, q.P, V, q.esc, q.rho); V = 0.5 * V + 0.5 * (q.B.ocv(soc) - (d.ibat * q.F.n + q.aux / V) * q.B.r); if (!(V > 1)) return null; } const I = d.ibat * q.F.n + q.aux / V; return V < q.B.vmin * 0.92 || d.duty > 0.97 || I > q.B.imax ? null : { ...d, V, Ipack: I, T }; }; for (let i = 0; i < 26; i++) { const c = (a + b) / 2, r = at(c); if (r) { a = c; out = r; } else b = c; } return out || { ...driveFor(0.01, q.M, q.P, q.B.ocv(soc), q.esc), T: 0.01, V: q.B.ocv(soc), Ipack: 0 }; }
-/** Carbon-fibre airframe sized from the propeller and arm loads. */
+/** Carbon-fiber airframe sized from the propeller and arm loads. */
 /** Motor radius that keeps the blades clear of each other and of the standoffs. */
 function armReach(n, D, gap, [sx, sy]) {
   let R = (D + gap) / (2 * Math.sin(Math.PI / n)); const need = D / 2 + 0.0026 + 0.004, tight = r => { for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * 2 * Math.PI, x = Math.abs(r * Math.cos(a)), y = Math.abs(r * Math.sin(a)); if (Math.hypot(x - sx, y - sy) < need) return true; } return false; }; while (R < 1 && tight(R)) R += 0.0005; return R;

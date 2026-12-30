@@ -1,7 +1,7 @@
 [
  {
   "name": "overview",
-  "description": "The open project: its boards, headline figures, optics and open problems. Call this first.",
+  "description": "The open project: its boards, headline figures, optics, and open problems. Call this first.",
   "inputSchema": {
    "type": "object",
    "properties": {},
@@ -65,7 +65,7 @@
     },
     "name": {
      "type": "string",
-     "description": "Letters, numbers, spaces, dots, dashes and underscores"
+     "description": "Letters, numbers, spaces, dots, dashes, and underscores"
     }
    },
    "required": [
@@ -164,7 +164,7 @@
  },
  {
   "name": "read_board",
-  "description": "Parts of a board with their value, position and what each pin connects to. Limit it to some parts or one net on large boards.",
+  "description": "Parts of a board with their value, position, and what each pin connects to. Limit it to some parts or one net on large boards.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -192,7 +192,7 @@
  },
  {
   "name": "find_parts",
-  "description": "Search the parts library. Returns ids, pins, land pattern and typical price.",
+  "description": "Search the parts library. Returns ids, pins, land pattern, and typical price.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -213,7 +213,7 @@
  },
  {
   "name": "edit_schematic",
-  "description": "Change a circuit. All changes are made together as one undo step, or none if one is wrong. op add: part, value, nets {pin: net}, optional ref and near (put it by this part). op remove: ref. op connect: ref, pin, net (null disconnects). op value: ref, value. op rename_net: from, to. Call place_and_route afterwards.",
+  "description": "Change a circuit. All changes are made together as one undo step, or none if one is wrong. op add: part, value, nets {pin: net}, optional ref and near (put it by this part). op remove: ref. op connect: ref, pin, net (null disconnects). op value: ref, value. op rename_net: from, to. Call place_and_route afterward.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -291,7 +291,7 @@
  },
  {
   "name": "get_parameters",
-  "description": "The settings of the headset, aircraft (vehicle), mission, levitator or a board, with the choices for those that take one of a list.",
+  "description": "The settings of the headset, aircraft (vehicle), mission, levitator, or a board, with the choices for those that take one of a list.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -322,7 +322,7 @@
  },
  {
   "name": "set_parameters",
-  "description": "Change settings and see what it does to weight, battery life, field of view and the rest. Use names from get_parameters, with dots for nested ones. With try_only nothing is changed.",
+  "description": "Change settings and see what it does to weight, battery life, field of view, and the rest. Use names from get_parameters, with dots for nested ones. With try_only nothing is changed.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -392,7 +392,7 @@
  },
  {
   "name": "move_parts",
-  "description": "Put parts at exact places on a board, turn them or change side. Millimetres from the board centre, y pointing down. All moves are one undo step. Tracks do not follow: call place_and_route with place none afterwards.",
+  "description": "Put parts at exact places on a board, turn them, or change side. Millimeters from the board center, y pointing down. All moves are one undo step. Tracks do not follow: call place_and_route with place none afterward.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -411,11 +411,11 @@
        },
        "x": {
         "type": "number",
-        "description": "mm from the centre, right is positive"
+        "description": "mm from the center, right is positive"
        },
        "y": {
         "type": "number",
-        "description": "mm from the centre, down is positive"
+        "description": "mm from the center, down is positive"
        },
        "rot": {
         "type": "number",
@@ -457,7 +457,7 @@
  },
  {
   "name": "read_copper",
-  "description": "The pads, tracks, vias and poured layers of one net, with coordinates. Use it before edit_copper.",
+  "description": "The pads, tracks, vias, and poured layers of one net, with coordinates. Use it before edit_copper.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -576,7 +576,7 @@
  },
  {
   "name": "list_circuits",
-  "description": "Ready-made circuits that can be added to a board: USB-C, chargers, supplies, processors, sensors, motor drivers and more.",
+  "description": "Ready-made circuits that can be added to a board: USB-C, chargers, supplies, processors, sensors, motor drivers, and more.",
   "inputSchema": {
    "type": "object",
    "properties": {},
@@ -589,7 +589,7 @@
  },
  {
   "name": "add_circuit",
-  "description": "Add a ready-made circuit to a board. Supplies join by name and other nets get fresh names if needed. Call place_and_route afterwards.",
+  "description": "Add a ready-made circuit to a board. Supplies join by name and other nets get fresh names if needed. Call place_and_route afterward.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -686,7 +686,7 @@
  },
  {
   "name": "simulate",
-  "description": "Simulate any circuit from a SPICE netlist, separate from the open project. Knows R, C, L, K, V, I, D, M, Q, S, E, G and B with .param, .model, .tran, .ac, .ic and .probe. Node 0 is ground.",
+  "description": "Simulate any circuit from a SPICE netlist, separate from the open project. Knows R, C, L, K, V, I, D, M, Q, S, E, G, and B with .param, .model, .tran, .ac, .ic and .probe. Node 0 is ground.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -774,7 +774,7 @@
  },
  {
   "name": "fly_mission",
-  "description": "Fly the drone's mission in simulation: landed or crashed, battery left, highest current, speed and temperatures, and how far it can go and stay in radio range. Change the mission or its wind with set_parameters of mission.",
+  "description": "Fly the drone's mission in simulation: landed or crashed, battery left, highest current, speed, and temperatures, and how far it can go and stay in radio range. Change the mission or its wind with set_parameters of mission.",
   "inputSchema": {
    "type": "object",
    "properties": {},
@@ -854,7 +854,7 @@
  },
  {
   "name": "run_bench",
-  "description": "Simulate the circuits on a board: supply impedance, USB plug-in, fast signals and so on. Returns each measurement and whether it passes.",
+  "description": "Simulate the circuits on a board: supply impedance, USB plug-in, fast signals, and so on. Returns each measurement and whether it passes.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -957,7 +957,7 @@
  },
  {
   "name": "optics_polartrace",
-  "description": "Send the current lens to PolarTrace on this computer. do 'evaluate' returns its figures. do 'improve' optimises the curves and gaps and returns before and after; keep true also fits the result here.",
+  "description": "Send the current lens to PolarTrace on this computer. do 'evaluate' returns its figures. do 'improve' optimizes the curves and gaps and returns before and after; keep true also fits the result here.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -1004,7 +1004,7 @@
  },
  {
   "name": "export_package",
-  "description": "Write the full manufacturing package (Gerbers, drills, parts and placement lists, KiCad, STEP, firmware header, lens) and return where it is saved. Nothing is ordered or uploaded.",
+  "description": "Write the full manufacturing package (Gerbers, drills, parts, and placement lists, KiCad, STEP, firmware header, lens) and return where it is saved. Nothing is ordered or uploaded.",
   "inputSchema": {
    "type": "object",
    "properties": {},

@@ -1,11 +1,11 @@
 // Wisp, a levitator: two round plates face each other and hold small beads in the air between them with 40 kHz sound.
-// Base: 37 transducers, processor, USB-C and power. Crown: 37 more, hung upside down above it. A 16-way flat cable and two wires join them.
+// Base: 37 transducers, processor, USB-C, and power. Crown: 37 more, hung upside down above it. A 16-way flat cable and two wires join them.
 import { honeycomb, rowsFirst } from '../sim/levitate.js';
 const STACK = () => [{ t: 'mask', h: 0.015, er: 3.8 }, { t: 'cu', n: 'F', h: 0.035 }, { t: 'pre', h: 0.21, er: 4.4 }, { t: 'cu', n: 'In1', h: 0.0152 }, { t: 'core', h: 1.065, er: 4.6 }, { t: 'cu', n: 'In2', h: 0.0152 }, { t: 'pre', h: 0.21, er: 4.4 }, { t: 'cu', n: 'B', h: 0.035 }, { t: 'mask', h: 0.015, er: 3.8 }];
 export const PLATE = 110, POST = 48.6, POSTS = [90, 210, 330].map(a => [POST * Math.cos(a * Math.PI / 180), POST * Math.sin(a * Math.PI / 180)]), N = 37, PITCH_MM = 10.3;
 /** The flat cable, contact 1 first on the base. The cable is an ordinary one with its contacts on the same face at both ends, and the crown hangs upside down, so contact 1 meets contact 16. */
 export const FLAT = ['GND', '+3V3', 'GND', 'CLK_UP', 'GND', 'LATCH', 'GND', 'DATA5', 'DATA6', 'DATA7', 'DATA8', 'DATA9', 'GND', 'ARM', 'GLOW', 'GND'];
-/** Transducer centres in millimetres, row by row from the top, left to right. */
+/** Transducer centers in millimeters, row by row from the top, left to right. */
 export const CANS = honeycomb(3, PITCH_MM).map(([x, z]) => [+x.toFixed(3), +z.toFixed(3)]).sort(rowsFirst(0.1));
 /** Which driver half and register bit serves which transducer: [transducer or null, transducer or null] for each driver chip. */
 export const PAIRS = (() => { const rows = []; CANS.forEach(([, y], i) => { const r = rows.at(-1); if (r && Math.abs(CANS[r[0]][1] - y) < 0.1) r.push(i); else rows.push([i]); }); return rows.flatMap(r => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([r[i], r[i + 1] ?? null]); return o; }); })();
@@ -25,7 +25,7 @@ function array({ block, add, N, C }, data, clk) {
       [a, b].forEach((t, j) => { if (t != null) add('LS' + (t + 1), 'MA40S4S', '', 45 + j * 5, y, 0, N('T' + (t + 1), 'GND'), { x: CANS[t][0], y: CANS[t][1], rot: 0, side: 'F' }); }); });
   }
 }
-/** Posts, lamps and marks, the same on both plates. */
+/** Posts, lamps, and marks, the same on both plates. */
 function ring({ block, add, N, R }, x0, m = 1) {
   block('glow', 'Glow', x0, 0, 40, 16, 'Six amber lamps around the array light the beads from below and above'); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, x = 41 * Math.cos(a), y = 41 * Math.sin(a); add('D' + (11 + i), 'LED', 'amber', 4 + i * 4, 10, 0, { A: 'LAMP' + (i + 1), K: 'GLOW_N' }, { x: +x.toFixed(2), y: +y.toFixed(2), rot: [90, 0, 0, 90, 0, 0][i], side: 'F' }); R('R' + (11 + i), '330R', '+3V3', 'LAMP' + (i + 1), 4 + i * 4, 5, `D${11 + i}:2`); }
   add('Q1', 'AO3400A', '', 32, 8, 0, { G: 'GLOW', S: 'GND', D: 'GLOW_N' }, { near: 'J2:2' }); R('R17', '10k', 'GLOW', 'GND', 28, 12, 'Q1:1'); R('R18', '10k', 'ARM', 'GND', 36, 12, 'U3:10');
@@ -35,7 +35,7 @@ const flex = nets => { const o = { MP: 'GND' }; nets.forEach((n, i) => { o[Strin
 const make = (id, name, s, o) => { for (const c of s.comps) if (c.x != null) c.lock = true; return { id, name, w: PLATE, h: PLATE, r: PLATE / 2, poly: circle.map(p => [...p]), blocks: s.blocks, comps: s.comps, tracks: [], vias: [], qty: 1, planes: { In1: 'GND', In2: '+12V' }, rules: { track: 0.15, clear: 0.15, via: 0.55, drill: 0.25, edge: 0.4, annular: 0.13, hole: 0.25 }, classes: [{ match: '^(BUCK_SW|\\+5V|V5|VIN12)$', w: 0.6 }, { match: '^(\\+3V3|VBUS)$', w: 0.35 }, { match: '^T\\d+$', w: 0.25 }], zones: [{ net: 'GND', layer: 'F', pour: true }, { net: 'GND', layer: 'In1', pour: true }, { net: '+12V', layer: 'In2', pour: true }, { net: 'GND', layer: 'B', pour: true }], stack: STACK(), mask: 'violet', ...o }; };
 export function wispBase() {
   const s = sheet(), { block, add, N, C, R } = s, X = 66; array(s, ['DATA0', 'DATA1', 'DATA2', 'DATA3', 'DATA4'], 'CLK_DN'); ring(s, X + 90);
-  block('mcu', 'Processor', X, 0, 48, 38, 'Sends ten data lines, a clock and a latch without pausing, 640,000 patterns a second. The antenna hangs over the edge.');
+  block('mcu', 'Processor', X, 0, 48, 38, 'Sends ten data lines, a clock, and a latch without pausing, 640,000 patterns a second. The antenna hangs over the edge.');
   add('U6', 'ESP32S3', '', 21, 18, 0, { '3V3': '+3V3', EN: 'NRST', IO0: 'BOOT', IO1: 'DATA0', IO2: 'DATA1', IO4: 'DATA2', IO5: 'DATA3', IO6: 'DATA4', IO7: 'DATA5', IO8: 'DATA6', IO9: 'DATA7', IO10: 'DATA8', IO11: 'DATA9', IO12: 'CLK', IO13: 'LATCH', IO14: 'ARM', IO15: 'GLOW', IO16: 'LED_STAT', IO19: 'USB_DM', IO20: 'USB_DP', TXD0: 'LOG_TX', RXD0: 'LOG_RX', GND: 'GND' }, { x: 0, y: -46.2, rot: 0 });
   C('C41', '22u/10V', '+3V3', 3, 4, 'U6:3', 'C0805'); C('C42', '100n/16V', '+3V3', 6, 4, 'U6:3'); R('R1', '10k', '+3V3', 'NRST', 3, 11, 'U6:45'); C('C43', '1u/16V', 'NRST', 6, 11, 'U6:45'); add('SW1', 'BTN', 'BOOT', 4, 18, 0, N('BOOT', 'GND'), { x: 24, y: -40, rot: 0 }); add('SW2', 'BTN', 'RESET', 4, 24, 0, N('NRST', 'GND'), { x: 24, y: -36.5, rot: 0 }); R('R2', '33R', 'CLK', 'CLK_DN', 38, 8, 'U6:16', 90); R('R3', '33R', 'CLK', 'CLK_UP', 38, 13, 'U6:16', 90); R('R4', '1k', 'LED_STAT', 'LED_A', 38, 19, 'D1:2'); add('D1', 'LED', 'green', 41, 20, 180, { K: 'GND', A: 'LED_A' }, { x: 17, y: -38, rot: 0 });
   block('usb', 'USB-C', X, 42, 30, 16, 'For firmware and for talking to a computer. The sound itself needs the 12 V input.'); add('J1', 'USBC', 'USB', 4, 6, 0, { VBUS: 'VBUS', CC1: 'CC1', CC2: 'CC2', DP1: 'USB_CP', DP2: 'USB_CP', DM1: 'USB_CM', DM2: 'USB_CM', GND: 'GND', SHIELD: 'GND' }, { x: 51, y: 0, rot: 270 }); R('R5', '5k1', 'CC1', 'GND', 10, 11, 'J1:A5'); R('R6', '5k1', 'CC2', 'GND', 13, 11, 'J1:B5'); add('U7', 'USBLC6', '', 19, 5, 0, { A1: 'USB_CP', B1: 'USB_CM', GND: 'GND', A2: 'USB_DP', B2: 'USB_DM', VBUS: 'VBUS' }, { x: 43, y: -9, rot: 0 }); C('C44', '1u/25V', 'VBUS', 25, 11, 'U7:5', 'C0603');

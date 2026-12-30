@@ -1,4 +1,4 @@
-// The levitator in 3D: both plates from their own board files, posts, cable and wires. Metres, y up, with y = 0 at the mouths of the lower transducers.
+// The levitator in 3D: both plates from their own board files, posts, cable, and wires. Meters, y up, with y = 0 at the mouths of the lower transducers.
 import { Mesh, M4 } from '../core/gl.js'; import { boardModel, freeBoard, thickness } from './board3d.js'; import { POSTS } from '../designs/wisp.js';
 export const CAN_H = 7.1e-3, LEG = 0.02;
 export const plateAt = (b, up, gap) => { const d = thickness(b) / 2000 + CAN_H; return up ? M4.mul(M4.t(0, gap + d, 0), M4.rz(Math.PI)) : M4.t(0, -d, 0); };

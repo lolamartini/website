@@ -1,14 +1,14 @@
-// The warning shown in Make, in every package and in the build guides. The README says the same at more length.
+// The warning shown in Make, in every package, and in the build guides. The README says the same at more length.
 export const SAFETY = {
   title: 'Early experiment: build with extreme caution',
   short: 'Nothing designed in Soldiva has been built and tested yet. Passing every check here does not make a design safe. Have a qualified engineer review it before you order or power anything.',
   steps: [
     'Have a qualified electronics engineer review the design before you order it, and build one before you build more.',
-    'Power it up for the first time from a current-limited bench supply, not a battery. Stay with it, and cut the power if anything gets hot, smells or draws more current than expected.',
+    'Power it up for the first time from a current-limited bench supply, not a battery. Stay with it, and cut the power if anything gets hot, smells, or draws more current than expected.',
     'Lithium batteries can catch fire. Use protected cells and the right charger, never leave one charging alone, and keep it away from anything that burns.',
     'Drones: take the propellers off for all work on the bench. Make first flights low, far from people, and follow your local rules.',
-    'Headsets and glasses: do not wear one until its battery, heat and light output have been measured and found safe.',
-    'Never use a design from here for mains voltage, medical equipment or anything else where a fault could injure someone.',
+    'Headsets and glasses: do not wear one until its battery, heat, and light output have been measured and found safe.',
+    'Never use a design from here for mains voltage, medical equipment, or anything else where a fault could injure someone.',
   ],
   risk: 'You build at your own risk. Soldiva comes without any warranty.',
 };

@@ -1,4 +1,4 @@
-/* The physics document as a page of its own. Colours and section styles come from app.css. */
+/* The physics document as a page of its own. Colors and section styles come from app.css. */
 html{height:auto;scroll-padding-top:20px}body.physpage{height:auto;overflow:visible;display:grid;grid-template-columns:270px minmax(0,1fr);background:var(--film);font-size:16px;line-height:1.6}
 .physpage aside{position:sticky;top:0;height:100vh;overflow:auto;padding:18px 16px 30px 20px;background:var(--table);border-right:1px solid var(--line);font-size:14px;line-height:1.4;scrollbar-width:thin}
 .physpage .home{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;margin-bottom:14px}.physpage #find{width:100%;margin-bottom:12px}

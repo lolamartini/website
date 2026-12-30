@@ -30,7 +30,7 @@ Between two waves of amplitude $P$ altogether, running against each other, this 
 
 $$ F = \frac{\pi R^3 P^2 k}{3 \rho_0 c_0^2} \left( \frac{5\rho - 2}{2\rho + 1} - \kappa \right) \sin 2kx $$
 
-Here $R$ is the radius of the bead, $\rho$ its density and $\kappa$ how easily it is squeezed, both compared with air.
+Here $R$ is the radius of the bead, $\rho$ its density, and $\kappa$ how easily it is squeezed, both compared with air.
 
 Force and weight both grow with the volume of the bead. So its size cancels out and only its density matters, as long as it stays much smaller than the wavelength. The model gives no warning when a bead gets too big. Above about 3 mm do not trust it.
 
@@ -42,7 +42,7 @@ For several beads each transducer can only play one sound. It plays the sum of w
 
 ### How the beads move
 
-The beads follow Newton’s law in steps of 0.4 ms: sound, weight, buoyancy and air drag. Drag on a small ball in still air is known well. Beads in a real trap {{marrara|were slowed about six times more}}, probably because the sound stirs the air, so the drag is raised by that factor. A bead that slips more than half a wavelength away counts as lost and falls.
+The beads follow Newton’s law in steps of 0.4 ms: sound, weight, buoyancy, and air drag. Drag on a small ball in still air is known well. Beads in a real trap {{marrara|were slowed about six times more}}, probably because the sound stirs the air, so the drag is raised by that factor. A bead that slips more than half a wavelength away counts as lost and falls.
 
 The fastest steady lap is where the sideways grip is used up by the turn and the drag together:
 
@@ -60,7 +60,7 @@ The measured array has 64 transducers of the same type, facing up, and holds a f
 
 ### How loud it is
 
-You cannot hear 40 kHz, but it can still be too strong. A {{ultralimits|published table}} gives a limit of 115 dB from the US workplace authority. The international guideline allows 110 dB at work and 100 dB for the public. {{code24|Health Canada}} also uses 110 dB. The app shows the loudest level half a metre away, all round, straight from the sum above. At first sight that is over the limit for the public, so the build guide says how far away to stay.
+You cannot hear 40 kHz, but it can still be too strong. A {{ultralimits|published table}} gives a limit of 115 dB from the US workplace authority. The international guideline allows 110 dB at work and 100 dB for the public. {{code24|Health Canada}} also uses 110 dB. The app shows the loudest level half a meter away, all round, straight from the sum above. At first sight that is over the limit for the public, so the build guide says how far away to stay.
 
 ### What is left out
 
@@ -70,7 +70,7 @@ You cannot hear 40 kHz, but it can still be too strong. A {{ultralimits|publishe
 - **Heat.** A power of 0.1 W for each transducer at 12 V is an assumption, since no figure was found. {{levicursor|Published machines}} overheat within minutes without moving air.
 - **Beads that touch or disturb each other.**
 
-The density and speed of sound of cork, balsa wood and water are ordinary values that were not looked up. The foam values come from the measured array above.
+The density and speed of sound of cork, balsa wood, and water are ordinary values that were not looked up. The foam values come from the measured array above.
 
 Machines like this are not science fiction: {{tinylev|an open design with 72 transducers}} holds things up to about 4 mm for hours. This one has never been built.`
 };

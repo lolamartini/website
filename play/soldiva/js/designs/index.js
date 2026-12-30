@@ -7,9 +7,9 @@ export function blankBoard(id = 'board', name = 'New board', w = 40, h = 30) { c
 /** Move a board between two and four copper layers. Inner copper goes when the layers go. */
 export function setLayers(b, n) { const have = b.stack.filter(s => s.t === 'cu').length; if (have === n) return; const thick = b.stack.reduce((a, s) => a + s.h, 0), inner = l => l === 'In1' || l === 'In2'; if (n === 2) { b.stack = [{ t: 'mask', h: 0.015, er: 3.8 }, { t: 'cu', n: 'F', h: 0.035 }, { t: 'core', h: +(thick - 0.1).toFixed(4), er: 4.5 }, { t: 'cu', n: 'B', h: 0.035 }, { t: 'mask', h: 0.015, er: 3.8 }]; b.zones = b.zones.filter(z => !inner(z.layer)); b.tracks = b.tracks.filter(t => !inner(t.layer)); b.planes = {}; if (b.routeLayers) b.routeLayers = ['F', 'B']; } else { b.stack = flightController().stack; b.planes = { In1: 'GND' }; b.zones.push({ net: 'GND', layer: 'In1', pour: true }); } }
 export const TEMPLATES = [
-  { id: 'drone', name: 'Kestrel survey drone', about: 'A 7-inch quadcopter with a camera: flight controller, four motor controllers, frame, battery and mission.' },
+  { id: 'drone', name: 'Kestrel survey drone', about: 'A 7-inch quadcopter with a camera: flight controller, four motor controllers, frame, battery, and mission.' },
   { id: 'levitator', name: 'Wisp levitator', about: 'Beads that float in mid-air, held by sound. Two round boards with 74 ultrasonic transducers, and a live picture of the sound that holds them.' },
-  { id: 'ar', name: 'Vesper AR glasses', about: 'See-through glasses with two boards, a battery and a projector lens designed in PolarTrace, from optics to factory files.' },
+  { id: 'ar', name: 'Vesper AR glasses', about: 'See-through glasses with two boards, a battery, and a projector lens designed in PolarTrace, from optics to factory files.' },
   { id: 'headset', name: 'Halo headset', about: 'A mixed-reality headset: display and optics model, head tracking, and the hub board that runs it.' },
   { id: 'board', name: 'Empty board', about: 'A blank board to draw your own circuit on, with two or four copper layers.' }
 ];

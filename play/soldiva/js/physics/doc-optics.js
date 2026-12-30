@@ -1,4 +1,4 @@
-// Physics document, part 4: optics, headsets and risk. Text with $formulas$. See tex.js for what is understood.
+// Physics document, part 4: optics, headsets, and risk. Text with $formulas$. See tex.js for what is understood.
 const r = String.raw;
 export default {
 lens: r`
@@ -18,7 +18,7 @@ If the root is of a negative number, the ray cannot leave and is reflected insid
 
 ### Hitting a curved surface
 
-A surface has curvature $c$ (one over its radius), a conic constant $\kappa$ and extra terms $a_i$. At distance $\rho$ from the axis it lies at
+A surface has curvature $c$ (one over its radius), a conic constant $\kappa$, and extra terms $a_i$. At distance $\rho$ from the axis it lies at
 
 $$ z = \frac{c \rho^2}{1 + \sqrt{1 - (1 + \kappa) c^2 \rho^2}} + \sum_i a_i \rho^{2i} $$
 
@@ -40,17 +40,17 @@ $$ \Delta z = \frac{h^2}{8 f n (n-1)} \cdot \left( \frac{n + 2}{n - 1} q^2 - 4 (
 
 For $n = 1.5$ the flat side facing the light is almost four times worse than the curved side: 4.5 against 1.17 times $h^2/f$. The minimum is at $q = 2 (n^2 - 1)/(n + 2)$. The app’s ray trace finds all three.
 
-### Colour
+### Color
 
-Glass bends blue more than red. The app uses a two-term curve $n(\lambda) = A + B/\lambda^2$ through the catalogue’s index and Abbe number $V$:
+Glass bends blue more than red. The app uses a two-term curve $n(\lambda) = A + B/\lambda^2$ through the catalog’s index and Abbe number $V$:
 
 $$ B = \frac{(n_d - 1)/V}{1/\lambda_F^2 - 1/\lambda_C^2} $$
 
-This is right to about 0.0005 in visible light. It is not good enough for the infrared or for the finest colour correction.
+This is right to about 0.0005 in visible light. It is not good enough for the infrared or for the finest color correction.
 
 ### Blur spot
 
-Many rays from one point are traced, and the root mean square distance from their centre is the spot size. Diffraction adds a floor of $1.22 \lambda N$ for f-number $N$.`,
+Many rays from one point are traced, and the root mean square distance from their center is the spot size. Diffraction adds a floor of $1.22 \lambda N$ for f-number $N$.`,
 
 eye: r`
 ### Field of view
@@ -69,9 +69,9 @@ $$ \text{ppd} = \frac{\pi}{180} \cdot \frac{f (1 + 3 k_1 \tan^2 \theta)}{p \cos^
 
 Sharp eyes separate one minute of arc, which is 60 pixels per degree. Most headsets reach 20 to 40. With the same panel, a wider view always means coarser pixels.
 
-### Fixing distortion and colour
+### Fixing distortion and color
 
-Software bends the picture the opposite way before it is shown. Red, green and blue have slightly different focal lengths, so each is bent on its own.
+Software bends the picture the opposite way before it is shown. Red, green, and blue have slightly different focal lengths, so each is bent on its own.
 
 ### Eye box
 
@@ -79,15 +79,15 @@ The pupil must stay where the lens still works. The app takes the lens width and
 
 $$ b = D - 2 z \tan \alpha - 4 - 20 \sin \frac{\alpha}{2} $$
 
-in millimetres. This is a sketch of the geometry, not a measurement of comfort.
+in millimeters. This is a sketch of the geometry, not a measurement of comfort.
 
 ### Tired eyes
 
-Your two eyes turn inwards for an object at distance $d$, while the lenses keep the focus at a fixed $d_f$. The conflict in dioptres is $|1/d - 1/d_f|$. How much is comfortable was {{vergence|measured with volunteers}}, who gave two straight lines. With focus $D_f = 1/d_f$ and aim $D_v = 1/d$, both in dioptres, the eyes are comfortable between
+Your two eyes turn inward for an object at distance $d$, while the lenses keep the focus at a fixed $d_f$. The conflict in diopters is $|1/d - 1/d_f|$. How much is comfortable was {{vergence|measured with volunteers}}, who gave two straight lines. With focus $D_f = 1/d_f$ and aim $D_v = 1/d$, both in diopters, the eyes are comfortable between
 
 $$ D_f = 1.129 \, D_v + 0.442 \quad \text{and} \quad D_f = 1.035 \, D_v - 0.626 $$
 
-The first is the far limit and the second the near one. With the focus at 1.3 m, that is from about 0.7 to 3.5 m. People differ, and the authors set the width of the zone partly by judgement, so treat it as a guide.`,
+The first is the far limit and the second the near one. With the focus at 1.3 m, that is from about 0.7 to 3.5 m. People differ, and the authors set the width of the zone partly by judgment, so treat it as a guide.`,
 
 "head-motion": r`
 Turn your head, and the picture must follow before you notice.
@@ -121,7 +121,7 @@ While a frame is lit it moves with your head, although your eye tracks the world
 "head-light": r`
 ### Brightness that reaches the eye
 
-Brightness is measured in nits, candela per square metre. A perfect lens cannot change it: it makes the picture larger, but takes in light from a proportionally wider cone. Losses are all that count:
+Brightness is measured in nits, candela per square meter. A perfect lens cannot change it: it makes the picture larger, but takes in light from a proportionally wider cone. Losses are all that count:
 
 $$ L_{\text{eye}} = L_{\text{panel}} \times \text{level} \times \text{duty} \times \text{lens transmission} $$
 
@@ -170,7 +170,7 @@ A battery at the back has a negative $x$ and cancels some of the front. The head
 
 $$ t = \frac{0.9 E}{P} $$
 
-for energy $E$ in Wh. The 0.9 covers the converters and the last bit of charge that cannot be used. The battery is taken at 5.4 g for each Wh, or 185 Wh/kg. Power is the sum of processor, displays, cameras, boards and fan. The displays’ share grows with brightness and duty.`,
+for energy $E$ in Wh. The 0.9 covers the converters and the last bit of charge that cannot be used. The battery is taken at 5.4 g for each Wh, or 185 Wh/kg. Power is the sum of processor, displays, cameras, boards, and fan. The displays’ share grows with brightness and duty.`,
 
 faults: r`
 The *What if* page breaks every part in turn, once as a short and once as an open circuit, and follows the damage along the supplies and signals. That is logic, not physics. The rate printed at the top is statistics.
@@ -189,7 +189,7 @@ A part’s rate is split evenly between short and open.
 
 ### Why it is only for comparing
 
-The rates (0.5 for a resistor, 12 for a MOSFET, 25 for a connector and so on) are rough figures. They are close to {{fit|a parts list from Fermilab}}, which starts from 2 for a ceramic capacitor, 12 for a MOSFET and 7 to 46 for connectors before it corrects for stress. Texas Instruments gives 14 for one of its converter chips, where the app uses 15. Real drones are lost to vibration, bad solder joints, water, software and pilots, and none of these are in the sum. Use it to see which part to protect first. **It is not a safety figure.**`,
+The rates (0.5 for a resistor, 12 for a MOSFET, 25 for a connector, and so on) are rough figures. They are close to {{fit|a parts list from Fermilab}}, which starts from 2 for a ceramic capacitor, 12 for a MOSFET, and 7 to 46 for connectors before it corrects for stress. Texas Instruments gives 14 for one of its converter chips, where the app uses 15. Real drones are lost to vibration, bad solder joints, water, software, and pilots, and none of these are in the sum. Use it to see which part to protect first. **It is not a safety figure.**`,
 
 trust: r`
 A simulation is a set of assumptions worked through carefully. The mathematics here is tested against exact answers. The assumptions are usually the larger error.
@@ -211,18 +211,18 @@ A simulation is a set of assumptions worked through carefully. The mathematics h
 | Headset brightness | Half to twice | Assumed displays |
 | Skin temperature | 5 °C | Air flow and contact |
 
-Apart from hover power, which follows from the propeller comparison, these ranges are judgement and not measurement.
+Apart from hover power, which follows from the propeller comparison, these ranges are judgment and not measurement.
 
 ### How to use this
 
 - **Compare designs.** Most errors are the same for both, so differences are more reliable than totals.
 - **Leave room.** If something works only when every number is right, it does not work.
-- **Measure early.** Put one motor and propeller on a kitchen scale, or one board under a thermal camera. A single measurement beats any amount of modelling.
+- **Measure early.** Put one motor and propeller on a kitchen scale, or one board under a thermal camera. A single measurement beats any amount of modeling.
 
 ### Three kinds of comparison
 
 - **Exact:** the answer follows from mathematics. A miss would be a fault in the program.
-- **Published:** a table, formula or standard by someone else.
+- **Published:** a table, formula, or standard by someone else.
 - **Measured:** real hardware on a test stand. These are the most valuable, and there are only a few: 28 propellers and a wind tunnel test from Illinois, one motor and one battery cell.
 
 Nothing designed in Soldiva has been built and measured yet.`,

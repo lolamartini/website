@@ -28,7 +28,7 @@ class Gerber {
   }
   text() { return [...this.head, ...this.defs, ...this.body, 'M02*', ''].join('\n'); }
 }
-/** Silkscreen artwork: body outlines, pin-1 marks and references that dodge pads and each other. */
+/** Silkscreen artwork: body outlines, pin-1 marks, and references that dodge pads and each other. */
 export function silk(b, side, opts = {}) {
   const lines = [], pads = boardPads(b).filter(p => p.layer === side || p.layer === '*'), clear = (x, y, m) => { for (const p of pads) if (Math.abs(p.x - x) < Math.max(p.w, p.h) / 2 + m && Math.abs(p.y - y) < Math.max(p.w, p.h) / 2 + m) { const a = -p.a * Math.PI / 180, dx = x - p.x, dy = y - p.y, u = Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) - p.w / 2, v = Math.abs(dx * Math.sin(a) + dy * Math.cos(a)) - p.h / 2; if (Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(0, Math.max(u, v)) < m) return false; } return Math.abs(x) < b.w / 2 - 0.25 && Math.abs(y) < b.h / 2 - 0.25; };
   const seg = (x1, y1, x2, y2, w, cls) => { const n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 0.08)); let s = null, last = null; for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; if (clear(x, y, w / 2 + 0.09)) { s ||= [x, y]; last = [x, y]; } else if (s) { if (Math.hypot(last[0] - s[0], last[1] - s[1]) > 0.12) lines.push([...s, ...last, w, cls]); s = null; } } if (s && Math.hypot(last[0] - s[0], last[1] - s[1]) > 0.12) lines.push([...s, ...last, w, cls]); };
@@ -62,7 +62,7 @@ export function gerbers(b, fills) {
   return out;
 }
 
-/* ---------- Independent reader: draws a Gerber or drill file onto a 2D canvas context, scaled in millimetres. ---------- */
+/* ---------- Independent reader: draws a Gerber or drill file onto a 2D canvas context, scaled in millimeters. ---------- */
 export function drawGerber(text, g, { dark = '#000', clear = null } = {}) {
   const ap = {}, mac = {}; let cur = null, x = 0, y = 0, scale = 1e-6, region = null, count = 0; g.lineCap = 'round'; g.lineJoin = 'round'; const ink = () => { g.fillStyle = dark; g.strokeStyle = dark; };
   ink(); const toks = []; for (const m of text.matchAll(/%([^%]*)%|([^%*]+)\*/g)) toks.push(m[1] !== undefined ? { ext: m[1].replace(/[\r\n]/g, '') } : { w: m[2].trim() });

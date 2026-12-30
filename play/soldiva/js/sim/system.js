@@ -1,4 +1,4 @@
-// The live model: walks from battery to every chip, then back up to weight, heat, cost and flight time.
+// The live model: walks from battery to every chip, then back up to weight, heat, cost, and flight time.
 import { part, valueOf, buckNets, drawsOf } from '../lib/parts.js';
 import { railVolts as rail0, isGround } from '../core/model.js';
 import { evaluateVehicle } from './vehicle.js';
@@ -45,7 +45,7 @@ export function evaluate(project) {
   } else if (project.headset) {
     const hb = project.boards[0], tree = powerTree(hb, { ext: boardLoads(project, hb) }); out.tree = tree; const W = project.headset.ar ? Math.max(0.001, powerTree(hb, { ext: boardLoads(project, hb), cell: 3.7 }).total - PANELS[project.headset.panel].watts * 2) : Object.values(tree.watts).reduce((a, x) => a + x, 0), e = evalHeadset(project.headset, { board: { mass: bm, watts: W, cost: bc } }); out.headset = e; out.totalCost = e.cost; out.metrics = { hfov: e.hf, ppd: e.ppd, mtp: e.mtp, hmass: e.mass, hours: e.hours, skin: e.skin, power: e.P, cost: e.cost };
   } else if (project.levitator) {
-    const base = project.boards.find(b => b.id === 'base') || project.boards[0], tree = powerTree(base, { ext: boardLoads(project, base) }), buck = tree.tree.find(t => t.kind === 'Buck'); out.tree = tree; out.totalCost = bc + 9; /* posts, screws, cable and beads */ const e = out.levitator = evalLevitator(project.levitator, { watts: buck ? buck.vo * buck.io + buck.loss : 0.6 }); out.metrics = { hold: e.hold, vtop: e.vtop, loud: e.loud, lwatts: e.watts, cost: out.totalCost };
+    const base = project.boards.find(b => b.id === 'base') || project.boards[0], tree = powerTree(base, { ext: boardLoads(project, base) }), buck = tree.tree.find(t => t.kind === 'Buck'); out.tree = tree; out.totalCost = bc + 9; /* posts, screws, cable, and beads */ const e = out.levitator = evalLevitator(project.levitator, { watts: buck ? buck.vo * buck.io + buck.loss : 0.6 }); out.metrics = { hold: e.hold, vtop: e.vtop, loud: e.loud, lwatts: e.watts, cost: out.totalCost };
   } else out.metrics = { mass: bm, cost: bc };
   return out;
 }

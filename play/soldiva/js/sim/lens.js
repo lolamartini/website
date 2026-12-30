@@ -10,7 +10,7 @@ export const edges = L => L.s.slice(0, -2).flatMap((s, i) => { const n = L.s[i +
 /** Finds the engine request inside any file PolarTrace saves. */
 export const polarRequest = o => { const q = o?.prescription ? o : o?.request?.prescription ? o.request : null; return q && Array.isArray(q.prescription.rows) ? q : null; };
 const PLAIN = new Set(['name', 'radius', 'thickness', 'material', 'semi_diameter', 'conic', 'asphere', 'coating', 'aperture', 'comment', 'label', 'note']);
-/** Reads a PolarTrace request (millimetres, micrometres, degrees; the last row is the image). */
+/** Reads a PolarTrace request (millimeters, micrometers, degrees; the last row is the image). */
 export function readPolar(o, name = 'Lens') {
   const q = polarRequest(o); if (!q) throw new Error('This is not a PolarTrace design. Save it from PolarTrace as a request or design file.'); const P = q.prescription, L = { name: P.name || name, s: [], wl: [], fields: [], epd: 0, fno: 0, notes: [], request: { ...q, cmd: q.cmd || 'metrics' } };
   const mat = (m, i) => { const [k, v] = typeof m === 'string' ? ['Catalog', { name: m }] : typeof m === 'number' ? ['Constant', { n: m }] : Object.entries(m || {})[0] || ['Constant', { n: 1 }]; if (k === 'Constant') return Math.abs(v.n - 1) < 1e-3 ? null : fitted(`n ${v.n}`, () => v.n); const S2 = v.b && v.c && Array.isArray(v.b); if (k === 'Sellmeier' && S2) return fitted('Sellmeier glass', w => Math.sqrt(1 + v.b.reduce((a, b, j) => a + b * w * w / (w * w - v.c[j]), 0))); if (k === 'Cauchy') return fitted('Cauchy glass', w => v.a + (v.b || 0) / w ** 2 + (v.c || 0) / w ** 4); if (k === 'Thermal' && v.base) return mat(v.base, i); const nm = (v.name || v.page || k).split('/').pop(); if (/^(AIR|VACUUM)$/i.test(nm)) return null; const g = CAT[nm.toUpperCase()] && glass(nm); if (g) return g; throw new Error(`Surface ${i + 1} uses ${nm}, which Soldiva does not know. Use a glass from its list, or give the index as a number.`); };
@@ -33,7 +33,7 @@ export function readLens(text, name = 'Lens') {
 const sag = (s, r2) => { const c = s.c, q = 1 - (1 + s.k) * c * c * r2; if (q < 0) return NaN; let z = c * r2 / (1 + Math.sqrt(q)), p = r2; for (const a of s.a) { z += a * p; p *= r2; } return z; };
 /** Follows one ray. o is measured from the first vertex. Returns the points, or null when the ray is blocked or misses. */
 export function trace(L, o, d, wl, opt = {}) { let [x, y, z] = o, [l, m, n] = d, n1 = 1; const pts = [[x, y, z]]; let z0 = 0; const last = L.s.length - 1; for (let i = 0; i <= last; i++) { const s = L.s[i]; if (i) z0 += L.s[i - 1].t; if (i === last) z0 += opt.shift || 0; let t = (z0 - z) / n, X, Y, Z; for (let it = 0; it < 14; it++) { X = x + l * t; Y = y + m * t; Z = z + n * t; const r2 = X * X + Y * Y, sg = sag(s, r2); if (Number.isNaN(sg)) return null; const F = Z - z0 - sg, e = 1e-5, dr = (sag(s, r2 + e) - sg) / e; if (Number.isNaN(dr)) return null; const dF = n - 2 * dr * (X * l + Y * m), h = F / dF; t -= h; if (Math.abs(h) < 1e-10) break; if (it === 13) return null; } X = x + l * t; Y = y + m * t; Z = z + n * t; const r2 = X * X + Y * Y; if (i < last && s.r > 0 && !opt.free && r2 > s.r * s.r * 1.0004) return null; pts.push([X, Y, Z]); if (i === opt.upto) return { x: X, y: Y, pts }; if (i < last) { const n2 = idx(s.g, wl); const e = 1e-5, dr = (sag(s, r2 + e) - sag(s, r2)) / e; let nx = -2 * X * dr, ny = -2 * Y * dr, nz = 1; const q = Math.hypot(nx, ny, nz); nx /= q; ny /= q; nz /= q; const mu = n1 / n2, c1 = nx * l + ny * m + nz * n, k = 1 - mu * mu * (1 - c1 * c1); if (k < 0) return null; const g = Math.sqrt(k) - mu * c1; l = mu * l + g * nx; m = mu * m + g * ny; n = mu * n + g * nz; n1 = n2; } x = X; y = Y; z = Z; } return { x, y, d: [l, m, n], pts }; }
-/** Paraxial focal length, back focus and entrance pupil. */
+/** Paraxial focal length, back focus, and entrance pupil. */
 export function first(L, wl = 0.5876) { const run = (y, u, a, b) => { let n = 1; for (let i = a; i < b; i++) { const s = L.s[i], n2 = idx(s.g, wl), c = s.c + 2 * (s.a[0] || 0); u = (n * u - y * c * (n2 - n)) / n2; n = n2; if (i < b - 1) y += s.t * u; } return [y, u]; }; const N = L.s.length - 1, [y, u] = run(1, 0, 0, N), f = -1 / u, bfd = -y / u; const st = L.s.findIndex(s => s.stop); let ep = 0; if (st > 0) { const at = (y0, u0) => { let [yy, uu] = run(y0, u0, 0, st); return yy + L.s[st - 1].t * uu; }; const A = at(1, 0), B = at(0, 1); ep = B / A; } return { f, bfd, ep, st }; }
 const dir = a => [0, Math.sin(a), Math.cos(a)];
 export function analyse(L, o = {}) {
@@ -54,7 +54,7 @@ field 20
 -22.21328  0.9999746 F2    5.0
 20.29192   4.750409  air   5.0 stop
 79.6836    2.952076  SK16  7.5
--18.39533  42.20778  air   7.5`, eyepiece: `name Moulded headset eyepiece
+-18.39533  42.20778  air   7.5`, eyepiece: `name Molded headset eyepiece
 epd 4
 field 42
 inf        14        air   2 stop

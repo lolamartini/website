@@ -1,4 +1,4 @@
-// Spreads a schematic out so names, values and flags have room, then packs the blocks into columns.
+// Spreads a schematic out so names, values, and flags have room, then packs the blocks into columns.
 import { part, pinPos } from '../lib/parts.js'; import { isGround, isPower } from '../core/model.js'; import { placedBox, pinDir } from './wires.js';
 export function tidy(b, { spread = [1.35, 1.15] } = {}) {
   if (!b.comps.length) return b; const by = new Map(b.blocks.map(k => [k.id, []])), where = new Map(); for (const c of b.comps) { if (!by.has(c.block)) { b.blocks.push({ id: c.block || (c.block = 'loose'), title: 'Other parts', x: 0, y: 0, w: 10, h: 10 }); by.set(c.block, []); } by.get(c.block).push(c); } for (const c of b.comps) for (const p of part(c.part).pins) { const n = c.nets?.[p.name]; if (n) { if (!where.has(n)) where.set(n, new Map()); const m = where.get(n); m.set(c.block, (m.get(c.block) || 0) + 1); } }

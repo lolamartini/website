@@ -14,7 +14,7 @@ In a copper pour the current spreads out. Let $V(x, y)$ be the voltage on the sh
 
 $$ \nabla \cdot \left( \frac{1}{R_s} \nabla V \right) = - s $$
 
-Here $s$ is the current pushed in for each area, for example at a pad. The app lays a grid over the board. Two neighbouring cells joined by copper have a conductance of $1/R_s$, whatever the cell size, because each link is one square. Charge conservation at every cell gives the matrix equation, which is solved as described in [[solver|how a circuit is solved]].
+Here $s$ is the current pushed in for each area, for example at a pad. The app lays a grid over the board. Two neighboring cells joined by copper have a conductance of $1/R_s$, whatever the cell size, because each link is one square. Charge conservation at every cell gives the matrix equation, which is solved as described in [[solver|how a circuit is solved]].
 
 ### Via
 
@@ -53,7 +53,7 @@ For a board heated along one edge, the steady equation is $k T^{\prime\prime} = 
 
 $$ T - T_{\text{air}} = \frac{Q}{k b m} \cdot \frac{\cosh m (L - x)}{\sinh m L} $$
 
-The length $1/m$ is how far heat travels sideways before the air takes it: about three centimetres with solid copper planes, under one without. This is the exact answer the board solver is tested against below.
+The length $1/m$ is how far heat travels sideways before the air takes it: about three centimeters with solid copper planes, under one without. This is the exact answer the board solver is tested against below.
 
 ### Where the numbers come from
 
@@ -70,7 +70,7 @@ A surface radiates $\epsilon \sigma T^4$ and receives $\epsilon \sigma T_{\text{
 
 $$ \epsilon \sigma (T^4 - T_{\text{air}}^4) \approx 4 \epsilon \sigma T^3 (T - T_{\text{air}}) $$
 
-At 30 °C with $\epsilon = 0.9$ this gives 5.7 W/m²·K. The app uses 5.2, a little careful. Solder mask of any colour is nearly black for heat, so purple boards cool as well as green ones.
+At 30 °C with $\epsilon = 0.9$ this gives 5.7 W/m²·K. The app uses 5.2, a little careful. Solder mask of any color is nearly black for heat, so purple boards cool as well as green ones.
 
 ### Inside the part
 
@@ -78,10 +78,10 @@ $$ T_{\text{chip}} = T_{\text{board}} + P R_{\theta} $$
 
 Datasheets usually give the resistance from chip to air on a test board, and that figure already includes a board. So the app looks for something better first:
 
-- If the {{chips|chip’s own datasheet}} gives chip to board (ψJB or RθJB) or chip to terminal, that is used as it stands. This covers both buck converters, the 10 V regulator, the charger, the LED driver, the CAN chip and the larger Schottky diodes.
+- If the {{chips|chip’s own datasheet}} gives chip to board (ψJB or RθJB) or chip to terminal, that is used as it stands. This covers both buck converters, the 10 V regulator, the charger, the LED driver, the CAN chip, and the larger Schottky diodes.
 - The two small 3.3 V regulators, AP2112 and MCP1703, publish only chip to case: 96 and 110 K/W. That is used instead and probably reads too warm.
 - For any other chip with a chip-to-air figure, the app takes 55% of it, and at most 75 K/W. A value below 5 K/W is read as chip to case and used whole.
-- Without any figure it assumes 60 K/W to air. That goes for sensors, memory and the gate driver, which lose little heat. The processor module’s 22 K/W is also an assumption, because its datasheet gives none.
+- Without any figure it assumes 60 K/W to air. That goes for sensors, memory, and the gate driver, which lose little heat. The processor module’s 22 K/W is also an assumption, because its datasheet gives none.
 
 Is 55% fair? Here is the rule beside some {{tithermal|figures from Texas Instruments}}, in K/W:
 
@@ -99,11 +99,11 @@ Is 55% fair? Here is the rule beside some {{tithermal|figures from Texas Instrum
 Of all 18 compared, the rule is too high for 14, by up to three times. For the other four it is at most 8% too low. So a chip judged by the rule usually looks warmer than it is. **For a part of your own, look in the datasheet for a figure called ψJB or RθJB, multiply it by the power and add the board’s temperature.** Even that figure was found on the maker’s test board, so treat it as a good estimate. Between {{timetrics|70 and 95% of the heat}} leaves through the board, which is why copper around a chip matters so much.`,
 
 impedance: r`
-A signal is a wave travelling along the trace. The voltage it needs for each amp is the trace’s impedance. If that changes along the way, part of the wave turns back.
+A signal is a wave traveling along the trace. The voltage it needs for each amp is the trace’s impedance. If that changes along the way, part of the wave turns back.
 
 ### The line equations
 
-Give each metre of trace an inductance $L$ and a capacitance $C$ to its plane. Apply both circuit laws to a short piece:
+Give each meter of trace an inductance $L$ and a capacitance $C$ to its plane. Apply both circuit laws to a short piece:
 
 $$ \frac{\partial V}{\partial x} = -L \frac{\partial I}{\partial t}, \quad \frac{\partial I}{\partial x} = -C \frac{\partial V}{\partial t} $$
 
@@ -147,7 +147,7 @@ In a differential pair the two traces swing in opposite directions. The app solv
 
 - The grid is about 2% accurate for ordinary shapes. The tests below compare it with exact solutions and with lines designed by Polar Instruments.
 - Boards vary more than that. The insulation’s $\epsilon_r$ changes with glass weave and frequency, and etching changes the width. Factories usually promise ±10%, and only when you ask for controlled impedance.
-- Loss along the trace is left out. It matters above a few gigahertz or half a metre.`,
+- Loss along the trace is left out. It matters above a few gigahertz or half a meter.`,
 
 noise: r`
 Every changing current radiates a little. The law limits how much. The app looks for the loops and wires that matter, estimates each, and adds them.
@@ -174,13 +174,13 @@ Return current makes a tiny voltage along the plane. That voltage drives current
 
 $$ E = \frac{\eta_0 I \ell}{2 \lambda r} = 2 \pi \times 10^{-7} \frac{f I \ell}{r} $$
 
-again doubled for the floor. It stops growing when the wire reaches a half wave, where $E = 60 I / r$. Put in numbers: 5 µA on one metre of cable at 50 MHz is enough to fail the home limit. A loop of 1 cm² needs thousands of times as much current.
+again doubled for the floor. It stops growing when the wire reaches a half wave, where $E = 60 I / r$. Put in numbers: 5 µA on one meter of cable at 50 MHz is enough to fail the home limit. A loop of 1 cm² needs thousands of times as much current.
 
 The voltage on the plane comes from a simplified partial inductance, and the board itself acts as the other half of the antenna with the capacitance of a disc, $8 \epsilon_0 \sqrt{A/\pi}$. These are the roughest steps here.
 
 ### Crosstalk
 
-Two neighbouring traces share some electric and magnetic field. Take the pair driven together ($Z_e$) and against each other ($Z_o$). The step that runs back along the quiet trace is
+Two neighboring traces share some electric and magnetic field. Take the pair driven together ($Z_e$) and against each other ($Z_o$). The step that runs back along the quiet trace is
 
 $$ K_b = \frac{1}{2} \cdot \frac{Z_e - Z_o}{Z_e + Z_o} $$
 
@@ -195,7 +195,7 @@ On FR-4 the electric part falls off sooner than the magnetic part. The app divid
 A real test can easily differ by 10 dB either way. The ranking of the sources is more reliable than the total, so use this page to find what to fix first and to compare two layouts. It cannot tell you that a product will pass.`,
 
 flex: r`
-A flex cable is a sandwich: plastic, glue and thin copper. Bend it and the outside stretches while the inside is squeezed. Somewhere between lies a neutral line that keeps its length.
+A flex cable is a sandwich: plastic, glue, and thin copper. Bend it and the outside stretches while the inside is squeezed. Somewhere between lies a neutral line that keeps its length.
 
 ### Strain in a bend
 
@@ -219,5 +219,5 @@ The cable’s route follows the frame: along the brow, round the corner with a q
 
 ### The connector
 
-{{hirose|Hirose’s catalogue}} confirms what the cable is drawn for: contacts on the bottom, and an end 0.30 ± 0.05 mm thick, which the stiffener provides. Each contact may carry 0.5 A. The catalogue is from 2010, so compare it with the current drawing before you order.`
+{{hirose|Hirose’s catalog}} confirms what the cable is drawn for: contacts on the bottom, and an end 0.30 ± 0.05 mm thick, which the stiffener provides. Each contact may carry 0.5 A. The catalog is from 2010, so compare it with the current drawing before you order.`
 };

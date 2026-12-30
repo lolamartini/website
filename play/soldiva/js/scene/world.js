@@ -1,4 +1,4 @@
-// A survey site: fields, hedges, a farm and a lattice tower, in metres. Deterministic, so a mission always looks the same.
+// A survey site: fields, hedges, a farm, and a lattice tower, in meters. Deterministic, so a mission always looks the same.
 import { Mesh, M4 } from '../core/gl.js';
 export function world(kind) {
   let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647, g = new Mesh(), o = new Mesh(); g.mat('#8fa06a', 0, 1).box(0, -1.02, 0, 1600, 1, 1600); const crops = ['#b7a75e', '#7f9a55', '#9cae66', '#c6b472', '#6f8a4b', '#a9985a', '#8aa35c', '#94804e'];

@@ -9,8 +9,8 @@ for (const [id, sym, pre, w, mass, price] of passive) two(id, { sym, pre, fp: id
 two('R2512', { sym: 'R', pre: 'R', fp: 'R2512', cat: 'Resistor', name: 'Current-sense shunt 2512', watt: 3, mass: 0.05, price: 0.18, mpn: 'Generic metal strip 1%', tj: 170 });
 D.R2512K = { ...D.R2512, id: 'R2512K', fp: 'R2512K', name: 'Current-sense shunt 2512, separate sense pads', box: [-0.5, -1, 1, 1], pins: [...D.R2512.pins, { name: 'S1', pads: ['3'], x: 1, y: -0.5, t: 'pas' }, { name: 'S2', pads: ['4'], x: 1, y: 0.5, t: 'pas' }] };
 for (const [id, mass, price, esl] of [['C0402', 0.002, 0.008, 0.45e-9], ['C0603', 0.006, 0.02, 0.6e-9], ['C0805', 0.015, 0.05, 0.7e-9], ['C1206', 0.03, 0.09, 1e-9], ['C1210', 0.06, 0.16, 1.1e-9]]) two(id, { sym: 'C', pre: 'C', fp: id, cat: 'Capacitor', name: `Ceramic capacitor ${id.slice(1)}`, mass, price, esl, mpn: 'Generic X7R/X5R', tj: 125 });
-two('L4020', { sym: 'L', pre: 'L', fp: 'L4020', cat: 'Inductor', name: 'Shielded inductor 4×4×2', dcr: 0.06, isat: 2.6, mass: 0.12, price: 0.14, mpn: 'Generic moulded 4020', tj: 125 });
-two('L6030', { sym: 'L', pre: 'L', fp: 'L6030', cat: 'Inductor', name: 'Shielded inductor 6×6×3', dcr: 0.035, isat: 4.5, mass: 0.45, price: 0.22, mpn: 'Generic moulded 6030', tj: 125 });
+two('L4020', { sym: 'L', pre: 'L', fp: 'L4020', cat: 'Inductor', name: 'Shielded inductor 4×4×2', dcr: 0.06, isat: 2.6, mass: 0.12, price: 0.14, mpn: 'Generic molded 4020', tj: 125 });
+two('L6030', { sym: 'L', pre: 'L', fp: 'L6030', cat: 'Inductor', name: 'Shielded inductor 6×6×3', dcr: 0.035, isat: 4.5, mass: 0.45, price: 0.22, mpn: 'Generic molded 6030', tj: 125 });
 two('FB0603', { sym: 'FB', pre: 'FB', fp: 'R0603', cat: 'Inductor', name: 'Ferrite bead 0603', dcr: 0.3, price: 0.01, mpn: 'Generic 600R@100MHz', tj: 125 });
 const di = (id, o) => two(id, { pre: 'D', cat: 'Diode', pins: [{ name: 'K', pads: ['1'], x: 0, y: -1, t: 'pas' }, { name: 'A', pads: ['2'], x: 0, y: 1, t: 'pas' }], ...o });
 di('B340A', { sym: 'DS', fp: 'SMA', name: 'Schottky 40 V 3 A', mpn: 'B340A', vf: 0.45, vr: 40, mass: 0.07, price: 0.07, tj: 125, rth: 140, psi: 25 });

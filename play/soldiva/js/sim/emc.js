@@ -28,7 +28,7 @@ export function noise(b, fills, project, { dist = 3, cable = 0.6, plane = true }
   return { F, db, lim, margin, at: F[at], src: src.sort((a, c) => a.margin - c.margin) };
 }
 const QUIET = /SENSE|CURR|BEMF|_FB|COMP|TEMP|^X(IN|OUT)$|NRST|BOOT0|VCAP|_SS$/;
-/** Coupling between neighbouring tracks on one layer. Spacing d is centre to centre, all in mm. Backward coupling of two microstrips over a plane: exact in form for thin wires in air, then reduced for FR-4, whose electric part falls off sooner. Fitted to field2d.js, within about 20% up to d = 5 h. */
+/** Coupling between neighboring tracks on one layer. Spacing d is center to center, all in mm. Backward coupling of two microstrips over a plane: exact in form for thin wires in air, then reduced for FR-4, whose electric part falls off sooner. Fitted to field2d.js, within about 20% up to d = 5 h. */
 export const coupling = (w, d, h, t = 0.035) => 0.25 * Math.log(1 + 4 * h * h / (d * d)) / Math.log(Math.max(1.5, 5.98 * h / (0.8 * w + t))) / (1 + 0.14 * d / h);
 export function crosstalk(b) {
   const h = facing(b).h, P = new Map(), seg = b.tracks.map(t => { const L = Math.hypot(t.x2 - t.x1, t.y2 - t.y1); return { t, L, ux: (t.x2 - t.x1) / L, uy: (t.y2 - t.y1) / L }; }).filter(s => s.L > 0.3);

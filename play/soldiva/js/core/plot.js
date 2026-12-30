@@ -5,7 +5,7 @@ export const nice = (a, b, n) => { const s = (b - a) / n, p = 10 ** Math.floor(M
 export function plot(o) {
   let zoom = null, cur = null; const S = o; const wrap = h('div.plot'), cv = canvasView('pl', draw); const out = o.readout ? h('div.pread') : null; if (out) { wrap.classList.add('withread'); wrap.append(out); } wrap.append(cv); let fr = null;
   const inv = px => { const { L, W, x0, x1, lx } = fr, k = (px - L) / W; return lx ? 10 ** (x0 + (x1 - x0) * k) : x0 + (x1 - x0) * k; };
-  // Charts given the same align object share their right margin, crosshair and zoom.
+  // Charts given the same align object share their right margin, crosshair, and zoom.
   const al = o.align, me = { r: 0, redraw: () => cv.redraw(), set: (c, z) => { cur = c; zoom = z; cv.redraw(); } }; if (al) al.push(me); const margin = r => { if (!al) return r; const old = Math.max(...al.map(q => q.r)); me.r = r; const now = Math.max(...al.map(q => q.r)); if (now !== old) requestAnimationFrame(() => al.forEach(q => q !== me && q.redraw())); return now; }, tell = () => { cv.redraw(); al?.forEach(q => q !== me && q.set(cur, zoom)); };
   function draw(g, w, H) {
     const ink = css('--ink'), mute = css('--mute'), line = css('--line'), lx = S.x.log, ly = S.y.log, ss = S.series.filter(s => s.y?.length && !s.hidden), L = 52, T = 10, B = 30, R = margin(S.labels === false ? 10 : Math.min(130, Math.max(12, ...ss.map(s => s.name ? s.name.length * 6 + 16 : 0)))), W = w - L - R, HH = H - T - B; if (W < 20 || HH < 20) return; g.font = `11px ${css('--font')}`;

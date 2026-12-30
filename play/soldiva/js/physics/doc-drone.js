@@ -31,7 +31,7 @@ Small propellers reach about 0.5 to 0.7. Nothing beats 1.
 
 ### Coefficients from size alone
 
-You choose a diameter, pitch and blade count, and the app must guess $C_T$ and $C_P$. It uses straight lines in pitch over diameter, with $B$ blades:
+You choose a diameter, pitch, and blade count, and the app must guess $C_T$ and $C_P$. It uses straight lines in pitch over diameter, with $B$ blades:
 
 $$ C_T = \left( 0.072 + 0.08 \frac{p}{D} \right) \left( \frac{B}{2} \right)^{0.75}, \quad C_P = \left( 0.002 + 0.09 \frac{p}{D} \right) \left( \frac{B}{2} \right)^{1.05} $$
 
@@ -69,7 +69,7 @@ The heat for a given torque is $I^2 R = Q^2 R / K_t^2$. The combination $K_m^2 =
 
 $$ K_m^2 = 5.96 \times 10^{-4} x^{1.6}, \quad m = 33 \text{ g} \times x^{0.85}, \quad x = \frac{d^2 h}{22^2 \times 7} $$
 
-with $d$ and $h$ the stator’s diameter and height in millimetres, so $x = 1$ is a 2207 motor. These powers are fitted to typical hobby motors, not derived.
+with $d$ and $h$ the stator’s diameter and height in millimeters, so $x = 1$ is a 2207 motor. These powers are fitted to typical hobby motors, not derived.
 
 ### Heat
 
@@ -116,7 +116,7 @@ Set the derivative to zero and the best battery weighs $m_b = 2 m_0$. Well befor
 
 - Resistance is for a warm, healthy cell. In the cold it can double.
 - Capacity shrinks with age and at high current, which is left out.
-- Energy per weight: 185 Wh/kg for LiPo packs, 235 for high-power 21700 cells and 245 for ordinary ones.`,
+- Energy per weight: 185 Wh/kg for LiPo packs, 235 for high-power 21700 cells, and 245 for ordinary ones.`,
 
 frame: r`
 An arm is a beam fixed at one end with a motor pulling up at the other.
@@ -135,7 +135,7 @@ Thickness counts three times over. An arm twice as thick is eight times as stiff
 
 ### Stress
 
-The largest moment is at the root, $F L$. The outer fibres carry
+The largest moment is at the root, $F L$. The outer fibers carry
 
 $$ \sigma = \frac{F L}{I} \cdot \frac{t}{2} = \frac{6 F L}{w t^2} $$
 
@@ -176,7 +176,7 @@ $$ P = 1.15\, T v_i + T V_a + P_0 ( 1 + 4.65 \mu^2 ), \quad \mu = \frac{V_s}{\pi
 
 - The first part makes lift. The 15% is for uneven inflow.
 - The second pushes the aircraft through the air or uphill.
-- The third is blade drag. The side moving forwards meets faster air, which adds more than the other side saves. $P_0$ is what hover leaves after the first part.
+- The third is blade drag. The side moving forward meets faster air, which adds more than the other side saves. $P_0$ is what hover leaves after the first part.
 
 Drag on the body tilts the aircraft: $\tan \theta = D/W$ with $D = \frac{1}{2} \rho C_d A V^2$. The thrust becomes $\sqrt{W^2 + D^2}$.
 
@@ -188,12 +188,12 @@ The aircraft cannot go faster than any of three limits: enough thrust at the til
 
 ### Limits
 
-Against a wind tunnel test of a 10 × 4.7 propeller, in climb, the model reads 3 to 9% low in power, and more beyond an advance ratio of about 0.36. Descending into your own downwash, the vortex ring state, is not modelled at all. **Avoid fast vertical descents in real life.**`,
+Against a wind tunnel test of a 10 × 4.7 propeller, in climb, the model reads 3 to 9% low in power, and more beyond an advance ratio of about 0.36. Descending into your own downwash, the vortex ring state, is not modeled at all. **Avoid fast vertical descents in real life.**`,
 
 range: r`
 ### How far the battery reaches
 
-With power $P(V)$ from [[moving-air|power in forward flight]], energy $E$ and wind $W$, flying out against the wind and back with it costs, for each metre of distance:
+With power $P(V)$ from [[moving-air|power in forward flight]], energy $E$, and wind $W$, flying out against the wind and back with it costs, for each meter of distance:
 
 $$ e = P(V) \left( \frac{1}{V - W} + \frac{1}{V + W} \right) $$
 
@@ -201,7 +201,7 @@ The app tries every speed and takes the smallest $e$. The radius is $E/e$. In st
 
 ### How far the radio reaches
 
-A transmitter spreads its power $P_t$ over a sphere. An aerial of gain $G$ collects from an area of $G \lambda^2 / 4\pi$. Together that is Friis’s formula:
+A transmitter spreads its power $P_t$ over a sphere. An antenna of gain $G$ collects from an area of $G \lambda^2 / 4\pi$. Together that is Friis’s formula:
 
 $$ P_r = P_t G_t G_r \left( \frac{\lambda}{4 \pi d} \right)^2 $$
 
@@ -217,18 +217,18 @@ Now twice the distance costs 12 dB, but twice the height gains 6. The app uses t
 
 ### The horizon
 
-The earth drops away by $d^2 / 2R$. Radio bends slightly downwards, which is the same as an earth 4/3 as large. Setting the drop equal to the height:
+The earth drops away by $d^2 / 2R$. Radio bends slightly downward, which is the same as an earth 4/3 as large. Setting the drop equal to the height:
 
 $$ d = \sqrt{2 \cdot \frac{4}{3} R\, h_1} + \sqrt{2 \cdot \frac{4}{3} R\, h_2} $$
 
-With heights in metres this is $4.12 ( \sqrt{h_1} + \sqrt{h_2} )$ km. The first part reaches the horizon from one end, the second from the other.
+With heights in meters this is $4.12 ( \sqrt{h_1} + \sqrt{h_2} )$ km. The first part reaches the horizon from one end, the second from the other.
 
 ### What is taken off
 
-Every link must keep 12 dB in hand for fading and 3 dB for the aircraft’s body. Sensitivities are typical figures for each kind of radio. Trees, buildings and interference are not included and often decide the matter. Local law may also require you to keep the aircraft in sight.`,
+Every link must keep 12 dB in hand for fading and 3 dB for the aircraft’s body. Sensitivities are typical figures for each kind of radio. Trees, buildings, and interference are not included and often decide the matter. Local law may also require you to keep the aircraft in sight.`,
 
 flight: r`
-The simulator moves a rigid body through time, 500 steps each second, with the same motors, battery and air as the sizing pages.
+The simulator moves a rigid body through time, 500 steps each second, with the same motors, battery, and air as the sizing pages.
 
 ### Motion
 
@@ -236,7 +236,7 @@ For position $\vec{p}$, speed $\vec{v}$, mass $m$ and the rotor direction $\vec{
 
 $$ m \frac{d \vec{v}}{dt} = T \vec{u} - m g \vec{y} + \frac{1}{2} \rho C_d A |\vec{v}_{\text{air}}| \vec{v}_{\text{air}} $$
 
-Turning follows Euler’s equation in the body’s own axes, with moments of inertia $J$ from the masses of motors, arms and battery:
+Turning follows Euler’s equation in the body’s own axes, with moments of inertia $J$ from the masses of motors, arms, and battery:
 
 $$ J \frac{d \vec{\omega}}{dt} = \vec{\tau} - \vec{\omega} \times J \vec{\omega} $$
 
@@ -301,7 +301,7 @@ with both blurs in pixels.
 
 ### Overlap
 
-One picture covers $2 H \tan(\alpha / 2)$. With a spacing $s$ between pictures the overlap is $1 - s / (2 H \tan(\alpha/2))$. Mapping software needs to see each point from several sides, {{overlap|at least 75% along the row and 60% between rows}}. More is better over forest, fields and sand, where pictures look alike.
+One picture covers $2 H \tan(\alpha / 2)$. With a spacing $s$ between pictures the overlap is $1 - s / (2 H \tan(\alpha/2))$. Mapping software needs to see each point from several sides, {{overlap|at least 75% along the row and 60% between rows}}. More is better over forest, fields, and sand, where pictures look alike.
 
 ### Rolling shutter
 

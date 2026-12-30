@@ -36,7 +36,7 @@ export const FAMILIES = {
   header: { name: 'Pins through the board', eg: 'Header, terminal block, module', f: ['n', 'rows', 'pitch', 'drill', 'A', 'B', 'H'], d: { n: 6, rows: 1, pitch: 2.54, drill: 1, A: 15.2, B: 2.5, H: 8.5 } }
 };
 export const FIELDS = { n: ['Pins', 1, ''], rows: ['Rows', 1, ''], cols: ['Columns', 1, ''], pitch: ['Pitch', 0.01, 'mm'], L: ['Overall, lead tip to lead tip', 0.01, 'mm'], T: ['Length of the soldered foot', 0.01, 'mm'], W: ['Lead width', 0.01, 'mm'], A: ['Body width', 0.01, 'mm'], B: ['Body length', 0.01, 'mm'], H: ['Height', 0.01, 'mm'], eA: ['Thermal pad width', 0.01, 'mm'], eB: ['Thermal pad length', 0.01, 'mm'], ball: ['Ball diameter', 0.01, 'mm'], drill: ['Hole diameter', 0.05, 'mm'] };
-/** Copper land from package dimensions, using IPC-7351 nominal solder fillets: toe, heel and side. */
+/** Copper land from package dimensions, using IPC-7351 nominal solder fillets: toe, heel, and side. */
 export function landPattern(fam, s, only) {
   const r = v => Math.round(v * 200) / 200, P = (n, x, y, w, h, sh = 'rr', o) => ({ n: String(n), x: r(x), y: r(y), w: r(w), h: r(h), s: sh, ...o }), fil = fam === 'dual' || fam === 'quad' ? [0.35, 0.35, s.pitch > 0.625 ? 0.03 : -0.02] : fam === 'chip' ? (s.L > 1.55 ? [0.35, -0.05, 0] : [0.2, -0.05, 0]) : [0.3, 0, -0.04];
   const Z = s.L + 2 * fil[0], G = Math.max(0.2, s.L - 2 * s.T - 2 * fil[1]), pl = r((Z - G) / 2), span = r((Z + G) / 2), pw = r(Math.min(s.W + 2 * fil[2], (s.pitch || 9) - 0.13)); let f;

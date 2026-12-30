@@ -1,10 +1,10 @@
-// Headset model: panel, lens, eye, head motion, light, heat, weight and power, all from first-order physics.
+// Headset model: panel, lens, eye, head motion, light, heat, weight, and power, all from first-order physics.
 export const PANELS = {
   lcd25: { name: 'Fast LCD, 2.5 inch', px: 2064, py: 2208, pitch: 21, nits: 5500, fill: 0.62, watts: 1.1, mass: 9, price: 58, settle: 2.5, note: 'Bright backlight, visible blacks' },
   oled13: { name: 'Micro-OLED, 1.35 inch', px: 3552, py: 3840, pitch: 6.56, nits: 5000, fill: 0.72, watts: 1.2, mass: 6, price: 230, settle: 0.1, note: 'Very fine pixels, true black' },
   oled07: { name: 'Micro-OLED, 0.7 inch', px: 1920, py: 1200, pitch: 7.8, nits: 3000, fill: 0.7, watts: 0.45, mass: 3, price: 85, settle: 0.1, note: 'Small and sharp, for glasses' },
   uled: { name: 'Micro-LED, 0.18 inch', px: 1024, py: 768, pitch: 3.6, nits: 1.2e6, fill: 0.6, watts: 0.6, mass: 1, price: 120, settle: 0.01, note: 'Bright enough for daylight' },
-  uled13: { name: 'Micro-LED, 0.13 inch green', px: 640, py: 480, pitch: 4, nits: 2e6, fill: 0.6, watts: 0.06, mass: 0.15, price: 95, settle: 0.01, mono: true, note: 'One colour, tiny and very bright. Brightness and price are assumptions' }
+  uled13: { name: 'Micro-LED, 0.13 inch green', px: 640, py: 480, pitch: 4, nits: 2e6, fill: 0.6, watts: 0.06, mass: 0.15, price: 95, settle: 0.01, mono: true, note: 'One color, tiny and very bright. Brightness and price are assumptions' }
 };
 export const LENSES = {
   pancake: { name: 'Pancake, 26 mm', f: 26, D: 42, k1: -0.16, lca: 0.004, trans: 0.1, mass: 21, price: 22, see: 0, trk: 17, blur: [6, 20] },
@@ -22,7 +22,7 @@ export function fitLens(c, A, name) { const s = A.spots.filter(q => q.pts).map(q
 export const lensOf = c => { const l = LENSES[c.lens]; return { ...l, f0: l.f, f: c.f || l.f, ...(c.custom || {}) }; };
 /** Panel radius in mm for a view direction, and back. t is the tangent of the angle from the lens axis. */
 export const project = (l, t, s = 0) => l.f * (1 + s * l.lca) * t * (1 + l.k1 * t * t); export const unproject = (l, r, s = 0) => { const q = r / (l.f * (1 + s * l.lca)); let t = q; for (let i = 0; i < 12; i++) t -= (t * (1 + l.k1 * t * t) - q) / Math.max(0.15, 1 + 3 * l.k1 * t * t); return t; };
-/** Distances in metres at which the eyes may aim in comfort while the lenses hold the focus at `focus` metres: the two lines of Shibata and others, 2011, figure 17. */
+/** Distances in meters at which the eyes may aim in comfort while the lenses hold the focus at `focus` meters: the two lines of Shibata and others, 2011, figure 17. */
 export const cozy = focus => { const D = 1 / focus, far = (D - 0.442) / 1.129; return [1.035 / (D + 0.626), far > 0 ? 1 / far : Infinity]; };
 export function evalHeadset(c, x = {}) {
   const p = PANELS[c.panel], l = lensOf(c), w = p.px * p.pitch / 1000, hh = p.py * p.pitch / 1000, off = (c.ipd - c.eye) / 2, frame = 1000 / c.hz, tm = Math.min(1.35, l.k1 < 0 ? 0.98 / Math.sqrt(3 * -l.k1) : 2), edge = r => { const top = project(l, tm); return r >= top ? tm : unproject(l, r); }, ap = (l.D / 2 - Math.abs(off)) / c.relief, tx = Math.min(edge(w / 2), ap), ty = Math.min(edge(hh / 2), ap), hf = 2 * Math.atan(tx) * DEG, vf = 2 * Math.atan(ty) * DEG; const slope = t => l.f * (1 + 3 * l.k1 * t * t) * Math.cos(Math.atan(t)) ** -2, ppd = t => slope(t) / (p.pitch / 1000) / DEG;

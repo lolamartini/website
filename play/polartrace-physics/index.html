@@ -312,7 +312,7 @@ body.fs-lock { overflow: hidden; }
   .car { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; max-height: 860px; }
   .track { flex: 1 1 0; min-height: 380px; }
   .slide { grid-template-rows: minmax(0, 1fr); }
-  .slide .side { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .slide .side { overflow-y: auto; /* no overscroll-behavior: at its end the wheel goes on to the page */ scrollbar-width: thin; }
   .slide .side > * { flex-shrink: 0; } /* scroll the panel; never squeeze a paragraph to a sliver */
   .slide .viz { min-height: 0; }
 }
@@ -341,13 +341,6 @@ body.fs-lock { overflow: hidden; }
 .rail a:hover, .rail a:focus-visible { color: var(--dink); background: #33172a; }
 body.pg-open .rail, body.fs-lock .rail { display: none; }
 @media (max-width: 1239px) { .rail { display: none; } }
-
-/* scrolling lands on a section's start */
-@media (min-width: 981px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
-  main > section, footer { scroll-snap-align: start; }
-  .flow > .step { scroll-snap-align: center; }
-}
 
 /* gallery */
 .gal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
@@ -687,12 +680,12 @@ html.no-full .fs { display: none !important; }
       <h1 id="h1">Lens design that keeps track of polarization.</h1>
     </div>
     <div>
-      <p class="lede">Polartrace traces real rays through lenses, coatings, crystals and gratings and carries the full polarization of every one, with the lens designer's tools on top: spots, MTF, optimization and tolerancing.</p>
+      <p class="lede">Polartrace traces real rays through lenses, coatings, crystals, and gratings and carries the full polarization of every one, with the lens designer's tools on top: spots, MTF, optimization, and tolerancing.</p>
       <div class="cta">
         <button class="btn go" type="button" data-open=""><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the playground</button>
         <a class="btn ghost" href="#workflow">See what it does</a><span class="note">Free, in your browser. Nothing to install or upload.</span>
       </div>
-      <p class="proof"><a href="#accuracy"><b>484 of 484</b> validation cases pass on every build</a> · <a href="#speed"><b>1.1 billion</b> rays a second on a laptop’s graphics card</a><span> · open source · by <a href="#about">Lola Rosa Martinez</a></span></p>
+      <p class="proof"><a href="#accuracy"><b>490 of 490</b> validation cases pass on every build</a> · <a href="#speed"><b>1.1 billion</b> rays a second on a laptop’s graphics card</a><span> · open source · by <a href="#about">Lola Rosa Martinez</a></span></p>
           </div>
   </div>
   <div class="car" id="demos" role="region" aria-roledescription="carousel" aria-label="Interactive demos">
@@ -703,7 +696,7 @@ html.no-full .fs { display: none !important; }
         <div class="side">
           <div class="num"><span><b>01</b> / 12</span><button class="phys" type="button" data-phys="wp" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
           <h3>A polarizer and a waveplate</h3>
-          <p>Unpolarized light, a polarizer, then a retarder: the field vector is drawn along the beam, with the output ellipse and its point on the Poincaré sphere. Press Sweep to turn the polarizer, the plate or both, and watch the output state trace its path over the sphere.</p>
+          <p>Unpolarized light, a polarizer, then a retarder: the field vector is drawn along the beam, with the output ellipse and its point on the Poincaré sphere. Press Sweep to turn the polarizer, the plate, or both, and watch the output state trace its path over the sphere.</p>
           <div class="ctl">
             <span>Plate</span>
             <div class="seg" id="wp-plate" role="group" aria-label="Waveplate">
@@ -727,11 +720,11 @@ html.no-full .fs { display: none !important; }
           <button class="live" type="button" data-open="" data-view="synth"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the retarder solver</button>
         </div>
       </article>
-      <article class="slide" id="demo-fr" role="group" aria-roledescription="slide" aria-label="2 of 12: Fresnel, Brewster and total reflection">
-        <div class="viz"><canvas id="fr-cv" role="img" aria-label="Fresnel, Brewster and total reflection, drawn live from the settings beside it"></canvas><button class="fs" type="button" aria-label="Full screen" aria-pressed="false"><svg class="in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg></button></div>
+      <article class="slide" id="demo-fr" role="group" aria-roledescription="slide" aria-label="2 of 12: Fresnel, Brewster, and total reflection">
+        <div class="viz"><canvas id="fr-cv" role="img" aria-label="Fresnel, Brewster, and total reflection, drawn live from the settings beside it"></canvas><button class="fs" type="button" aria-label="Full screen" aria-pressed="false"><svg class="in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg></button></div>
         <div class="side">
           <div class="num"><span><b>02</b> / 12</span><button class="phys" type="button" data-phys="fr" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
-          <h3>Fresnel, Brewster and total reflection</h3>
+          <h3>Fresnel, Brewster, and total reflection</h3>
           <p>How much light an interface reflects depends on the angle and on the polarization. p light vanishes at Brewster’s angle; inside glass, past the critical angle, everything comes back with a phase step between s and p. Two of those steps make a Fresnel rhomb.</p>
           <div class="ctl">
             <span>Interface</span><div class="seg" id="fr-m" role="group" aria-label="Interface"><button type="button" data-v="ag" aria-pressed="true">Air → glass</button><button type="button" data-v="ga" aria-pressed="false">Glass → air</button><button type="button" data-v="al" aria-pressed="false">Air → aluminum</button></div>
@@ -847,11 +840,11 @@ html.no-full .fs { display: none !important; }
           <button class="live" type="button" data-open="GRIN rod lens: quarter pitch focuses on its back face"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the GRIN rod in the workbench</button>
         </div>
       </article>
-      <article class="slide" id="demo-bg" role="group" aria-roledescription="slide" aria-label="10 of 12: Blazed, sinusoidal and binary gratings">
+      <article class="slide" id="demo-bg" role="group" aria-roledescription="slide" aria-label="10 of 12: Blazed, sinusoidal, and binary gratings">
         <div class="viz"><canvas id="bg-cv" role="img" aria-label="Diffraction efficiency of a grating, drawn live from the settings beside it"></canvas><button class="fs" type="button" aria-label="Full screen" aria-pressed="false"><svg class="in" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg></button></div>
         <div class="side">
           <div class="num"><span><b>10</b> / 12</span><button class="phys" type="button" data-phys="bg" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
-          <h3>Blazed, sinusoidal and binary gratings</h3>
+          <h3>Blazed, sinusoidal, and binary gratings</h3>
           <p>The period of a grating decides where each order goes; the shape of its grooves decides how much light each gets. A sawtooth blazed for one wavelength sends nearly all of it into the first order. Symmetric grooves split it between +1 and −1.</p>
           <div class="ctl">
             <span>Grooves</span><div class="seg" id="bg-p" role="group" aria-label="Grooves"><button type="button" data-v="saw" aria-pressed="true">Sawtooth</button><button type="button" data-v="sin" aria-pressed="false">Sinusoidal</button><button type="button" data-v="bin" aria-pressed="false">Binary</button></div>
@@ -913,8 +906,8 @@ html.no-full .fs { display: none !important; }
     <h2 id="wy" style="max-width:26ch">Every surface changes the polarization of light. Polartrace keeps count.</h2>
     <div class="why">
       <div class="plain">
-        <p>Light vibrates in a direction as it travels: its polarization. Sunglasses, phone and laptop screens, 3D cinema, VR headsets and a good many microscopes and telescopes work by controlling it.</p>
-        <p>The catch is that every lens surface, coating, mirror and crystal changes the polarization a little as light passes. Enough small changes and a display loses contrast, a headset shows a ghost image, or an instrument measures the wrong thing.</p>
+        <p>Light vibrates in a direction as it travels: its polarization. Sunglasses, phone and laptop screens, 3D cinema, VR headsets, and a good many microscopes and telescopes work by controlling it.</p>
+        <p>The catch is that every lens surface, coating, mirror, and crystal changes the polarization a little as light passes. Enough small changes and a display loses contrast, a headset shows a ghost image, or an instrument measures the wrong thing.</p>
         <p>Polartrace is lens-design software that follows the polarization of every ray through every surface, so those effects are on the screen while the design can still change. It is free, it runs in a web browser with nothing to install, and its source is open.</p>
         <p class="sig">I'm Lola, the optical engineer behind it. <a href="#about">More about that below.</a></p>
       </div>
@@ -931,15 +924,15 @@ html.no-full .fs { display: none !important; }
       </div>
     </div>
     <dl class="facts">
-      <div><dt>484</dt><dd>validation cases against textbooks and published results, all passing on every build</dd></div>
-      <div><dt>7 × 10⁻⁹</dt><dd>worst disagreement between the Rust engine and its JavaScript port, over 806 requests</dd></div>
+      <div><dt>490</dt><dd>validation cases against textbooks and published results, all passing on every build</dd></div>
+      <div><dt>7 × 10⁻⁹</dt><dd>worst disagreement between the Rust engine and its JavaScript port, over 817 requests</dd></div>
       <div><dt>1,660</dt><dd>optical glasses from seven makers, beside 3,576 pages of the refractiveindex.info database</dd></div>
       <div><dt>Free</dt><dd>and open source under MIT or Apache-2.0, for commercial and research use</dd></div>
     </dl>
     <h3 class="watch">Watch it work</h3>
     <p class="watchsub">Three short recordings of the real application, no narration.</p>
     <div class="vids">
-      <figure><video controls muted playsinline></video><figcaption><b>A lens, start to analysis</b><span>Example gallery, spots, MTF and the Mueller pupil of a Cooke triplet. 25 s.</span></figcaption></figure>
+      <figure><video controls muted playsinline></video><figcaption><b>A lens, start to analysis</b><span>Example gallery, spots, MTF, and the Mueller pupil of a Cooke triplet. 25 s.</span></figcaption></figure>
       <figure><video controls muted playsinline></video><figcaption><b>Solve, then tolerance</b><span>Waveplates for H to an ellipse, and a Monte Carlo with re-alignment. 26 s.</span></figcaption></figure>
       <figure><video controls muted playsinline></video><figcaption><b>Measured Mueller data</b><span>A film's tilt scan fitted, a waveplate's spectrum, a matrix that is not physical. 23 s.</span></figcaption></figure>
     </div>
@@ -951,14 +944,14 @@ html.no-full .fs { display: none !important; }
     <div>
       <p class="kicker">Validation</p>
       <h2 id="ah">Checked against the books, every build.</h2>
-      <p class="intro" style="margin-bottom:0">Each case compares the engine with a closed form, a published value or an independent algorithm, and states its tolerance. The app can re-run the comparison on your own machine from its Verify tab.</p>
+      <p class="intro" style="margin-bottom:0">Each case compares the engine with a closed form, a published value, or an independent algorithm, and states its tolerance. The app can re-run the comparison on your own machine from its Verify tab.</p>
       <div class="engines">
-        <div><b>484 / 484</b><span>physics validation cases pass, in 68 groups</span></div>
+        <div><b>490 / 490</b><span>physics validation cases pass, in 69 groups</span></div>
         <div><b>806 / 806</b><span>requests give the same numbers in the Rust engine and the in-browser JavaScript engine, worst deviation 7 × 10⁻⁹</span></div>
       </div>
       <div class="ask">
         <b>Help check the exports</b>
-        <p>Zemax, STEP, STL, 3MF and OBJ files are read back by Polartrace and by Open CASCADE on every build, but not yet in OpticStudio, SolidWorks or Fusion. If you have one of them, open an export and say how it went; “it just worked” counts.</p>
+        <p>Zemax, STEP, STL, 3MF, and OBJ files are read back by Polartrace and by Open CASCADE on every build, but not yet in OpticStudio, SolidWorks, or Fusion. If you have one of them, open an export and say how it went; “it just worked” counts.</p>
         <a href="https://github.com/lolamartini/polartrace/issues/new?template=export-report.yml" target="_blank" rel="noopener">Report how an export opened ↗</a>
       </div>
     </div>
@@ -971,7 +964,7 @@ html.no-full .fs { display: none !important; }
         <tr><td>Image quality: fans, Seidel, PSF, MTF, Strehl</td><td>Welford, Goodman, defocus closed forms</td><td class="n">34</td></tr>
         <tr><td>Materials and dispersion</td><td>Schott, refractiveindex.info, Zemax formulas</td><td class="n">31</td></tr>
         <tr><td>Optimizer, tolerancing, import and export</td><td>Literature designs, statistics</td><td class="n">34</td></tr>
-        <tr><td>Robustness at domain edges, literature classics</td><td>Grazing, critical and Brewster limits</td><td class="n">27</td></tr>
+        <tr><td>Robustness at domain edges, literature classics</td><td>Grazing, critical, and Brewster limits</td><td class="n">27</td></tr>
         <tr><td>Non-sequential, scatter, photometry, color</td><td>Power balance, CIE</td><td class="n">26</td></tr>
         <tr><td>Crystals, gratings, beams, pulses, sensors</td><td>Moharam RCWA, Siegman, Bor</td><td class="n">54</td></tr>
         <tr><td>Polarization synthesis</td><td>Simon &amp; Mukunda, Pancharatnam</td><td class="n">10</td></tr>
@@ -992,13 +985,13 @@ html.no-full .fs { display: none !important; }
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Build</div>
-          <h3>Lenses, coatings, crystals and gratings in one prescription</h3>
-          <p>Spheres, aspheres, Q-con and Zernike freeforms, decenters and folds. Thin-film stacks on any surface, birefringent and optically active crystals, stress birefringence, and rigorous RCWA gratings.</p>
+          <h3>Lenses, coatings, crystals, and gratings in one prescription</h3>
+          <p>Spheres, aspheres, Q-con and Zernike freeforms, decenters, and folds. Thin-film stacks on any surface, birefringent and optically active crystals, stress birefringence, and rigorous RCWA gratings.</p>
           <ul>
-            <li>The refractiveindex.info database built in: 3,576 pages of glasses, crystals and metals</li>
+            <li>The refractiveindex.info database built in: 3,576 pages of glasses, crystals, and metals</li>
             <li>Zemax files in and out, with their glasses and coatings; one-click release package</li>
             <li>Gradient-index media and absorbing glass, traced with real rays</li>
-            <li>A design assistant that starts singlets, achromats, triplets and mirrors from a specification</li>
+            <li>A design assistant that starts singlets, achromats, triplets, and mirrors from a specification</li>
           </ul>
           <div class="acts"><button class="live" type="button" data-open="Grating spectrometer (600 lines/mm, RCWA)" data-tab="grat"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the grating spectrometer</button><button class="phys" type="button" data-phys="build" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
         </div>
@@ -1007,10 +1000,10 @@ html.no-full .fs { display: none !important; }
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Analyze</div>
-          <h3>Spots, fans, MTF and the polarization that shapes them</h3>
-          <p>Spot diagrams, ray and OPD fans, Seidel sums, field curves, polychromatic MTF and encircled energy. The point spread function is computed from the Jones pupil, so polarization aberrations show up in the MTF.</p>
+          <h3>Spots, fans, MTF, and the polarization that shapes them</h3>
+          <p>Spot diagrams, ray and OPD fans, Seidel sums, field curves, polychromatic MTF, and encircled energy. The point spread function is computed from the Jones pupil, so polarization aberrations show up in the MTF.</p>
           <ul>
-            <li>Physical optics propagation, Gaussian beams and fiber coupling</li>
+            <li>Physical optics propagation, Gaussian beams, and fiber coupling</li>
             <li>Image simulation over the whole field, through to a camera sensor</li>
             <li>Full-field aberration maps that find the nodes of tilted and decentered systems</li>
             <li>Partial coherence, ultrafast pulses, and stray light by Monte Carlo</li>
@@ -1022,8 +1015,8 @@ html.no-full .fs { display: none !important; }
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Improve</div>
-          <h3>Optimize the shape, the glasses and the coatings</h3>
-          <p>Damped least squares on curvatures, thicknesses, aspheres and coating layers, with focal-length, track and polarization targets. Add glass substitution and multi-start for a global search, or let the coating designer fit a stack to a spectrum.</p>
+          <h3>Optimize the shape, the glasses, and the coatings</h3>
+          <p>Damped least squares on curvatures, thicknesses, aspheres, and coating layers, with focal-length, track, and polarization targets. Add glass substitution and multi-start for a global search, or let the coating designer fit a stack to a spectrum.</p>
           <ul>
             <li>Merit operands from any analysis: distortion, MTF, retardance, leak</li>
             <li>Stock-lens matching against a catalog</li>
@@ -1035,16 +1028,16 @@ html.no-full .fs { display: none !important; }
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Check</div>
-          <h3>Ghosts, scatter and tolerances before anything is ordered</h3>
-          <p>Ghost paths split at every interface, every diffraction order and every crystal mode, with the power and footprint of each. Then a Monte Carlo of manufacturing errors, with real compensators, assembly shims and a cost-aware allocation of the tolerances.</p>
+          <h3>Ghosts, scatter, and tolerances before anything is ordered</h3>
+          <p>Ghost paths split at every interface, every diffraction order, and every crystal mode, with the power and footprint of each. Then a Monte Carlo of manufacturing errors, with real compensators, assembly shims, and a cost-aware allocation of the tolerances.</p>
           <ul>
             <li>Folded systems too: a VR pancake lens's extra trips between its half mirror and reflective polarizer, ranked by power</li>
-            <li>Lambertian, Gaussian and Harvey scatter, separated from ghosts on the detector</li>
+            <li>Lambertian, Gaussian, and Harvey scatter, separated from ghosts on the detector</li>
             <li>STOP analysis from finite-element displacements</li>
           </ul>
           <div class="acts"><button class="live" type="button" data-open="Pancake fold (demo)" data-tab="ghost"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the pancake lens ghosts</button><button class="phys" type="button" data-phys="check" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
         </div>
-        <div class="shot" data-zoom><img width="2160" height="1320" alt="Ghost paths of a VR pancake lens: the folded nominal path through the half mirror, quarter-wave plate and reflective polarizer, and a ghost that makes six reflections, with both landing on the eye-plane detector" loading="lazy"></div>
+        <div class="shot" data-zoom><img width="2160" height="1320" alt="Ghost paths of a VR pancake lens: the folded nominal path through the half mirror, quarter-wave plate, and reflective polarizer, and a ghost that makes six reflections, with both landing on the eye-plane detector" loading="lazy"></div>
       </article>
     </div>
   </div>
@@ -1054,13 +1047,13 @@ html.no-full .fs { display: none !important; }
   <div class="wrap">
     <p class="kicker">Polarization synthesis: the retarder solver</p>
     <h2 id="ph">Ask for the state. Get the waveplates.</h2>
-    <p class="intro">The polarization synthesis view solves the inverse problems: which plates, variable retarders and rotators, at which angles, give the state or the retarder you need. Then it tells you which answer survives a real bench.</p>
+    <p class="intro">The polarization synthesis view solves the inverse problems: which plates, variable retarders, and rotators, at which angles, give the state or the retarder you need. Then it tells you which answer survives a real bench.</p>
     <div class="grid">
-      <div class="shot" data-zoom><img width="2160" height="1320" alt="The retarder solver on the Poincaré sphere: an elliptical 120° retarder written as quarter-, half- and quarter-wave plates, the path of horizontal light through each plate in its own color, and the cloud of outputs from a Monte Carlo of axis and retardance errors" loading="lazy"></div>
+      <div class="shot" data-zoom><img width="2160" height="1320" alt="The retarder solver on the Poincaré sphere: an elliptical 120° retarder written as quarter-, half-, and quarter-wave plates, the path of horizontal light through each plate in its own color, and the cloud of outputs from a Monte Carlo of axis and retardance errors" loading="lazy"></div>
       <dl class="modes">
-        <div><dt>Connect two states</dt><dd>Every setting of QWP, HWP, LCVR, rotator or your own parts that takes one state to another, including continuous families.</dd></div>
-        <div><dt>Decompose a retarder</dt><dd>Any Jones or Mueller matrix as quarter–half–quarter plates, LCVR Euler angles or retarder plus rotator, or its inverse as a compensator.</dd></div>
-        <div><dt>Design an achromat</dt><dd>Plate azimuths that act as one retarder across a band, for zero-order, multi-order or real crystal plates.</dd></div>
+        <div><dt>Connect two states</dt><dd>Every setting of QWP, HWP, LCVR, rotator, or your own parts that takes one state to another, including continuous families.</dd></div>
+        <div><dt>Decompose a retarder</dt><dd>Any Jones or Mueller matrix as quarter–half–quarter plates, LCVR Euler angles, or retarder plus rotator, or its inverse as a compensator.</dd></div>
+        <div><dt>Design an achromat</dt><dd>Plate azimuths that act as one retarder across a band, for zero-order, multi-order, or real crystal plates.</dd></div>
         <div><dt>Compensate the design</dt><dd>Plates that cancel the chief ray's retardance, with the residual shown over the whole pupil.</dd></div>
         <div><dt>Geometric phase</dt><dd>The Pancharatnam phase of any loop of states, and of every solution's own path.</dd></div>
       </dl>
@@ -1113,13 +1106,13 @@ html.no-full .fs { display: none !important; }
           </ul>
           <div class="acts"><button class="live" type="button" data-open="" data-view="synth"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the retarder solver</button><button class="phys" type="button" data-phys="tol" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
         </div>
-        <div class="shot" data-zoom><img width="2160" height="1320" alt="Monte Carlo tolerance of a quarter-wave and half-wave plate pair: yield, histogram and error budget" loading="lazy"></div>
+        <div class="shot" data-zoom><img width="2160" height="1320" alt="Monte Carlo tolerance of a quarter-wave and half-wave plate pair: yield, histogram, and error budget" loading="lazy"></div>
       </article>
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Measure</div>
           <h3>Polarimeter data in, film parameters out</h3>
-          <p>Open an Axometrics AxoScan export, a lab spreadsheet or plain 4 × 4 matrices: columns are found by name. Every matrix is checked against Cloude's criterion and decomposed. A tilt scan of a retardation film gives R₀ = 137.506 ± 0.025 nm, R_th = 94.88 ± 0.13 nm and its slow axis to 0.004°.</p>
+          <p>Open an Axometrics AxoScan export, a lab spreadsheet, or plain 4 × 4 matrices: columns are found by name. Every matrix is checked against Cloude's criterion and decomposed. A tilt scan of a retardation film gives R₀ = 137.506 ± 0.025 nm, R_th = 94.88 ± 0.13 nm and its slow axis to 0.004°.</p>
           <ul>
             <li>Film model by the extended Jones method, Fresnel faces included</li>
             <li>Or any retarder and rotator sequence against a spectral scan</li>
@@ -1127,7 +1120,7 @@ html.no-full .fs { display: none !important; }
           </ul>
           <div class="acts"><button class="live" type="button" data-open="" data-view="meas"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the measured-data view</button><button class="phys" type="button" data-phys="meas" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
         </div>
-        <div class="shot" data-zoom><img width="2160" height="1320" alt="Sixteen Mueller elements of a tilt scan, measured against the fitted film model, with the fitted R0, Rth and slow axis" loading="lazy"></div>
+        <div class="shot" data-zoom><img width="2160" height="1320" alt="Sixteen Mueller elements of a tilt scan, measured against the fitted film model, with the fitted R0, Rth, and slow axis" loading="lazy"></div>
       </article>
     </div>
   </div>
@@ -1137,7 +1130,7 @@ html.no-full .fs { display: none !important; }
   <div class="wrap">
     <p class="kicker">Optomechanics: the element designer</p>
     <h2 id="eh">From prescription to parts a shop can make.</h2>
-    <p class="intro">Every lens and mirror in your design becomes a solid you can turn in your hand: glass you can see through, or an opaque part, with the edge, chamfers, steps and bore a real drawing needs. Then put them in a barrel and hand the whole assembly to CAD.</p>
+    <p class="intro">Every lens and mirror in your design becomes a solid you can turn in your hand: glass you can see through, or an opaque part, with the edge, chamfers, steps, and bore a real drawing needs. Then put them in a barrel and hand the whole assembly to CAD.</p>
     <div class="flow">
       <article class="step">
         <div class="txt">
@@ -1145,8 +1138,8 @@ html.no-full .fs { display: none !important; }
           <h3>See it as glass, as a solid, or as wire</h3>
           <p>Glass mode draws each element solid and transparent, with ground edges frosted and the clear apertures outlined. Opaque shades it as a part, and Section cuts a quarter away so you can read its thickness. Assembly puts every element in its place with the traced rays, and explodes them apart on a slider.</p>
           <ul>
-            <li>Orbit, pan and zoom; front, side, top and iso views; orthographic or perspective</li>
-            <li>Edges, clear apertures and a ground grid with its pitch</li>
+            <li>Orbit, pan, and zoom; front, side, top, and iso views; orthographic or perspective</li>
+            <li>Edges, clear apertures, and a ground grid with its pitch</li>
             <li>Tilts and decenters from the layout; mirrors get a substrate</li>
           </ul>
           <button class="live" type="button" data-open="Cooke triplet, three fields" data-tab="elem"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the triplet's elements</button>
@@ -1157,11 +1150,11 @@ html.no-full .fs { display: none !important; }
         <div class="txt">
           <div class="tag"><i></i>Drawing</div>
           <h3>Diameter, chamfers, steps, checked and dimensioned</h3>
-          <p>Set the outer diameter, chamfers, a mounting step, a bore, and whether the faces outside the clear aperture are flat or follow the surface. The center and edge thickness, mass and a manufacturability check update as you go, and the section drawing is dimensioned for you.</p>
+          <p>Set the outer diameter, chamfers, a mounting step, a bore, and whether the faces outside the clear aperture are flat or follow the surface. The center and edge thickness, mass, and a manufacturability check update as you go, and the section drawing is dimensioned for you.</p>
           <ul>
-            <li>Warns on thin edges, D/t, aperture margin, steep slopes and crossing surfaces</li>
+            <li>Warns on thin edges, D/t, aperture margin, steep slopes, and crossing surfaces</li>
             <li>Measure tool that snaps to corners</li>
-            <li>STEP, STL, 3MF and OBJ, every part in place; DXF profile, SVG drawing</li>
+            <li>STEP, STL, 3MF, and OBJ, every part in place; DXF profile, SVG drawing</li>
           </ul>
           <button class="live" type="button" data-open="Cassegrain telescope (aluminum mirrors)" data-tab="elem"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the Cassegrain's mirrors</button>
         </div>
@@ -1170,24 +1163,24 @@ html.no-full .fs { display: none !important; }
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Housing</div>
-          <h3>A barrel, spacers and a retaining ring, built around the lenses</h3>
-          <p>Turn on Housing and the coaxial lenses get a barrel with stepped bores, spacers that rest on each lens between its clear aperture and its chamfer, sleeves for lenses narrower than their bore, a stop diaphragm and a retaining ring. The triplet comes out at 25.5 g in black-anodized aluminum, with every part's diameters and length in a table.</p>
+          <h3>A barrel, spacers, and a retaining ring, built around the lenses</h3>
+          <p>Turn on Housing and the coaxial lenses get a barrel with stepped bores, spacers that rest on each lens between its clear aperture and its chamfer, sleeves for lenses narrower than their bore, a stop diaphragm, and a retaining ring. The triplet comes out at 25.5 g in black-anodized aluminum, with every part's diameters and length in a table.</p>
           <ul>
             <li>Loads from the end that needs fewer sleeves, or the one you choose</li>
-            <li>Warns about short spacers, thin walls and lenses that touch</li>
-            <li>STEP solids that open as valid in CAD, prisms and freeforms included: spheres, cones and planes exact</li>
+            <li>Warns about short spacers, thin walls, and lenses that touch</li>
+            <li>STEP solids that open as valid in CAD, prisms and freeforms included: spheres, cones, and planes exact</li>
           </ul>
           <button class="live" type="button" data-open="Cooke triplet, three fields" data-tab="elem"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the triplet and press Housing</button>
         </div>
-        <div class="shot" data-zoom><img width="2160" height="1320" alt="The Cooke triplet in an aluminum barrel with a quarter cut away, showing the spacers, a sleeve and the retaining ring, beside its assembly half-section and parts table" loading="lazy"></div>
+        <div class="shot" data-zoom><img width="2160" height="1320" alt="The Cooke triplet in an aluminum barrel with a quarter cut away, showing the spacers, a sleeve, and the retaining ring, beside its assembly half-section and parts table" loading="lazy"></div>
       </article>
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Glass map</div>
           <h3>Every maker's glass on one map, and the nearest equivalents</h3>
-          <p>About 1,660 optical glasses from SCHOTT, OHARA, HIKARI, CDGM, HOYA, SUMITA and LZOS, plotted as index against Abbe number or as partial dispersion against the normal line. The triplet's N-F2 has HIKARI J-F2 and CDGM H-F4 as its closest matches; one click puts either on the surface, and undo takes it back.</p>
+          <p>About 1,660 optical glasses from SCHOTT, OHARA, HIKARI, CDGM, HOYA, SUMITA, and LZOS, plotted as index against Abbe number or as partial dispersion against the normal line. The triplet's N-F2 has HIKARI J-F2 and CDGM H-F4 as its closest matches; one click puts either on the surface, and undo takes it back.</p>
           <ul>
-            <li>Matched on nd, Vd and PgF, so apochromats keep their color correction</li>
+            <li>Matched on nd, Vd, and PgF, so apochromats keep their color correction</li>
             <li>Footprint and vignetting analysis shows how full every surface is</li>
             <li>ISO 10110 callouts and a rough cost per element, at 1 to 1,000 off</li>
           </ul>
@@ -1203,7 +1196,7 @@ html.no-full .fs { display: none !important; }
   <div class="wrap">
     <p class="kicker">Requirements, thermal and laser checks</p>
     <h2 id="sh">Does it meet the spec, in the heat, under the laser?</h2>
-    <p class="intro">Write the requirements once and watch them after every edit. Sweep the design over temperature in its mount, find the laser ghosts that focus, and bring the polarization lab in: liquid-crystal cells, polarimeters, metasurfaces and Mueller images.</p>
+    <p class="intro">Write the requirements once and watch them after every edit. Sweep the design over temperature in its mount, find the laser ghosts that focus, and bring the polarization lab in: liquid-crystal cells, polarimeters, metasurfaces, and Mueller images.</p>
     <div class="flow">
       <article class="step">
         <div class="txt">
@@ -1225,7 +1218,7 @@ html.no-full .fs { display: none !important; }
           <h3>Focus over −20 … 60 °C, in its mount</h3>
           <p>Every glass takes the Schott dn/dT model and its own expansion, the air spaces follow the mount. The doublet’s focus moves −1.3 µm/K in aluminum, 57 µm over the range against a ±35 µm depth of focus: change the mount and read the drift again. Mount stress adds retardance that grows with ΔT.</p>
           <ul>
-            <li>EFL, focus change, spots and stress retardance against temperature</li>
+            <li>EFL, focus change, spots, and stress retardance against temperature</li>
             <li>Thin-lens check d ln f/dT = α − (dn/dT)/(n − 1) to 0.4 %</li>
             <li>A passive athermal test against the depth of focus</li>
           </ul>
@@ -1254,7 +1247,7 @@ html.no-full .fs { display: none !important; }
           <p>A twisted-nematic cell from the Oseen–Frank energy, its threshold and viewing cone; a polarimeter at κ = √3 and a calibration that recovers its errors; sub-wavelength gratings by Rytov’s exact equations; imaging-polarimeter maps with a Zernike fit; and any prescription value fitted to measured Mueller matrices.</p>
           <ul>
             <li>The optimizer can aim every ray at a point on the Poincaré sphere</li>
-            <li>Tilt, decenter and crystal-angle variables</li>
+            <li>Tilt, decenter, and crystal-angle variables</li>
             <li>Validation cases against closed forms and the literature</li>
           </ul>
           <button class="live" type="button" data-open="" data-view="lc"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the liquid-crystal cell</button>
@@ -1273,7 +1266,7 @@ html.no-full .fs { display: none !important; }
           </ul>
           <button class="live" type="button" data-open="" data-tab="board"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the Board</button>
         </div>
-        <div class="shot" data-zoom><img width="2160" height="1320" alt="The Board: spot diagrams of a doublet and a triplet, an MTF and a laser ghost check pinned side by side with their numbers" loading="lazy"></div>
+        <div class="shot" data-zoom><img width="2160" height="1320" alt="The Board: spot diagrams of a doublet and a triplet, an MTF, and a laser ghost check pinned side by side with their numbers" loading="lazy"></div>
       </article>
     </div>
   </div>
@@ -1283,7 +1276,7 @@ html.no-full .fs { display: none !important; }
   <div class="wrap">
     <p class="kicker">Beyond the centered lens</p>
     <h2 id="dh">Tilted, graded, absorbing, and on the test bench.</h2>
-    <p class="intro">Real systems are misaligned, their glass absorbs, their coatings thin toward the edge and their barrels scatter light. Polartrace models each with real rays and checks each against a closed form. Then it designs the test that proves the mirror was made right.</p>
+    <p class="intro">Real systems are misaligned, their glass absorbs, their coatings thin toward the edge, and their barrels scatter light. Polartrace models each with real rays and checks each against a closed form. Then it designs the test that proves the mirror was made right.</p>
     <div class="flow">
       <article class="step">
         <div class="txt">
@@ -1306,22 +1299,22 @@ html.no-full .fs { display: none !important; }
           <p>Choose a concave asphere and Polartrace designs its interferometric test: the best-fit sphere, the departure and its fringe density, and a computer-generated hologram that turns the test wave into the surface’s normals. The whole test is then traced as a prescription, so the null is proven, not assumed.</p>
           <ul>
             <li>f/4 paraboloid: 3.04 µm from its best-fit sphere, 9.6 waves double pass</li>
-            <li>CGH phase, line density and size for any plate position</li>
+            <li>CGH phase, line density, and size for any plate position</li>
             <li>Traced residual of the null: 2 × 10⁻⁵ waves RMS</li>
           </ul>
           <div class="acts"><button class="live" type="button" data-open="Null test: f/4 paraboloid with a CGH"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the null test</button><button class="phys" type="button" data-phys="null" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
         </div>
-        <div class="shot" data-zoom><img width="2160" height="1320" alt="Interferometric null test of an f/4 paraboloid: departure from the best-fit sphere, CGH line density and the traced residual" loading="lazy"></div>
+        <div class="shot" data-zoom><img width="2160" height="1320" alt="Interferometric null test of an f/4 paraboloid: departure from the best-fit sphere, CGH line density, and the traced residual" loading="lazy"></div>
       </article>
     </div>
     <div class="also">
       <h3>Also modeled, each checked against a closed form</h3>
       <ul>
       <li><b>Gradient-index glass</b><span>Rays curve through an index that changes with radius and depth, integrated by fourth-order Runge–Kutta with their polarization. A quarter-pitch rod focuses on its own back face.</span><span class="acts"><button class="live" type="button" data-open="GRIN rod lens: quarter pitch focuses on its back face"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the GRIN rod</button><button class="phys" type="button" data-phys="grin" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
-      <li><b>Glass that absorbs</b><span>Catalog internal transmittance becomes κ at each wavelength, so filters, infrared glasses and long prisms lose the right amount of light.</span><span class="acts"><button class="live" type="button" data-open="" data-tab="mat"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open Materials</button><button class="phys" type="button" data-phys="abs" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
+      <li><b>Glass that absorbs</b><span>Catalog internal transmittance becomes κ at each wavelength, so filters, infrared glasses, and long prisms lose the right amount of light.</span><span class="acts"><button class="live" type="button" data-open="" data-tab="mat"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open Materials</button><button class="phys" type="button" data-phys="abs" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
       <li><b>Coatings that thin toward the edge</b><span>A cosᵖ deposition law scales every layer where each ray lands, so a steep lens edge gets the reflectance and retardance of its thinner film.</span><span class="acts"><button class="live" type="button" data-open="" data-tab="coat"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open Coatings</button><button class="phys" type="button" data-phys="taper" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
-      <li><b>Blazed, sinusoidal and slanted gratings</b><span>RCWA slices each groove into a staircase of ridges: blazed spectrometer gratings and slanted waveguide couplers, in both polarizations.</span><span class="acts"><button class="live" type="button" data-open="Grating spectrometer (600 lines/mm, RCWA)" data-tab="grat"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the spectrometer</button><button class="phys" type="button" data-phys="grat" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
-      <li><b>Light off the barrel walls</b><span>The barrel, spacers and retaining ring join the stray-light trace as matte absorbers.</span><span class="acts"><button class="live" type="button" data-open="Stray light: scatter from a dusty doublet" data-tab="ghost"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open stray light</button><button class="phys" type="button" data-phys="house" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
+      <li><b>Blazed, sinusoidal, and slanted gratings</b><span>RCWA slices each groove into a staircase of ridges: blazed spectrometer gratings and slanted waveguide couplers, in both polarizations.</span><span class="acts"><button class="live" type="button" data-open="Grating spectrometer (600 lines/mm, RCWA)" data-tab="grat"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open the spectrometer</button><button class="phys" type="button" data-phys="grat" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
+      <li><b>Light off the barrel walls</b><span>The barrel, spacers, and retaining ring join the stray-light trace as matte absorbers.</span><span class="acts"><button class="live" type="button" data-open="Stray light: scatter from a dusty doublet" data-tab="ghost"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open stray light</button><button class="phys" type="button" data-phys="house" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></span></li>
       </ul>
       <p class="note">Every demo and section has a <b>The physics</b> button: the idea in plain words, the equations, things to try, and a link to the derivation. <button class="phys" type="button" data-phys="wp" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>Try one: the waveplate</button></p>
     </div>
@@ -1332,17 +1325,17 @@ html.no-full .fs { display: none !important; }
   <div class="wrap">
     <p class="kicker">Speed</p>
     <h2 id="sph">A billion rays a second, on a laptop.</h2>
-    <p class="intro">Irradiance on a sensor, stray-light maps and spot statistics need rays by the billion, and keeping a record of each one is what makes that slow. In plaid mode the graphics card makes the rays, traces them and adds them up, and only the totals come back. Ten billion rays through a Cooke triplet took 9.1 seconds on a laptop’s graphics card.</p>
+    <p class="intro">Irradiance on a sensor, stray-light maps, and spot statistics need rays by the billion, and keeping a record of each one is what makes that slow. In plaid mode the graphics card makes the rays, traces them, and adds them up, and only the totals come back. Ten billion rays through a Cooke triplet took 9.1 seconds on a laptop’s graphics card.</p>
     <div class="flow">
       <article class="step">
         <div class="txt">
           <div class="tag"><i></i>Fast trace</div>
           <h3>Count every ray, keep none</h3>
-          <p>Choose how many rays and press Trace. The answer is how many reach the image, where each field’s spot sits and how wide it is, and a map of where the light lands. Rays aimed at the aperture stop are aimed on the card too. The same tab runs in this page, on your own graphics card through WebGPU, or on the processor without one.</p>
+          <p>Choose how many rays and press Trace. The answer is how many reach the image, where each field’s spot sits and how wide it is, and a map of where the light lands. Rays aimed at the aperture stop are aimed on the card too. The same tab runs in this page, on your own graphics card through WebGPU, or on the processor without one. <b>Speed test</b> finds out in a few seconds how many rays a second your own device traces.</p>
           <ul>
             <li>1.1 billion rays a second, start to finish, on a laptop’s RTX 5070</li>
             <li>Memory does not grow with the ray count: no ray is ever listed</li>
-            <li>Sums kept to 32 digits, so the spot size is right at ten billion rays</li>
+            <li>Sums kept in extended precision, so the spot size is right at ten billion rays</li>
           </ul>
           <div class="acts"><button class="live" type="button" data-open="Cooke triplet, three fields" data-tab="fast"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13 8z"/></svg>Open Fast trace</button><button class="phys" type="button" data-phys="plaid" aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2c1.8-.7 3.7-.5 5.5.8v9.3c-1.8-1.3-3.7-1.5-5.5-.8zM13.5 3.2c-1.8-.7-3.7-.5-5.5.8v9.3c1.8-1.3 3.7-1.5 5.5-.8z"/></svg>The physics</button></div>
         </div>
@@ -1359,14 +1352,39 @@ html.no-full .fs { display: none !important; }
           <tr><td>10 billion</td><td>9.10 s</td><td class="n">1.10 billion</td></tr>
         </tbody>
       </table>
-      <p class="note">A Cooke triplet (50 mm, f/4), three fields and three wavelengths, the beam filling the first surface; geometry only, in single precision, with the native engine on an Intel Core i7-13620H laptop with 16 GB of memory and an NVIDIA GeForce RTX 5070 Laptop GPU. Polarization, extended precision and a record of every ray run on the same tracer at lower rates. <a href="/docs/large-traces/">When to use plaid mode, its limits, and how a large trace stays within memory</a>.</p>
+      <p class="note">A Cooke triplet (50 mm, f/4), three fields and three wavelengths, the beam filling the first surface; geometry only, in single precision, with the native engine on an Intel Core i7-13620H laptop with 16 GB of memory and an NVIDIA GeForce RTX 5070 Laptop GPU. Polarization, extended precision, and a record of every ray run on the same tracer at lower rates. <a href="/docs/large-traces/">When to use plaid mode, its limits, and how a large trace stays within memory</a>.</p>
+    </div>
+    <div class="also" id="speed-modes">
+      <h3>What that number does and does not include</h3>
+      <p class="note">The speeds above are <b>plaid mode, f32, no polarization, rays not aimed at the stop</b>: the lightest work a ray can be given. The other modes do more for each ray, and are slower.</p>
+      <div style="overflow-x:auto"><table class="ref" style="margin-top:14px;min-width:640px">
+        <thead><tr><th>Mode</th><th>What each ray carries</th><th>What is kept</th><th>Runs on</th></tr></thead>
+        <tbody>
+          <tr><td>Plaid</td><td>Position, direction, optical path</td><td>Totals only</td><td>CPU, graphics card, browser</td></tr>
+          <tr><td>Plaid, with polarization</td><td>Also a 3 × 3 complex polarization matrix, through every coating</td><td>Totals: also transmission, diattenuation, retardance, and a map of the light</td><td>CPU, graphics card, browser</td></tr>
+          <tr><td>Standard, no polarization</td><td>Position, direction, optical path</td><td>A record of every ray</td><td>CPU, graphics card, browser</td></tr>
+          <tr><td>Standard, with polarization</td><td>Also a 3 × 3 complex polarization matrix, through every coating</td><td>A record of every ray</td><td>CPU, graphics card, browser</td></tr>
+          <tr><td>Full tracer</td><td>Everything, crystals, stress and coupled-wave gratings included</td><td>Every ray’s whole path</td><td>CPU, browser, in f64</td></tr>
+        </tbody>
+      </table></div>
+      <div style="overflow-x:auto"><table class="ref" style="margin-top:22px;min-width:640px">
+        <thead><tr><th>Precision</th><th>Made of</th><th>Digits</th><th>Worst landing error, Cooke triplet</th><th>Runs on</th></tr></thead>
+        <tbody>
+          <tr><td>f32</td><td>One 32-bit float</td><td>7</td><td>2 × 10⁻⁵ mm</td><td>CPU, graphics card, browser graphics card</td></tr>
+          <tr><td>df64</td><td>Two 32-bit floats</td><td>14</td><td>9 × 10⁻¹³ mm</td><td>CPU, graphics card</td></tr>
+          <tr><td>f64</td><td>One 64-bit float</td><td>16</td><td>3 × 10⁻¹⁴ mm</td><td>CPU</td></tr>
+          <tr><td>qf128</td><td>Four 32-bit floats</td><td>29</td><td>2 × 10⁻²⁷ mm</td><td>CPU, graphics card</td></tr>
+          <tr><td>dd</td><td>Two 64-bit floats</td><td>32</td><td>The reference</td><td>CPU</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Planes and conics are intersected in closed form, aspheres and freeforms by Newton iteration, meshes by Möller–Trumbore over a bounding-volume hierarchy; coatings by the characteristic-matrix method. df64 and qf128 are built from ordinary floats and need every operation rounded exactly as written, which a browser’s WebGPU cannot promise, so the browser’s graphics card runs f32 only. <a href="/docs/technical-reference/#154-extended-precision-and-the-gpu-batch-tracer">The algorithms in full</a>.</p>
     </div>
   </div>
 </section>
 
 <section id="script" aria-labelledby="sch">
   <div class="wrap">
-    <p class="kicker">Python, the command line and AI agents</p>
+    <p class="kicker">Python, the command line, and AI agents</p>
     <h2 id="sch">The same engine, without the window.</h2>
     <p class="intro">Everything the workbench shows is the answer to one JSON request. Send the same requests from Python, from a terminal, or let an AI agent drive the engine while you review what it did.</p>
     <div class="script">
@@ -1397,8 +1415,8 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
           <h3>Three ways in</h3>
           <ul>
             <li><b>Python.</b> Every engine command is a method of <code>Engine</code>. In the app, File → Export for Python/CLI writes the open design as a script. <a href="docs/tutorials/06-automation/">Tutorial 6: automation</a></li>
-            <li><b>Command line.</b> <code>pt validate</code> runs the 484 checks on your machine; <code>pt api</code> answers one JSON request per line.</li>
-            <li><b>AI agents.</b> An MCP server lets an agent design, optimize, tolerance and report from a brief. <a href="https://github.com/lolamartini/polartrace/blob/main/docs/agents/README.md" target="_blank" rel="noopener">Set-up for agents ↗</a></li>
+            <li><b>Command line.</b> <code>pt validate</code> runs the 490 checks on your machine; <code>pt api</code> answers one JSON request per line.</li>
+            <li><b>AI agents.</b> An MCP server lets an agent design, optimize, tolerance, and report from a brief. <a href="https://github.com/lolamartini/polartrace/blob/main/docs/agents/README.md" target="_blank" rel="noopener">Set-up for agents ↗</a></li>
           </ul>
         </div>
       </div>
@@ -1427,7 +1445,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     <h2 id="pgh">The full workbench, launched right here.</h2>
     <p class="intro">This is the real application, not a demo of it. It opens in this page and keeps your work in the browser between visits. Press <kbd>?</kbd> for help, <kbd>Ctrl /</kbd> for every keyboard shortcut (you can rebind them all), or <kbd>G</kbd> then a letter to jump between tabs. Drop a design or a Zemax file on it to open it. It works in inches or millimeters, with a decimal point or comma, in a high-contrast theme, and on a phone. The badge beside its name is the version, and it links to the exact source on GitHub that this copy was built from. The physics is checked on every build; the interface is still changing, and the exported files have not yet been confirmed in commercial CAD and lens-design programs. Pick a starting point:</p>
     <div class="launch">
-      <button class="lc big" type="button" data-open=""><b>Open the workbench</b><span>Start with the coated doublet, or wherever you left off. The welcome card offers examples, a design assistant and Zemax import.</span><span class="where">Lens tab</span></button>
+      <button class="lc big" type="button" data-open=""><b>Open the workbench</b><span>Start with the coated doublet, or wherever you left off. The welcome card offers examples, a design assistant, and Zemax import.</span><span class="where">Lens tab</span></button>
       <button class="lc" type="button" data-open="Wollaston prism"><b>Wollaston prism</b><span>Calcite splits one beam into two orthogonal polarizations.</span><span class="where">Lens tab</span></button>
       <button class="lc" type="button" data-open="" data-view="synth"><b>Retarder solver</b><span>Waveplate settings between any two states.</span><span class="where">Polarization</span></button>
       <button class="lc" type="button" data-open="" data-view="meas"><b>Measured data</b><span>Read a polarimeter export and fit a retardation film.</span><span class="where">Polarization</span></button>
@@ -1436,7 +1454,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
       <button class="lc" type="button" data-open="Liquid-crystal polarization grating: circular beam splitter"><b>Polarization grating</b><span>A liquid-crystal grating sends each circular state to its own order.</span><span class="where">Gratings</span></button>
     </div>
     <div class="keys">
-      <span><kbd>Ctrl</kbd> <kbd>K</kbd> jumps to any tab, view or example</span>
+      <span><kbd>Ctrl</kbd> <kbd>K</kbd> jumps to any tab, view, or example</span>
       <span><kbd>↑</kbd> <kbd>↓</kbd> nudge a number field</span>
       <span><kbd>?</kbd> shows every shortcut</span>
     </div>
@@ -1450,20 +1468,20 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     <p class="intro">The tutorials take a specification to a released design, naming each control and the request behind it, with the numbers this build produces. Each one is its own page here, with a Python script that reproduces its numbers; the technical reference behind them covers every algorithm and assumption.</p>
     <div class="docs">
       <a class="doc" href="docs/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5h14l6 6v16H6z" stroke-linejoin="round"/><path d="M11 14h10M11 19h10M11 24h6"/></svg><div><b>Workflow tutorials</b><span>Ten step-by-step jobs, from a specification to a released design, plus the release checklist.</span><em>Open the tutorials</em></div></a>
-      <a class="doc" href="docs/technical-reference/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5h18v22H7z" stroke-linejoin="round"/><path d="M12 11c2-2 6-2 8 0M12 17h8M12 22l3-3 2 2 3-3"/></svg><div><b>Technical reference</b><span>Every algorithm and assumption, with the formulas, the validation cases and the references.</span><em>Open the reference</em></div></a>
-      <a class="doc" style="grid-column: 1 / -1" href="docs/validation/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5h18v22H7z" stroke-linejoin="round"/><path d="M12 11c2-2 6-2 8 0M12 17h8M12 22l3-3 2 2 3-3"/></svg><div><b>How the physics is checked</b><span>484 validation cases: what each compares against, the continuity sweeps, the random checks, and the known gaps.</span><em>Read the validation page</em></div></a>
+      <a class="doc" href="docs/technical-reference/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5h18v22H7z" stroke-linejoin="round"/><path d="M12 11c2-2 6-2 8 0M12 17h8M12 22l3-3 2 2 3-3"/></svg><div><b>Technical reference</b><span>Every algorithm and assumption, with the formulas, the validation cases, and the references.</span><em>Open the reference</em></div></a>
+      <a class="doc" style="grid-column: 1 / -1" href="docs/validation/"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5h18v22H7z" stroke-linejoin="round"/><path d="M12 11c2-2 6-2 8 0M12 17h8M12 22l3-3 2 2 3-3"/></svg><div><b>How the physics is checked</b><span>490 validation cases: what each compares against, the continuity sweeps, the random checks, and the known gaps.</span><em>Read the validation page</em></div></a>
     </div>
     <ol class="tut">
-      <li><a href="docs/tutorials/01-achromatic-doublet/"><b>An achromatic doublet</b><span>From a specification to a toleranced, documented design: glass substitution, coatings, Monte Carlo and cost-aware tolerances.</span><span class="go">Read tutorial 1</span></a></li>
-      <li><a href="docs/tutorials/02-wide-field-camera-lens/"><b>A wide-field camera lens</b><span>A Cooke triplet: field aberrations, lanthanum crowns, MTF on a sensor and compensators that actually help.</span><span class="go">Read tutorial 2</span></a></li>
+      <li><a href="docs/tutorials/01-achromatic-doublet/"><b>An achromatic doublet</b><span>From a specification to a toleranced, documented design: glass substitution, coatings, Monte Carlo, and cost-aware tolerances.</span><span class="go">Read tutorial 1</span></a></li>
+      <li><a href="docs/tutorials/02-wide-field-camera-lens/"><b>A wide-field camera lens</b><span>A Cooke triplet: field aberrations, lanthanum crowns, MTF on a sensor, and compensators that actually help.</span><span class="go">Read tutorial 2</span></a></li>
       <li><a href="docs/tutorials/03-polarization-critical-path/"><b>A polarization-critical path</b><span>Fold-mirror retardance, a coating tuned to cancel it, and polarization pupil maps.</span><span class="go">Read tutorial 3</span></a></li>
-      <li><a href="docs/tutorials/04-taking-over-a-zemax-design/"><b>Taking over a Zemax design</b><span>Import, real glasses from the database, stock-lens substitution and version history.</span><span class="go">Read tutorial 4</span></a></li>
+      <li><a href="docs/tutorials/04-taking-over-a-zemax-design/"><b>Taking over a Zemax design</b><span>Import, real glasses from the database, stock-lens substitution, and version history.</span><span class="go">Read tutorial 4</span></a></li>
       <li><a href="docs/tutorials/05-stray-light-and-illumination/"><b>Stray light and illumination</b><span>Ghosts, Monte Carlo scatter, and an LED spotlight designed backwards.</span><span class="go">Read tutorial 5</span></a></li>
-      <li><a href="docs/tutorials/06-automation/"><b>Automation</b><span>Scripts in the app, the Python package, batch studies and parallel runs.</span><span class="go">Read tutorial 6</span></a></li>
-      <li><a href="docs/tutorials/07-polarization-toolbox/"><b>The polarization toolbox</b><span>Connecting states, Euler sequences, families and the geometric phase, bounded LCVRs, achromats and compensators.</span><span class="go">Read tutorial 7</span></a></li>
+      <li><a href="docs/tutorials/06-automation/"><b>Automation</b><span>Scripts in the app, the Python package, batch studies, and parallel runs.</span><span class="go">Read tutorial 6</span></a></li>
+      <li><a href="docs/tutorials/07-polarization-toolbox/"><b>The polarization toolbox</b><span>Connecting states, Euler sequences, families, and the geometric phase, bounded LCVRs, achromats, and compensators.</span><span class="go">Read tutorial 7</span></a></li>
       <li><a href="docs/tutorials/08-from-the-solver-to-the-bench/"><b>From the solver to the bench</b><span>Tolerance a waveplate pair, read AxoScan data, check it, fit a film and a plate, share the result.</span><span class="go">Read tutorial 8</span></a></li>
-      <li><a href="docs/tutorials/09-specify-stress-test-hand-over/"><b>Specify, stress-test, hand over</b><span>Requirements on the status bar, a thermal sweep, laser ghosts, a comparison, a notebook and comments, and the liquid-crystal, polarimeter and metasurface tools.</span><span class="go">Read tutorial 9</span></a></li>
-      <li><a href="docs/tutorials/10-designing-the-parts/"><b>Designing the parts</b><span>The element designer: diameters, chamfers and steps, manufacturability checks, glass and opaque 3D views, a drawing, STL and DXF.</span><span class="go">Read tutorial 10</span></a></li>
+      <li><a href="docs/tutorials/09-specify-stress-test-hand-over/"><b>Specify, stress-test, hand over</b><span>Requirements on the status bar, a thermal sweep, laser ghosts, a comparison, a notebook and comments, and the liquid-crystal, polarimeter, and metasurface tools.</span><span class="go">Read tutorial 9</span></a></li>
+      <li><a href="docs/tutorials/10-designing-the-parts/"><b>Designing the parts</b><span>The element designer: diameters, chamfers and steps, manufacturability checks, glass and opaque 3D views, a drawing, STL, and DXF.</span><span class="go">Read tutorial 10</span></a></li>
     </ol>
   </div>
 </section>
@@ -1655,7 +1673,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     setText('#ro-s', el > 44.9 ? 'Right-circular' : el < -44.9 ? 'Left-circular' : Math.abs(el) < 0.1 ? 'Linear' : (el > 0 ? 'Right' : 'Left') + ' elliptical');
     return S;
   }
-  // sweep: turn the polarizer, the fast axis or both, and trace the output on the sphere
+  // sweep: turn the polarizer, the fast axis, or both, and trace the output on the sphere
   const sw = { on: false, what: 'al' }, swBtn = $('#sw');
   const setAngle = (key, v) => { st[key] = v; $('#' + key).value = v; $('#' + key + 'o').textContent = v.toFixed(1) + '°'; };
   function setSweep(on) {
@@ -2192,7 +2210,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     };
   });
 
-  // 10. diffraction efficiency of blazed, sinusoidal and binary gratings (scalar, thin phase) ──────
+  // 10. diffraction efficiency of blazed, sinusoidal, and binary gratings (scalar, thin phase) ──────
   demo('bg', (d) => {
     let prof = segBind('bg-p', (v) => { prof = v; redraw(d); });
     let lb = sliderBind('bg-b', (v) => v.toFixed(0) + ' nm', (v) => { lb = v; redraw(d); });
@@ -2432,7 +2450,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
       know: ['The plate changes no power, only the state. All the loss is at the polarizer.',
         'Which circular state is called “right” is a convention. Polartrace follows Born &amp; Wolf, looking into the oncoming beam.'],
       ref: '5.7 The Poincaré sphere', open: ['', 'synth', 'Open the retarder solver'] },
-    fr: { t: 'Fresnel reflection, Brewster and total reflection',
+    fr: { t: 'Fresnel reflection, Brewster, and total reflection',
       lead: 'How much light a bare surface reflects depends on the angle and on whether the field lies in the plane of incidence (p) or across it (s).',
       idea: ['At an interface the field must match on both sides. Solving that for a plane wave gives Fresnel’s amplitude coefficients, different for s and p light.',
         'For p light there is an angle, <b>Brewster’s</b>, where the reflected wave would have to oscillate along its own direction, so nothing is reflected. Inside glass, past the <b>critical angle</b>, no transmitted ray exists: all the light comes back, and s and p return with different phases.',
@@ -2485,7 +2503,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
         'A quarter wave of defocus: Strehl 0.81. Maréchal’s criterion, Strehl 0.8, is the usual line for “diffraction limited”.',
         'Obstruction 0.4: the peak drops to 71 % of a clear pupil’s, while 16 % of the light is blocked.'],
       know: ['The workbench computes the PSF from the full Jones pupil, so polarization aberrations show up in it too.'],
-      ref: '9.5 Jones pupil, polarized PSF and transfer functions', open: ['Cassegrain telescope (aluminum mirrors)', 'ana', 'Open a Cassegrain telescope'] },
+      ref: '9.5 Jones pupil, polarized PSF, and transfer functions', open: ['Cassegrain telescope (aluminum mirrors)', 'ana', 'Open a Cassegrain telescope'] },
     cs: { t: 'A conoscopic figure',
       lead: 'In a cone of light, each direction through a crystal plate sees a different retardance. Between polarizers that draws rings and a dark cross.',
       idea: ['The plate is cut across its optic axis, so light along the axis sees no birefringence. Tilted rays travel at an angle to the axis and split into ordinary and extraordinary waves, with a retardance that grows roughly as the square of the angle.',
@@ -2537,7 +2555,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
         'Half and full pitch: an inverted, then an upright relay.'],
       know: ['The demo uses the paraxial solution. The workbench integrates the exact ray equation with a fourth-order Runge–Kutta step, through any polynomial profile in <i>r</i> and <i>z</i>, and keeps the polarization.'],
       ref: '7.5 Gradient-index media', open: ['GRIN rod lens: quarter pitch focuses on its back face', '', 'Open the GRIN rod'] },
-    bg: { t: 'Blazed, sinusoidal and binary gratings',
+    bg: { t: 'Blazed, sinusoidal, and binary gratings',
       lead: 'The shape of the grooves decides which diffraction order gets the light. A sawtooth can send almost all of it into one.',
       idea: ['A grating’s period fixes where each order goes. The shape of one groove fixes how much light each order gets: the efficiencies are the squared Fourier coefficients of the phase the groove imprints.',
         'A sawtooth adds a phase ramp, like a tiny tilted mirror on each groove. At the <b>blaze wavelength</b> the ramp is exactly one wave deep, and the whole beam goes into the first order. Away from it, the light leaks into neighboring orders.',
@@ -2549,7 +2567,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
       tryit: ['Sawtooth: the first order stays above 50 % from about 0.69 to 1.8 × the blaze wavelength, the classic rule of thumb.',
         'Binary: no light at all in order +2, and half of what leaves order 0 goes to −1.',
         'Raise the line density: orders switch off when they would leave at more than 90°, and the period nears the wavelength.'],
-      know: ['This is scalar, thin-grating theory, good when the period is many wavelengths. For fine gratings the efficiencies depend strongly on polarization; the workbench’s RCWA solves Maxwell’s equations exactly for blazed, sinusoidal and slanted profiles.'],
+      know: ['This is scalar, thin-grating theory, good when the period is many wavelengths. For fine gratings the efficiencies depend strongly on polarization; the workbench’s RCWA solves Maxwell’s equations exactly for blazed, sinusoidal, and slanted profiles.'],
       ref: '8.2 Rigorous coupled-wave analysis (Fourier modal method)', open: ['Grating spectrometer (600 lines/mm, RCWA)', 'grat', 'Open the grating spectrometer'] },
     na: { t: 'Nodal aberrations of a misaligned telescope',
       lead: 'Tilt or decenter one mirror and the aberrations stop being centered on the axis: their zeros, the nodes, move across the field.',
@@ -2567,7 +2585,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
 
     sc: { t: 'Stray light: scatter in a real lens',
       lead: 'Polished glass is never perfect. A little light leaves every surface in the wrong direction, and some of it finds the detector.',
-      idea: ['Roughness, dust and digs on a surface send a small fraction of the light, the <b>total integrated scatter</b>, away from the specular ray. How it spreads is the surface’s <b>BSDF</b>: a polished surface scatters mostly close to the specular direction, dust scatters almost evenly in all directions.',
+      idea: ['Roughness, dust, and digs on a surface send a small fraction of the light, the <b>total integrated scatter</b>, away from the specular ray. How it spreads is the surface’s <b>BSDF</b>: a polished surface scatters mostly close to the specular direction, dust scatters almost evenly in all directions.',
         'Monte Carlo ray tracing follows millions of rays. At a scattering surface each ray is either passed on specularly or sent out in a random direction drawn from the BSDF. Rays that hit the barrel are absorbed or, with the paint’s small reflectance, scattered again. Whatever reaches the detector is counted.',
         'A bright source outside the field is the worst case: its image misses the detector, yet scattered light still arrives. That glow lowers contrast, which is why lens barrels are black and grooved, and why lenses have hoods.'],
       eq: [['TIS ≈ (' + fr('2π (<i>n</i> − 1) <i>σ</i>', '<i>λ</i>') + ')²', 'scatter from a refracting surface of RMS roughness <i>σ</i>, at normal incidence (a mirror: 4π<i>σ</i>/<i>λ</i>)'],
@@ -2582,12 +2600,12 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     // sections
     build: { t: 'Polarization ray tracing',
       lead: 'Every ray carries a 3 × 3 matrix that records what each surface did to its polarization.',
-      idea: ['At an interface, the Fresnel coefficients (or a coating’s, a crystal’s or a grating’s) act on the field components across (s) and in (p) the plane of incidence. That plane is different for every ray and every surface.',
+      idea: ['At an interface, the Fresnel coefficients (or a coating’s, a crystal’s, or a grating’s) act on the field components across (s) and in (p) the plane of incidence. That plane is different for every ray and every surface.',
         'The polarization ray-tracing matrix <i>P</i> writes each interaction in global x, y, z coordinates, so the matrices of a whole path simply multiply. At the exit pupil the matrices of all the rays form the <b>Jones pupil</b>, from which the polarized image follows.'],
       eq: [['<i>P</i> = <i>O</i><sub>out</sub> ' + mx('<i>t</i><sub>s</sub>', '0', '0', '0', '<i>t</i><sub>p</sub>', '0', '0', '0', '1') + ' <i>O</i><sub>in</sub><sup>−1</sup>,&nbsp;&nbsp; <i>O</i> = [<b>ŝ</b>, <b>p̂</b>, <b>k̂</b>]', 'one interaction, from the local s–p bases of the ray in and out'],
         ['<i>P</i><sub>total</sub> = <i>P</i><sub><i>N</i></sub> ⋯ <i>P</i><sub>2</sub> <i>P</i><sub>1</sub>', 'a whole path']],
       tryit: ['Open the Wollaston prism: one ray splits into two orthogonal polarizations.', 'Open the Maltese cross: an uncoated fast lens between crossed polarizers leaks light in a cross.'],
-      know: ['Diattenuation, retardance and depolarization of any path follow from <i>P</i>; the Mueller matrix too.'],
+      know: ['Diattenuation, retardance, and depolarization of any path follow from <i>P</i>; the Mueller matrix too.'],
       ref: '5.1 Local bases and the PRT matrix of one interaction', open: ['Wollaston prism', '', 'Open the Wollaston prism'] },
     analyze: { t: 'The image from the Jones pupil',
       lead: 'The point spread function is the Fourier transform of the pupil, polarization included.',
@@ -2598,7 +2616,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
         ['<i>S</i> ≈ e<sup>−(2π<i>σ</i><sub>W</sub>/<i>λ</i>)²</sup>', 'Strehl ratio from the RMS wavefront error (Maréchal)']],
       tryit: ['Open the triplet’s MTF and change a field angle.', 'The image simulation shows a scene through a Cassegrain between crossed polarizers.'],
       know: ['Polarization aberrations matter most in fast systems and in anything with polarizers: they show up as leakage and as a wider PSF.'],
-      ref: '9.5 Jones pupil, polarized PSF and transfer functions', open: ['Cooke triplet, three fields', 'ana', 'Open the triplet'] },
+      ref: '9.5 Jones pupil, polarized PSF, and transfer functions', open: ['Cooke triplet, three fields', 'ana', 'Open the triplet'] },
     improve: { t: 'Damped least squares',
       lead: 'The optimizer treats every target as a residual and moves all variables at once to shrink their weighted sum of squares.',
       idea: ['Each operand (a focal length, a spot size, a retardance) is a residual <i>f</i><sub><i>i</i></sub> with a weight. The Jacobian <i>J</i>, how every residual changes with every variable, is found by small finite differences.',
@@ -2620,7 +2638,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     solver: { t: 'Waveplates as rotations of the sphere',
       lead: 'Every lossless polarization element is a rotation of the Poincaré sphere, so finding waveplates is solving for rotations.',
       idea: ['A retarder of retardance <i>δ</i> with its fast axis at <i>θ</i> rotates the sphere by <i>δ</i> about the axis through the point 2<i>θ</i> on the equator. A rotator turns it about the poles.',
-        'Any rotation can be written as three simpler ones. Quarter, half and quarter-wave plates at the right angles reach every possible retarder (Simon and Mukunda), and two variable retarders do it too.',
+        'Any rotation can be written as three simpler ones. Quarter, half, and quarter-wave plates at the right angles reach every possible retarder (Simon and Mukunda), and two variable retarders do it too.',
         'Taking a state round a closed loop adds a <b>geometric phase</b> equal to half the solid angle the loop encloses (Pancharatnam). The solver reports it for every solution.'],
       eq: [['<i>J</i> = e<sup>−<i>i</i>(<i>δ</i>/2) <b>â</b>·<b>σ</b></sup>', 'a retarder as a rotation by <i>δ</i> about the axis <b>â</b> (<b>σ</b>: the Pauli matrices)'],
         ['|<i>γ</i>| = Ω / 2', 'Pancharatnam’s geometric phase for a loop enclosing solid angle Ω']],
@@ -2649,7 +2667,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
       ref: '14.6 Thermal sweep (`thermal_sweep`)', open: ['', 'env', 'Open Thermal &amp; laser'] },
     laser: { t: 'Gaussian beams and ghost foci',
       lead: 'A laser beam is a Gaussian; through any lens it stays one, and a ghost reflection can bring it to a tight focus inside the optics.',
-      idea: ['A Gaussian beam is described by one complex number <i>q</i>, which holds its width and its wavefront curvature. Through a lens, a gap or a mirror it transforms with the same ABCD matrices as a paraxial ray.',
+      idea: ['A Gaussian beam is described by one complex number <i>q</i>, which holds its width and its wavefront curvature. Through a lens, a gap, or a mirror it transforms with the same ABCD matrices as a paraxial ray.',
         'A ghost bounces off two surfaces. Its power is small, but if it comes to focus inside glass or on a coating, the energy per area can exceed the damage threshold.'],
       eq: [[fr('1', '<i>q</i>') + ' = ' + fr('1', '<i>R</i>') + ' − <i>i</i>' + fr('<i>λ</i>', 'π <i>n w</i>²') + ',&nbsp;&nbsp; <i>q</i>′ = ' + fr('<i>Aq</i> + <i>B</i>', '<i>Cq</i> + <i>D</i>'), 'the beam parameter and its ABCD law'],
         ['<i>F</i><sub>0</sub> = ' + fr('2<i>E</i>', 'π <i>w</i>²'), 'peak fluence of a Gaussian pulse of energy <i>E</i> and radius <i>w</i> (1/e²)']],
@@ -2668,7 +2686,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     meas: { t: 'Measured Mueller matrices',
       lead: 'A measured Mueller matrix must describe a physical device. Check it, decompose it, then fit a model to it.',
       idea: ['Not every 4 × 4 matrix is a possible optical element. Cloude’s test builds a Hermitian coherency matrix from the 16 elements; the device is physical only if its four eigenvalues are all non-negative. Noise and drift can break this, and the nearest physical matrix is found by clipping the negative eigenvalues.',
-        'The Lu–Chipman decomposition splits any physical matrix into a diattenuator, a retarder and a depolarizer, so the retardance and the axis of a film can be read off directly.'],
+        'The Lu–Chipman decomposition splits any physical matrix into a diattenuator, a retarder, and a depolarizer, so the retardance and the axis of a film can be read off directly.'],
       eq: [['<i>H</i> = ¼ Σ<sub><i>ij</i></sub> <i>M</i><sub><i>ij</i></sub> (<i>σ</i><sub><i>i</i></sub> ⊗ <i>σ</i><sub><i>j</i></sub><sup>*</sup>),&nbsp;&nbsp; eig(<i>H</i>) ≥ 0', 'Cloude’s criterion'],
         ['<i>M</i> = <i>M</i><sub>Δ</sub> <i>M</i><sub>R</sub> <i>M</i><sub>D</sub>,&nbsp;&nbsp; <i>D</i> = ' + fr('√(<i>m</i><sub>01</sub>² + <i>m</i><sub>02</sub>² + <i>m</i><sub>03</sub>²)', '<i>m</i><sub>00</sub>'), 'the Lu–Chipman decomposition and the diattenuation']],
       tryit: ['Load the example tilt scan and fit the film: in-plane and out-of-plane retardance come out with their uncertainties.'],
@@ -2694,13 +2712,13 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
         ['Σ<i>x</i>² = <i>n x</i><sub>0</sub>² + 2 <i>x</i><sub>0</sub> Σ(<i>x</i> − <i>x</i><sub>0</sub>) + Σ(<i>x</i> − <i>x</i><sub>0</sub>)²', 'each block is summed about its first landing point <i>x</i><sub>0</sub>, so its terms are spot-sized'],
         ['<i>x</i> ← <i>x</i> + <i>P</i>′(<i>t</i>) (<i>t</i> − <i>f</i>(<i>x</i>))', 'aiming on the card: <i>f</i> is where the ray from launch point <i>x</i> meets the stop, <i>t</i> the target, <i>P</i> the fitted map']],
       tryit: ['Open Fast trace, choose a field off axis and a million rays: the map shows the comet-shaped flare that a few hundred rays only hint at.', 'Switch the map between logarithmic and linear brightness to bring out the faint wings.'],
-      know: ['Geometry only: no polarization, and no list of rays. The Spots and Polarization tabs have those.', 'On a graphics card in the browser the trace runs in single precision, good to about 10⁻⁵ mm on a typical lens; the native engine also offers 48-bit and 96-bit arithmetic on the card.', 'The map counts rays. It does not weight them by transmission.'],
+      know: ['Totals only, no list of rays. The Spots and Polarization tabs have those.', 'With polarization, each ray goes through every coating as a 3 × 3 complex matrix, and the tab gives the mean transmission and diattenuation and the RMS retardance.', 'On a graphics card in the browser the trace runs in single precision, good to about 10⁻⁵ mm on a typical lens; the native engine also offers 48-bit and 96-bit arithmetic on the card.', 'The map counts rays. With polarization it shows the light that arrives.'],
       ref: '15.4 Extended precision and the GPU batch tracer', open: ['Cooke triplet, three fields', 'fast', 'Open Fast trace'] },
     nat: null, // filled below: the same as na
     grin: null,
     abs: { t: 'Glass that absorbs',
       lead: 'Light loses power exponentially along its path inside an absorbing glass, at a rate set by the imaginary part of the index.',
-      idea: ['A complex index <i>n</i> + <i>iκ</i> makes the wave decay as it travels. Polartrace applies that decay to every straight piece of every ray inside a medium, so a thick prism, a filter glass or an infrared material removes the right share of light.',
+      idea: ['A complex index <i>n</i> + <i>iκ</i> makes the wave decay as it travels. Polartrace applies that decay to every straight piece of every ray inside a medium, so a thick prism, a filter glass, or an infrared material removes the right share of light.',
         'Catalogs quote the internal transmittance <i>τ</i> through a stated thickness; Polartrace turns it into <i>κ</i> at each wavelength.'],
       eq: [['<i>T</i><sub>int</sub> = e<sup>−4π<i>κL</i>/<i>λ</i></sup>', 'Beer–Lambert along a path of length <i>L</i>'],
         ['<i>κ</i> = −' + fr('<i>λ</i> ln <i>τ</i>', '4π <i>d</i>'), 'from a catalog’s internal transmittance <i>τ</i> over thickness <i>d</i>']],
@@ -2710,7 +2728,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     taper: { t: 'Coatings that thin toward the edge',
       lead: 'Evaporated films are thinner where a curved surface tilts away from the source, and that changes the coating at a steep lens edge.',
       idea: ['In a coating chamber the vapour arrives roughly along the lens axis. Where the surface is tilted by <i>θ</i>, the same flux spreads over more area, so the film is thinner, by about cos <i>θ</i>.',
-        'Polartrace scales every layer at each ray’s intercept and then solves the stack at that ray’s angle, so both effects, the thinner film and the steeper incidence, reach the reflectance, the retardance and the diattenuation.'],
+        'Polartrace scales every layer at each ray’s intercept and then solves the stack at that ray’s angle, so both effects, the thinner film and the steeper incidence, reach the reflectance, the retardance, and the diattenuation.'],
       eq: [['<i>f</i>(<i>θ</i>) = |cos <i>θ</i>|<sup><i>p</i></sup> (1 + <i>a</i><sub>2</sub> sin²<i>θ</i> + <i>a</i><sub>4</sub> sin⁴<i>θ</i>)', 'thickness factor; <i>θ</i> is the angle between the surface normal and the axis']],
       tryit: ['On a fast lens, compare the edge reflectance with and without a taper: the design wavelength of an AR coating moves to the blue at the edge.'],
       know: ['<i>p</i> = 1 is the usual first guess; fit <i>a</i><sub>2</sub> and <i>a</i><sub>4</sub> to a measurement on a witness part.'],
@@ -2718,7 +2736,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     grat: { t: 'Rigorous gratings: RCWA',
       lead: 'When a grating’s period nears the wavelength, only Maxwell’s equations give the efficiencies. RCWA solves them layer by layer.',
       idea: ['Inside a periodic layer the field and the permittivity are written as Fourier series across the period. Each layer becomes an eigenvalue problem, and the layers are joined by matching the fields at their boundaries.',
-        'A blazed, sinusoidal or slanted groove is cut into thin slices, each a simple ridge pattern: a staircase that converges to the real profile as the slices increase. The enhanced transmittance matrix keeps the many-layer product numerically stable.',
+        'A blazed, sinusoidal, or slanted groove is cut into thin slices, each a simple ridge pattern: a staircase that converges to the real profile as the slices increase. The enhanced transmittance matrix keeps the many-layer product numerically stable.',
         'Li’s factorization rules make the TM case converge as fast as TE.'],
       eq: [['<i>k</i><sub><i>x,m</i></sub> = <i>k</i><sub>0</sub> sin <i>θ</i><sub>i</sub> + <i>m</i> ' + fr('2π', '<i>d</i>'), 'the Floquet orders: one plane wave per diffraction order'],
         ['Σ<sub><i>m</i></sub> (<i>η</i><sub><i>R,m</i></sub> + <i>η</i><sub><i>T,m</i></sub>) = 1', 'energy balance for a lossless grating, checked on every run']],
@@ -2727,12 +2745,12 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
       ref: '8.2 Rigorous coupled-wave analysis (Fourier modal method)', open: ['Grating spectrometer (600 lines/mm, RCWA)', 'grat', 'Open the grating spectrometer'] },
     house: { t: 'Stray light from the housing',
       lead: 'Light that hits the inside of the barrel is not gone: a few per cent scatters back toward the detector.',
-      idea: ['With housing walls switched on, the barrel, spacers and retaining ring become surfaces of the non-sequential trace. They absorb most of the light and scatter the rest like matte paint, equally bright from every angle (Lambertian).',
+      idea: ['With housing walls switched on, the barrel, spacers, and retaining ring become surfaces of the non-sequential trace. They absorb most of the light and scatter the rest like matte paint, equally bright from every angle (Lambertian).',
         'Rather than splitting every scattered ray into many children, each hit sends out one ray in a random direction, chosen with the right probability and weight. On average it is the same answer, at more than twice the speed.'],
       eq: [['BRDF = ' + fr('<i>ρ</i>', 'π'), 'a Lambertian surface of total reflectance <i>ρ</i>'],
         ['<i>p</i>(<i>θ</i>) d<i>Ω</i> = ' + fr('cos <i>θ</i>', 'π') + ' d<i>Ω</i>', 'the direction of the one scattered ray, drawn cosine-weighted']],
       tryit: ['Compare black paint (5 %) with bare metal (10 %) and read the share of the detector’s light that came off the walls.'],
-      know: ['The walls are smooth turned parts: threads, vanes and measured BRDFs are not modeled. Add vanes as extra parts.'],
+      know: ['The walls are smooth turned parts: threads, vanes, and measured BRDFs are not modeled. Add vanes as extra parts.'],
       ref: '11.3 Scatter models', open: ['Stray light: scatter from a dusty doublet', 'ghost', 'Open the stray-light example'] },
   };
   PH.nat = PH.na; PH.grin = PH.gr;
@@ -2770,7 +2788,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-phys]'); if (b) { e.preventDefault(); e.stopPropagation(); physOpen(b.dataset.phys, b); } }, true);
 
-  // the carousel: native scroll-snap does the swiping; arrows, dots, keys and mouse drag drive it too
+  // the carousel: native scroll-snap does the swiping; arrows, dots, keys, and mouse drag drive it too
   const track = $('#track'), slides = [...track.querySelectorAll('.slide')], dots = [...document.querySelectorAll('.dots button')];
   let cur = 0;
   const goTo = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); const s = slides[i]; track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
@@ -2812,7 +2830,7 @@ pip install ./python   <span class="c"># builds the Rust engine</span></code></p
     addEventListener('pointerup', (e) => { if (!drag) return; drag = false; if (!moved) return; track.classList.remove('drag'); const dx = e.clientX - x0; const i = nearest(); goTo(Math.abs(dx) > 60 && i === cur ? cur + (dx < 0 ? 1 : -1) : i); track.addEventListener('click', (ev) => ev.stopPropagation(), { capture: true, once: true }); });
   }
   setCur(0);
-  // full screen: the whole carousel, so its bar, arrows, keys and swipes still move between demos.
+  // full screen: the whole carousel, so its bar, arrows, keys, and swipes still move between demos.
   // The browser's own full screen where it has one for elements, else the carousel fills the window.
   const car = $('#demos'), fsBtns = [...document.querySelectorAll('.slide .fs')];
   const refresh = () => dispatchEvent(new Event('resize'));

@@ -1,10 +1,10 @@
 // The whole pair of AR glasses as 3D pieces, from the same outlines and positions as the CAD file. Edges are rounded here and sharp there.
 import { Mesh, M4 } from '../core/gl.js'; import { frameOf, dims, inset, areaOf, lookOf, plate, lightEye } from '../sim/glasses.js'; import { boardModel, thickness } from './board3d.js'; import { flexCable } from '../eda/flex.js';
 const S = 1e-3, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-/** Glasses millimetres to scene metres. */
+/** Glasses millimeters to scene meters. */
 export const WORLD = [S, 0, 0, 0, 0, 0, -S, 0, 0, S, 0, 0, 0, 0, 0, 1], toScene = p => [p[0] * S, p[2] * S, -p[1] * S];
 export const place = at => { const z = at.z || [0, 0, 1], x = at.x || [1, 0, 0], y = cross(z, x); return [...x, 0, ...y, 0, ...z, 0, ...at.o, 1]; };
-/** Fill a flat outline with holes, one strip between neighbouring corner heights at a time. */
+/** Fill a flat outline with holes, one strip between neighboring corner heights at a time. */
 function flat(m, loops, z, n) {
   const E = loops.flatMap(L => L.map((a, i) => { const b = L[(i + 1) % L.length]; return a[1] < b[1] ? [a, b] : [b, a]; })).filter(([a, b]) => b[1] - a[1] > 1e-7), Y = [...new Set(E.flatMap(([a, b]) => [a[1], b[1]]))].sort((a, b) => a - b), x = ([a, b], y) => a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
   for (let i = 0; i + 1 < Y.length; i++) { const lo = Y[i], hi = Y[i + 1]; if (hi - lo < 1e-7) continue; const mid = (lo + hi) / 2, C = E.filter(([a, b]) => a[1] < mid && b[1] > mid).sort((p, q) => x(p, mid) - x(q, mid)); for (let k = 0; k + 1 < C.length; k += 2) m.quad([x(C[k], lo), lo, z], [x(C[k + 1], lo), lo, z], [x(C[k + 1], hi), hi, z], [x(C[k], hi), hi, z], [0, 0, n]); }
@@ -19,7 +19,7 @@ export function soft(m, outer, holes, z0, z1, r0, r1, rh = 0.5) {
 function face(m, P, z) { const xs = P.map(p => p[0]), zs = P.map(p => p[1]), cx = (Math.max(...xs) + Math.min(...xs)) / 2, cz = (Math.max(...zs) + Math.min(...zs)) / 2, a = Math.min(...zs), b = Math.max(...zs), N = 36, K = 14, row = v => { const X = []; P.forEach((p, i) => { const q = P[(i + 1) % P.length]; if ((p[1] - v) * (q[1] - v) < 0) X.push(p[0] + (q[0] - p[0]) * (v - p[1]) / (q[1] - p[1])); }); const l = Math.min(...X), r = Math.max(...X); return Array.from({ length: K + 1 }, (_, i) => { const x = l + (r - l) * i / K; return m.vert([x, v, z], [(x - cx) / 75, (v - cz) / 60, 1]); }); }; let prev = null; for (let i = 0; i <= N; i++) { const t = i / N, w = row(a + (b - a) * (0.002 + 0.996 * (1 - Math.cos(t * Math.PI)) / 2)); if (prev) for (let k = 0; k < K; k++) m.i.push(prev[k], prev[k + 1], w[k + 1], prev[k], w[k + 1], w[k]); prev = w; } }
 /** A small metal bar with round ends, tilted by a. */
 const lozenge = (x, y, a, l, w) => Array.from({ length: 24 }, (_, i) => { const t = (i + 0.5) / 24 * 2 * Math.PI, u = Math.cos(t) * w / 2 + Math.sign(Math.cos(t)) * (l - w) / 2, v = Math.sin(t) * w / 2; return [x + u * Math.cos(a) - v * Math.sin(a), y + u * Math.sin(a) + v * Math.cos(a)]; });
-/** The cable as it lies in the frame: over the bridge board, along the brow, round the corner and into the arm. */
+/** The cable as it lies in the frame: over the bridge board, along the brow, round the corner, and into the arm. */
 export function cableShape(f, c, l) {
   const g = dims(c, l), { at, over, wrap, endU, hw } = f.raw, yb = g.y0 - 0.6, r = 1.1, R = 3, half = Math.PI * r, zf = -over - half / 2, yr = yb - 2 * r, tipY = g.hinge - 5, bend = R * Math.PI / 2;
   const put = ([u, v]) => { const U = -u, near = Math.abs(u) < 14 && -v < zf + half; let z, y; if (near) { const d = -v - zf; if (d <= 0) { z = -v; y = yb; } else { z = zf + r * Math.sin(d / r); y = yb - r * (1 - Math.cos(d / r)); } } else { z = v - 2 * over; y = yr; } let x = U; if (U > wrap) { const s = U - wrap, t = Math.min(1, s / bend) * Math.PI / 2; x = wrap + R * Math.sin(t); y = yr - R * (1 - Math.cos(t)); if (s > bend) { const k = (yr - R - tipY) / (-endU - wrap - bend); y -= (s - bend) * k; if (y < g.hinge) return g.right.at(y - g.hinge, z, x - g.X); } } return [x, y, z]; };

@@ -202,7 +202,7 @@ export class Circuit {
     this.A = new Float64Array(this.S.nnz + 1); this.b = new Float64Array(this.n + 1); this.x = new Float64Array(this.n + 1); this.xn = new Float64Array(this.n + 1);
     this.dirty = this.S.nnz;
   }
-  // Stamp linearised system. ctx: {mode:'dc'|'tran', t, h, trap, gmin, src}
+  // Stamp linearized system. ctx: {mode:'dc'|'tran', t, h, trap, gmin, src}
   load(x, ctx) {
     const A = this.A, b = this.b, T = A.length - 1, n = this.n; A.fill(0); b.fill(0);
     const V = i => (i < 0 ? 0 : x[i]), add = (p, v) => { A[p < 0 ? T : p] += v; }, rhs = (i, v) => { b[i < 0 ? n : i] += v; };
