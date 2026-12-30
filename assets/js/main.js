@@ -21,6 +21,26 @@ $("#email-copy").addEventListener("click", async () => {
   if (await copy(email)) toast("Address copied ✿");
 });
 
+/* ───────── The two flowers at the end of the page: a click makes them grow and spin, just for fun ─────────
+   A click during a spin adds a turn and a little size. With motion off they only grow. */
+for (const b of $$(".bloom")) {
+  const svg = $("svg", b);
+  let spin, clicks = 0;
+  b.addEventListener("click", () => {
+    const calm = still || document.documentElement.dataset.motion === "off";
+    const busy = spin?.playState === "running", now = getComputedStyle(svg);
+    const from = busy ? parseFloat(now.rotate) || 0 : 0, size = busy ? parseFloat(now.scale) || 1 : 1;
+    clicks = busy ? Math.min(clicks + 1, 6) : 1;
+    const to = calm ? from : (Math.ceil(from / 360) + clicks) * 360; // whole turns, so it lands as it began
+    spin?.cancel();
+    spin = svg.animate([
+      { rotate: `${from}deg`, scale: size, easing: "cubic-bezier(.35, 0, .6, 1)" },
+      { rotate: `${from + (to - from) * .5}deg`, scale: 1.4 + .15 * clicks, offset: .4, easing: "cubic-bezier(.3, .4, .2, 1)" },
+      { rotate: `${to}deg`, scale: 1 },
+    ], calm ? 700 : 1500 + 200 * clicks);
+  });
+}
+
 /* ───────── Toast and clipboard ───────── */
 let toastTimer;
 function toast(msg) {

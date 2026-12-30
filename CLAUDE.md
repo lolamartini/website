@@ -141,6 +141,7 @@ engine will list a page.
 - Links from a paper's pages back to the list go to `#in-list/<slug>`, so readers keep their place.
 - Motion only where it shows something (the sphere, the screenshots, the rose curves behind the page) and always with a pause
   and `prefers-reduced-motion` respected.
+- The two flowers at the end of the home page grow and spin when clicked, just for fun (Lola's idea). They sit exactly under each other.
 - Phones are first-class: check 390 px wide. Bottom tab bar, 44 px touch targets, safe areas.
 - Keep pages tight (`--sec` sets the space between sections) and a paper's details to one quiet line: Lola finds stacked details cluttered.
 - Links in running text are exactly the color of the text around them, in a subtle italic (not inside papers) with a hairline rose underline (a brighter word with a thick bar looked weird to her), never rose text (it looked "already clicked" to Lola).
