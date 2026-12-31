@@ -14,7 +14,7 @@ install. Lola is not a web developer: do the work for her, explain in plain word
 | `tools/build.mjs` | Writes the generated parts of `index.html`, `papers/<slug>/index.html` and `sitemap.xml` from `papers.js`. |
 | `tools/full-text.mjs` | Makes the readable full text of a paper from its LaTeX source (or, less well, from the PDF). Its output in `tools/full-text/` is an input of the build; do not edit it by hand. |
 | `papers/<slug>/full/`, `papers/<slug>.md`, `llms.txt` | Generated: the paper as a web page, as Markdown for AI agents, and a guide to the site for them. |
-| `assets/js/downloads.js` | Live download counts from Zenodo. The numbers are set large on purpose, in the first screen, over the papers and beside each one: Lola wants them to be what people take away. Shows a number only once it has one: never a zero, an error or a "loading". Keep it that way. |
+| `assets/js/downloads.js` | Live download counts from Zenodo. Unique downloads, not all of them: Lola does not want repeats to inflate the numbers. The numbers are set large on purpose, in the first screen, over the papers and beside each one: Lola wants them to be what people take away. Shows a number only once it has one: never a zero, an error or a "loading". Keep it that way. |
 | `tools/add-paper.mjs` | Drafts a new paper entry from a Zenodo record and downloads its PDF. |
 | `tools/check-play.mjs` | Opens every app in `play/` and fails if one does not start. |
 | `assets/css/style.css` | All styles. Colours are tokens at the top, once for light and once for dark. |
